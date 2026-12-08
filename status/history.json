@@ -1,12 +1,6 @@
 {
   "backend": [
     {
-      "t": 1790906943,
-      "ok": true,
-      "latency_ms": 256,
-      "status": 200
-    },
-    {
       "t": 1790929540,
       "ok": true,
       "latency_ms": 326,
@@ -1727,15 +1721,15 @@
       "ok": true,
       "latency_ms": 320,
       "status": 200
+    },
+    {
+      "t": 1796705864,
+      "ok": true,
+      "latency_ms": 359,
+      "status": 200
     }
   ],
   "frontend": [
-    {
-      "t": 1790906943,
-      "ok": true,
-      "latency_ms": 184,
-      "status": 200
-    },
     {
       "t": 1790929540,
       "ok": true,
@@ -3456,6 +3450,12 @@
       "t": 1796659600,
       "ok": true,
       "latency_ms": 182,
+      "status": 200
+    },
+    {
+      "t": 1796705864,
+      "ok": true,
+      "latency_ms": 333,
       "status": 200
     }
   ]
