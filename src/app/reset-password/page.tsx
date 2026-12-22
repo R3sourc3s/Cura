@@ -56,7 +56,7 @@ function ResetPasswordContent() {
         <div className="text-center">
           <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-6"
             style={{ background: "rgba(13, 148, 136,0.1)" }}>
-            <CheckCircle size={26} style={{ color: "#0d9488" }} />
+            <CheckCircle size={26} style={{ color: "var(--c-teal)" }} />
           </div>
           <h1 className="lp-serif text-2xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>Password updated!</h1>
           <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
@@ -74,7 +74,7 @@ function ResetPasswordContent() {
             This reset link is invalid or has expired. Please request a new one.
           </p>
           <Link href="/forgot-password" className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-xl transition-colors"
-            style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "#0d9488" }}>
+            style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "var(--c-teal)" }}>
             Request new link
           </Link>
         </div>

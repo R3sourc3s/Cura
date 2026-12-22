@@ -104,7 +104,7 @@ function PlanCard({ plan, annual, residents }: { plan: Plan; annual: boolean; re
         aria-live="polite"
       >
         <p className="text-[15px] font-semibold whitespace-nowrap"
-          style={{ color: cost === null && plan.perResident === 0 ? "var(--coral)" : hi ? "#fff" : "var(--navy)" }}>
+          style={{ color: cost === null && plan.perResident === 0 ? "var(--coral-ink)" : hi ? "#fff" : "var(--navy)" }}>
           {headline}
         </p>
         <p className="text-[12.5px] whitespace-nowrap" style={{ color: muted }}>{sub}</p>

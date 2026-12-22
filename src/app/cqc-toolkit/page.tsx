@@ -17,7 +17,7 @@ import {
 const kloes = [
   {
     key: "Safe",
-    color: "#ef4444",
+    color: "#c42b2b",
     icon: ShieldCheck,
     score: 94,
     desc: "People are protected from abuse and avoidable harm.",
@@ -30,7 +30,7 @@ const kloes = [
   },
   {
     key: "Effective",
-    color: "#b7791f",
+    color: "#8f5c10",
     icon: BarChart3,
     score: 91,
     desc: "People's care, treatment and support achieves good outcomes and promotes quality of life.",
@@ -43,7 +43,7 @@ const kloes = [
   },
   {
     key: "Caring",
-    color: "#f2694b",
+    color: "#b54e38",
     icon: Heart,
     score: 97,
     desc: "Staff involve and treat people with compassion, kindness and respect.",
@@ -56,7 +56,7 @@ const kloes = [
   },
   {
     key: "Responsive",
-    color: "#0d9488",
+    color: "#0f766e",
     icon: ClipboardList,
     score: 89,
     desc: "Services meet people's needs and they can access support when needed.",
@@ -97,7 +97,7 @@ const downloads = [
     desc: "Ready-to-fill template for organising your evidence across all five KLOEs.",
     format: "DOCX",
     pages: "24 pages",
-    color: "#0d9488",
+    color: "#0f766e",
   },
   {
     icon: BookOpen,
@@ -105,7 +105,7 @@ const downloads = [
     desc: "Common CQC inspector questions with guidance on confident, evidence-backed answers.",
     format: "PDF",
     pages: "8 pages",
-    color: "#0d9488",
+    color: "#0f766e",
   },
   {
     icon: MessageSquare,
@@ -113,7 +113,7 @@ const downloads = [
     desc: "Simulate a full CQC inspection with scored self-assessment across all domains.",
     format: "PDF",
     pages: "16 pages",
-    color: "#b7791f",
+    color: "#8f5c10",
   },
 ];
 
@@ -291,8 +291,8 @@ export default function CQCToolkitPage() {
             style={{ borderTop: "1px solid var(--line)" }}
           >
             <span>Last audit: 14 May 2025</span>
-            <span className="flex items-center gap-1 text-green-400">
-              <div className="w-1.5 h-1.5 rounded-full bg-green-400" />
+            <span className="flex items-center gap-1 text-green-800">
+              <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
               Live
             </span>
           </div>
@@ -335,7 +335,7 @@ export default function CQCToolkitPage() {
               <a
                 href={`mailto:hello@curacareplatform.co.uk?subject=${encodeURIComponent(`Toolkit request: ${title}`)}`}
                 className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium text-[var(--navy)] transition-all hover:opacity-90"
-                style={{ background: `${color}33`, border: `1px solid ${color}44` }}
+                style={{ background: `${color}1a`, border: `1px solid ${color}44` }}
               >
                 <FileDown size={14} style={{ color }} />
                 <span style={{ color }}>Request a free copy</span>

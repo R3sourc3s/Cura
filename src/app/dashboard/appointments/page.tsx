@@ -106,7 +106,7 @@ export default function AppointmentsPage() {
           </div>
           <div><h1 className="text-lg font-bold text-white">Appointments</h1><p className="text-xs" style={{ color: "var(--text-muted)" }}>GP, hospital & specialist visits</p></div>
         </div>
-        <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0d9488" }}><Plus size={14} /> Add Appointment</button>
+        <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0f766e" }}><Plus size={14} /> Add Appointment</button>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -194,7 +194,7 @@ export default function AppointmentsPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving||!form.resident||!form.provider_name||!form.scheduled_at} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save"}</button>
+              <button onClick={handleCreate} disabled={saving||!form.resident||!form.provider_name||!form.scheduled_at} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg, #0f766e, #0f766e)"}}>{saving?"Saving…":"Save"}</button>
             </div>
           </div>
         </Modal>
@@ -219,7 +219,7 @@ export default function AppointmentsPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setEditAppt(null)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleUpdate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Update"}</button>
+              <button onClick={handleUpdate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg, #0f766e, #0f766e)"}}>{saving?"Saving…":"Update"}</button>
             </div>
           </div>
         </Modal>

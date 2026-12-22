@@ -60,17 +60,17 @@ export default function CookiePolicyPage() {
                 {[
                   {
                     type: "Essential / Strictly Necessary",
-                    color: "#0d9488",
+                    color: "#0f766e",
                     desc: "These cookies are essential for the platform to function and cannot be switched off. They are set in response to actions you take such as logging in or filling in forms. Without these cookies, Cura cannot operate correctly.",
                   },
                   {
                     type: "Functional",
-                    color: "#0d9488",
+                    color: "#0f766e",
                     desc: "These cookies enable enhanced functionality and personalisation. They remember choices you make (such as your theme preference) to provide a better experience. Disabling these may affect some features.",
                   },
                   {
                     type: "Analytics",
-                    color: "#0d9488",
+                    color: "#0f766e",
                     desc: "We use Google Analytics 4 to understand how visitors use our website and platform dashboard. The data collected is aggregated and anonymised. You can opt out of analytics cookies via your browser settings or the Google Analytics Opt-out Add-on.",
                   },
                   {
@@ -119,7 +119,7 @@ export default function CookiePolicyPage() {
 
             <section>
               <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>5. Third-Party Cookies</h2>
-              <p>We use Google Analytics, operated by Google LLC. Google may set cookies on your device as part of this service. Please see <a href="https://policies.google.com/privacy" className="underline" style={{ color: "#0d9488" }} target="_blank" rel="noopener noreferrer">Google&apos;s Privacy Policy</a> for more information. All Analytics data is processed under a Data Processing Agreement that complies with GDPR.</p>
+              <p>We use Google Analytics, operated by Google LLC. Google may set cookies on your device as part of this service. Please see <a href="https://policies.google.com/privacy" className="underline" style={{ color: "var(--c-teal)" }} target="_blank" rel="noopener noreferrer">Google&apos;s Privacy Policy</a> for more information. All Analytics data is processed under a Data Processing Agreement that complies with GDPR.</p>
             </section>
 
             <section>
@@ -143,7 +143,7 @@ export default function CookiePolicyPage() {
               <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>8. Contact</h2>
               <p>If you have questions about our use of cookies, please contact our Data Protection Officer:</p>
               <div className="mt-3 lp-card rounded-xl p-4">
-                <p className="text-sm" style={{ color: "var(--text-secondary)" }}>Email: <a href="mailto:dpo@curacareplatform.co.uk" style={{ color: "#0d9488" }}>dpo@curacareplatform.co.uk</a></p>
+                <p className="text-sm" style={{ color: "var(--text-secondary)" }}>Email: <a href="mailto:dpo@curacareplatform.co.uk" style={{ color: "var(--c-teal)" }}>dpo@curacareplatform.co.uk</a></p>
                 <p className="text-sm mt-1" style={{ color: "var(--text-secondary)" }}>Post: Data Protection Officer, Cura Ltd, 1 London Bridge, London, SE1 9BG</p>
               </div>
             </section>

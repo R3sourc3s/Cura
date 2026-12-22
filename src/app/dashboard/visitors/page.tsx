@@ -104,7 +104,7 @@ export default function VisitorsPage() {
             <p className="text-xs" style={{ color: "var(--text-muted)" }}>Sign in / sign out tracking</p>
           </div>
         </div>
-        <button onClick={() => setShowModal(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0d9488" }}>
+        <button onClick={() => setShowModal(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0f766e" }}>
           <Plus size={14} /> Log Visitor
         </button>
       </div>
@@ -133,7 +133,7 @@ export default function VisitorsPage() {
             {currentlyIn.map(v => (
               <div key={v.id} className="flex items-center justify-between px-3 py-2.5 rounded-xl" style={{ background: "var(--bg-card)" }}>
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white" style={{ background: "#0d9488" }}>{v.visitor_name[0]}</div>
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white" style={{ background: "#0f766e" }}>{v.visitor_name[0]}</div>
                   <div>
                     <div className="text-sm font-medium text-white">{v.visitor_name}</div>
                     <div className="text-xs" style={{ color: "var(--text-muted)" }}>{v.relationship} of {v.resident_name} · in since {new Date(v.signed_in).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</div>
@@ -236,7 +236,7 @@ export default function VisitorsPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "var(--bg-card-hover)", color: "var(--text-secondary)", border: "1px solid var(--bg-card-hover)" }}>Cancel</button>
-              <button onClick={handleSave} disabled={saving || !form.resident || !form.visitor_name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Log Visitor"}</button>
+              <button onClick={handleSave} disabled={saving || !form.resident || !form.visitor_name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0f766e" }}>{saving ? "Saving…" : "Log Visitor"}</button>
             </div>
           </div>
         </Modal>

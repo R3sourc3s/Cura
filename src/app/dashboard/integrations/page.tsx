@@ -141,7 +141,7 @@ export default function IntegrationsPage() {
         {[{ key: "keys" as Tab, label: "API Keys", icon: Key }, { key: "webhooks" as Tab, label: "Webhooks", icon: Webhook }].map(({ key, label, icon: Icon }) => (
           <button key={key} onClick={() => setTab(key)}
             className="flex items-center gap-2 flex-1 justify-center py-2 text-sm font-medium rounded-lg transition-colors"
-            style={tab === key ? { background: "#0d9488", color: "#fff" } : { color: "var(--text-muted)" }}>
+            style={tab === key ? { background: "#0f766e", color: "#fff" } : { color: "var(--text-muted)" }}>
             <Icon size={13} />{label}
           </button>
         ))}
@@ -153,7 +153,7 @@ export default function IntegrationsPage() {
             {can("integrations.manage") && (
               <button onClick={() => { setNewRawKey(null); setShowKeyModal(true); }}
                 className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 <Plus size={14} /> New API Key
               </button>
             )}
@@ -204,7 +204,7 @@ export default function IntegrationsPage() {
             {can("integrations.manage") && (
               <button onClick={() => setShowHookModal(true)}
                 className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 <Plus size={14} /> New Webhook
               </button>
             )}
@@ -272,7 +272,7 @@ export default function IntegrationsPage() {
                   </button>
                 </div>
                 <button onClick={() => { setShowKeyModal(false); setNewRawKey(null); }}
-                  className="w-full py-2.5 text-sm font-semibold rounded-xl text-white" style={{ background: "#0d9488" }}>
+                  className="w-full py-2.5 text-sm font-semibold rounded-xl text-white" style={{ background: "#0f766e" }}>
                   Done
                 </button>
               </>
@@ -299,7 +299,7 @@ export default function IntegrationsPage() {
                 </div>
                 <div className="flex gap-3 mt-5">
                   <button onClick={() => setShowKeyModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
-                  <button onClick={handleCreateKey} disabled={savingKey || !keyForm.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{savingKey ? "Creating…" : "Create Key"}</button>
+                  <button onClick={handleCreateKey} disabled={savingKey || !keyForm.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0f766e" }}>{savingKey ? "Creating…" : "Create Key"}</button>
                 </div>
               </>
             )}
@@ -338,7 +338,7 @@ export default function IntegrationsPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowHookModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
-              <button onClick={handleCreateHook} disabled={savingHook || !hookForm.target_url || hookForm.event_types.length === 0} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{savingHook ? "Creating…" : "Create Webhook"}</button>
+              <button onClick={handleCreateHook} disabled={savingHook || !hookForm.target_url || hookForm.event_types.length === 0} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0f766e" }}>{savingHook ? "Creating…" : "Create Webhook"}</button>
             </div>
           </div>
         </Modal>

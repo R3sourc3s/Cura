@@ -32,8 +32,8 @@ const popularArticles = [
 
 const categories = [
   { icon: BookOpen,   label: "Getting Started",     count: 12, color: "#6d4fd1" },
-  { icon: CreditCard, label: "Account & Billing",   count: 8,  color: "#0d9488" },
-  { icon: UserCircle, label: "Residents",            count: 24, color: "#0d9488" },
+  { icon: CreditCard, label: "Account & Billing",   count: 8,  color: "#0f766e" },
+  { icon: UserCircle, label: "Residents",            count: 24, color: "#0f766e" },
   { icon: Pill,       label: "Medications",          count: 16, color: "#b7791f" },
   { icon: Users,      label: "Staff Management",     count: 19, color: "#f2694b" },
   { icon: ShieldCheck,label: "Compliance",           count: 14, color: "#0f766e" },

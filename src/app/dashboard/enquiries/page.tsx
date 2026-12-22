@@ -167,7 +167,7 @@ export default function EnquiriesPage() {
         <button
           onClick={() => setShowModal(true)}
           className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-          style={{ background: "#0d9488" }}
+          style={{ background: "#0f766e" }}
         >
           <Plus size={14} /> Add Enquiry
         </button>
@@ -585,7 +585,7 @@ export default function EnquiriesPage() {
                 onClick={handleSave}
                 disabled={saving || !form.prospective_resident_name || !form.contact_name || !form.enquiry_date}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}
+                style={{ background: "#0f766e" }}
               >
                 {saving ? "Saving…" : "Save Enquiry"}
               </button>

@@ -395,7 +395,7 @@ export default function NutritionPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowFluid(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleAddFluid} disabled={saving||!fluidForm.amount_ml} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Log"}</button>
+              <button onClick={handleAddFluid} disabled={saving||!fluidForm.amount_ml} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg, #0f766e, #0f766e)"}}>{saving?"Saving…":"Log"}</button>
             </div>
           </div>
         </Modal>

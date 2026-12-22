@@ -208,7 +208,7 @@ export default function FaceWitnessCapture({ candidates, onVerified }: Props) {
           <video ref={videoRef} autoPlay muted playsInline className="w-full rounded-lg" style={{ maxHeight: 180, objectFit: "cover", background: "#000" }} />
           <button type="button" onClick={capture}
             className="w-full flex items-center justify-center gap-2 py-2 text-sm font-semibold rounded-lg text-white"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Camera size={13} /> Capture &amp; verify
           </button>
         </div>

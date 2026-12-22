@@ -41,7 +41,7 @@ export default function PartnerApiDocsPage() {
           <div className="flex flex-wrap gap-3 mt-8">
             <a href={`${API_URL}/api/partner/v1/docs/`} target="_blank" rel="noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white"
-              style={{ background: "#0d9488" }}>
+              style={{ background: "#0f766e" }}>
               Interactive API explorer <ExternalLink size={14} />
             </a>
             <a href={`${API_URL}/api/partner/v1/schema/`} target="_blank" rel="noreferrer"
@@ -60,7 +60,7 @@ export default function PartnerApiDocsPage() {
           <div className="lp-card rounded-2xl p-8">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(13,148,136,0.1)" }}>
-                <Key size={16} style={{ color: "#0d9488" }} />
+                <Key size={16} style={{ color: "var(--c-teal)" }} />
               </div>
               <h2 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Authentication</h2>
             </div>
@@ -77,7 +77,7 @@ export default function PartnerApiDocsPage() {
           <div className="lp-card rounded-2xl p-8">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(13, 148, 136,0.1)" }}>
-                <Terminal size={16} style={{ color: "#0d9488" }} />
+                <Terminal size={16} style={{ color: "var(--c-teal)" }} />
               </div>
               <h2 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Endpoints</h2>
             </div>
@@ -124,7 +124,7 @@ assert hmac.compare_digest(signature, expected)`}</CodeBlock>
           {/* Trust */}
           <div className="lp-card rounded-2xl p-8" style={{ borderTop: "3px solid #0d9488" }}>
             <div className="flex items-center gap-3 mb-3">
-              <ShieldCheck size={18} style={{ color: "#0d9488" }} />
+              <ShieldCheck size={18} style={{ color: "var(--c-teal)" }} />
               <h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>Rate limits &amp; data scope</h2>
             </div>
             <p className="text-sm" style={{ color: "var(--text-muted)" }}>

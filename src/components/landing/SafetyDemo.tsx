@@ -12,8 +12,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 function DoseRow({ name, dose, time, state }: { name: string; dose: string; time: string; state: "given" | "due" | "held" | "override" }) {
   const badge = {
     given: { label: "Given", bg: "var(--mint)", fg: "var(--teal)" },
-    due: { label: "Due now", bg: "#fdf0d3", fg: "#9a6412" },
-    held: { label: "Held", bg: "#fde6df", fg: "#c2410c" },
+    due: { label: "Due now", bg: "#fdf0d3", fg: "#956111" },
+    held: { label: "Held", bg: "#fde6df", fg: "#b83d0b" },
     override: { label: "Given · reason logged", bg: "#eceaf3", fg: "var(--ink-2)" },
   }[state];
 
@@ -48,7 +48,7 @@ export default function SafetyDemo() {
     <section id="safety" className="py-20 md:py-28">
       <div className="lx-wrap grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         <Reveal>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-5" style={{ color: "var(--coral)" }}>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-5" style={{ color: "var(--coral-ink)" }}>
             Medication safety · try it
           </p>
           <h2 className="lx-serif text-[38px] md:text-[54px] leading-[1.04]" style={{ color: "var(--navy)" }}>

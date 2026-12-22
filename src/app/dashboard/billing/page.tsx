@@ -193,7 +193,7 @@ export default function BillingPage() {
           <button
             onClick={() => setShowModal(true)}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-            style={{ background: "#0d9488" }}
+            style={{ background: "#0f766e" }}
           >
             <Plus size={14} /> New Invoice
           </button>
@@ -525,7 +525,7 @@ export default function BillingPage() {
                 onClick={handleSave}
                 disabled={saving || !form.resident || !form.invoice_number || !form.period_start || !form.period_end || !form.issue_date || !form.due_date}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}
+                style={{ background: "#0f766e" }}
               >
                 {saving ? "Saving…" : "Create Invoice"}
               </button>

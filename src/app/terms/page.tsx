@@ -39,7 +39,7 @@ export default function TermsPage() {
           </div>
 
           <div className="lp-card rounded-2xl p-6 mb-12">
-            <h2 className="font-semibold text-sm uppercase tracking-widest mb-4" style={{ color: "#0d9488" }}>
+            <h2 className="font-semibold text-sm uppercase tracking-widest mb-4" style={{ color: "var(--c-teal)" }}>
               Contents
             </h2>
             <ul className="space-y-2">
@@ -67,7 +67,7 @@ export default function TermsPage() {
             <div id="service-description">
               <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>2. Service Description</h2>
               <div className="space-y-4 leading-relaxed">
-                <p>Cura provides a cloud-based software-as-a-service (&ldquo;SaaS&rdquo;) platform designed for use by care homes, residential care providers, and domiciliary care operators operating primarily in the United Kingdom. The Service includes modules for care planning, medication administration, staff management, compliance, incident reporting, and related operational functions, as described in the applicable Order Form and our documentation at <a href="/docs" style={{ color: "#0d9488" }}>curacareplatform.co.uk/docs</a>.</p>
+                <p>Cura provides a cloud-based software-as-a-service (&ldquo;SaaS&rdquo;) platform designed for use by care homes, residential care providers, and domiciliary care operators operating primarily in the United Kingdom. The Service includes modules for care planning, medication administration, staff management, compliance, incident reporting, and related operational functions, as described in the applicable Order Form and our documentation at <a href="/docs" style={{ color: "var(--c-teal)" }}>curacareplatform.co.uk/docs</a>.</p>
                 <p>The Service is provided on a subscription basis. The specific features, usage limits, and service level commitments applicable to your subscription are set out in the Order Form and, where applicable, a Service Level Agreement (&ldquo;SLA&rdquo;).</p>
                 <p>Cura reserves the right to modify, enhance, or discontinue features of the Service at any time, provided that we do not materially diminish the core functionality during a paid subscription period without providing a commensurate reduction in fees or an opportunity to terminate the subscription.</p>
               </div>
@@ -78,7 +78,7 @@ export default function TermsPage() {
               <div className="space-y-4 leading-relaxed">
                 <p>To access the Service, you must register for an account and provide accurate, current, and complete information as prompted during registration. You agree to keep this information up to date.</p>
                 <p>You are responsible for maintaining the confidentiality of your account credentials, including passwords and multi-factor authentication codes. You must not share your credentials with any person who is not an authorised user within your organisation. You are responsible for all activity that occurs under your account.</p>
-                <p>You must notify us immediately at <a href="mailto:security@curacareplatform.co.uk" style={{ color: "#0d9488" }}>security@curacareplatform.co.uk</a> if you suspect unauthorised access to or use of your account.</p>
+                <p>You must notify us immediately at <a href="mailto:security@curacareplatform.co.uk" style={{ color: "var(--c-teal)" }}>security@curacareplatform.co.uk</a> if you suspect unauthorised access to or use of your account.</p>
                 <p>Each user account is personal and may not be shared. You may add authorised users up to the limit specified in your Order Form. Additional user seats may be purchased at the then-current per-seat rate.</p>
                 <p>Cura may suspend or terminate accounts where we have reason to believe that credentials have been compromised or that the account is being used in a manner inconsistent with these Terms.</p>
               </div>
@@ -130,7 +130,7 @@ export default function TermsPage() {
               <div className="space-y-4 leading-relaxed">
                 <p>Where Cura processes personal data on behalf of the Customer in connection with the Service, such processing is governed by the Cura Data Processing Agreement (&ldquo;DPA&rdquo;), which is incorporated into and forms part of these Terms. The DPA is available upon request and is provided to all Customers prior to commencing a paid subscription.</p>
                 <p>The Customer acknowledges that it is the data controller in respect of personal data of care home residents and staff processed via the Service. Cura acts as data processor in respect of such data. The Customer is responsible for ensuring that it has a valid lawful basis for processing personal data via the Service, and that data subjects have been provided with appropriate privacy information.</p>
-                <p>Cura acts as an independent data controller in respect of data it collects about the Customer&rsquo;s personnel in connection with account management, support, and billing. Such processing is described in our Privacy Policy at <a href="/privacy" style={{ color: "#0d9488" }}>curacareplatform.co.uk/privacy</a>.</p>
+                <p>Cura acts as an independent data controller in respect of data it collects about the Customer&rsquo;s personnel in connection with account management, support, and billing. Such processing is described in our Privacy Policy at <a href="/privacy" style={{ color: "var(--c-teal)" }}>curacareplatform.co.uk/privacy</a>.</p>
               </div>
             </div>
 
@@ -209,7 +209,7 @@ export default function TermsPage() {
                 <p><span className="font-semibold" style={{ color: "var(--text-primary)" }}>Waiver:</span> No failure or delay by either party in exercising any right or remedy will constitute a waiver of that right or remedy. Waivers must be in writing to be effective.</p>
                 <p><span className="font-semibold" style={{ color: "var(--text-primary)" }}>Assignment:</span> The Customer may not assign or transfer any of its rights or obligations under these Terms without Cura&rsquo;s prior written consent. Cura may assign these Terms to an affiliate or in connection with a merger, acquisition, or sale of substantially all of its assets on notice to the Customer.</p>
                 <p><span className="font-semibold" style={{ color: "var(--text-primary)" }}>Force majeure:</span> Neither party will be liable for any failure or delay in performance caused by circumstances beyond its reasonable control, including natural disasters, acts of government, labour disputes, or internet infrastructure failures, provided that the affected party gives prompt notice and uses reasonable efforts to mitigate the impact.</p>
-                <p><span className="font-semibold" style={{ color: "var(--text-primary)" }}>Notices:</span> Notices under these Terms must be in writing and sent to the addresses specified in the Order Form, or to <a href="mailto:legal@curacareplatform.co.uk" style={{ color: "#0d9488" }}>legal@curacareplatform.co.uk</a> for Cura. Notices sent by email are effective on the business day following transmission.</p>
+                <p><span className="font-semibold" style={{ color: "var(--text-primary)" }}>Notices:</span> Notices under these Terms must be in writing and sent to the addresses specified in the Order Form, or to <a href="mailto:legal@curacareplatform.co.uk" style={{ color: "var(--c-teal)" }}>legal@curacareplatform.co.uk</a> for Cura. Notices sent by email are effective on the business day following transmission.</p>
                 <p><span className="font-semibold" style={{ color: "var(--text-primary)" }}>Third parties:</span> These Terms do not create any rights enforceable by third parties under the Contracts (Rights of Third Parties) Act 1999, except that Cura&rsquo;s affiliated companies may enforce provisions of these Terms that are expressed to benefit them.</p>
               </div>
             </div>

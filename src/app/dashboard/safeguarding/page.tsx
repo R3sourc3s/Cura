@@ -85,7 +85,7 @@ export default function SafeguardingPage() {
           </div>
           <div><h1 className="text-lg font-bold text-white">Safeguarding Register</h1><p className="text-xs" style={{ color:"var(--text-muted)" }}>Concerns, referrals & outcomes</p></div>
         </div>
-        <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"#0d9488" }}><Plus size={14} /> Raise Concern</button>
+        <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0f766e" }}><Plus size={14} /> Raise Concern</button>
       </div>
 
       {/* Summary */}
@@ -188,7 +188,7 @@ export default function SafeguardingPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--border)",color:"var(--text-primary)",border:"1px solid var(--border-strong)"}}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving||!form.resident||!form.description} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"#0d9488"}}>{saving?"Saving…":"Raise Concern"}</button>
+              <button onClick={handleCreate} disabled={saving||!form.resident||!form.description} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background: "#0f766e"}}>{saving?"Saving…":"Raise Concern"}</button>
             </div>
           </div>
         </Modal>

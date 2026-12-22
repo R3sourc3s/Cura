@@ -3,10 +3,10 @@ import PageHero from "@/components/site/PageHero";
 import { Shield, Server, UserCheck, Bell } from "lucide-react";
 
 const pillars = [
-  { icon: Shield,    title: "Data Protection by Design",   desc: "Privacy is embedded into every feature from the start, not bolted on afterwards.",                                          color: "#0d9488" },
-  { icon: Server,    title: "Where Data Is Processed",      desc: "AI features send the details each task needs to OpenAI in the United States. The AI page explains what each feature sends.",                  color: "#0d9488" },
-  { icon: UserCheck, title: "Lawful Basis for Every Process", desc: "Every processing activity has a documented lawful basis under Article 6 or Article 9 UK GDPR.",                       color: "#0d9488" },
-  { icon: Bell,      title: "72-Hour Breach Notification",  desc: "We notify the ICO within 72 hours of becoming aware of a personal data breach, as required.",                              color: "#0d9488" },
+  { icon: Shield,    title: "Data Protection by Design",   desc: "Privacy is embedded into every feature from the start, not bolted on afterwards.",                                          color: "#0f766e" },
+  { icon: Server,    title: "Where Data Is Processed",      desc: "AI features send the details each task needs to OpenAI in the United States. The AI page explains what each feature sends.",                  color: "#0f766e" },
+  { icon: UserCheck, title: "Lawful Basis for Every Process", desc: "Every processing activity has a documented lawful basis under Article 6 or Article 9 UK GDPR.",                       color: "#0f766e" },
+  { icon: Bell,      title: "72-Hour Breach Notification",  desc: "We notify the ICO within 72 hours of becoming aware of a personal data breach, as required.",                              color: "#0f766e" },
 ];
 
 const subProcessors = [
@@ -95,7 +95,7 @@ export default function GDPRPage() {
                   </div>
                 ))}
               </div>
-              <p className="mt-4">To exercise your rights, contact <a href="mailto:dpo@curacareplatform.co.uk" style={{ color: "#0d9488" }}>dpo@curacareplatform.co.uk</a>. We respond to all requests within 30 days.</p>
+              <p className="mt-4">To exercise your rights, contact <a href="mailto:dpo@curacareplatform.co.uk" style={{ color: "var(--c-teal)" }}>dpo@curacareplatform.co.uk</a>. We respond to all requests within 30 days.</p>
             </section>
 
             <section>
@@ -151,7 +151,7 @@ export default function GDPRPage() {
               <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>8. Data Protection Officer</h2>
               <p>Cura has appointed a Data Protection Officer (DPO) who can be contacted for any data protection concerns:</p>
               <div className="mt-3 lp-card rounded-xl p-4">
-                <p className="text-sm" style={{ color: "var(--text-secondary)" }}>Email: <a href="mailto:dpo@curacareplatform.co.uk" style={{ color: "#0d9488" }}>dpo@curacareplatform.co.uk</a></p>
+                <p className="text-sm" style={{ color: "var(--text-secondary)" }}>Email: <a href="mailto:dpo@curacareplatform.co.uk" style={{ color: "var(--c-teal)" }}>dpo@curacareplatform.co.uk</a></p>
                 <p className="text-sm mt-1" style={{ color: "var(--text-secondary)" }}>Post: Data Protection Officer, Cura Ltd, 1 London Bridge, London, SE1 9BG</p>
               </div>
             </section>
@@ -161,7 +161,7 @@ export default function GDPRPage() {
               <p>You have the right to lodge a complaint with the UK supervisory authority:</p>
               <div className="mt-3 lp-card rounded-xl p-4">
                 <p className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>Information Commissioner&apos;s Office (ICO)</p>
-                <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>Website: <a href="https://ico.org.uk" style={{ color: "#0d9488" }} target="_blank" rel="noopener noreferrer">ico.org.uk</a></p>
+                <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>Website: <a href="https://ico.org.uk" style={{ color: "var(--c-teal)" }} target="_blank" rel="noopener noreferrer">ico.org.uk</a></p>
                 <p className="text-sm" style={{ color: "var(--text-muted)" }}>Helpline: 0303 123 1113</p>
               </div>
             </section>

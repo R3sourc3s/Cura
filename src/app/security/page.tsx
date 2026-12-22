@@ -9,37 +9,37 @@ const pillars = [
   {
     icon: Lock,
     title: "Encrypted in transit",
-    color: "#0d9488",
+    color: "#0f766e",
     desc: "Every connection to Cura uses HTTPS, with HSTS so browsers refuse to connect over plain HTTP. Session and CSRF cookies are marked secure and HTTP-only.",
   },
   {
     icon: Users,
     title: "Role-based access",
-    color: "#0d9488",
+    color: "#0f766e",
     desc: "Six roles (admin, care manager, nurse, carer, HR and family), each limited to what that job needs. Families see only their own relative, through a separate portal.",
   },
   {
     icon: ShieldCheck,
     title: "Protected sign-in",
-    color: "#0d9488",
+    color: "#0f766e",
     desc: "Short-lived access tokens, refresh tokens that rotate and are revoked after use, rate limits on login and password reset, and checks that block common and weak passwords.",
   },
   {
     icon: FileSearch,
     title: "Change history",
-    color: "#0d9488",
+    color: "#0f766e",
     desc: "Every create, edit and delete on care records, medication records, incidents and staff records is logged with who made it, when, and which fields changed.",
   },
   {
     icon: Target,
     title: "Medication safety checks",
-    color: "#0d9488",
+    color: "#0f766e",
     desc: "Doses are checked against recorded allergies, doses already given and PRN limits before they are recorded. Overrides need a reason, which is saved and sent to managers.",
   },
   {
     icon: Globe,
     title: "Clear about where data goes",
-    color: "#0d9488",
+    color: "#0f766e",
     desc: "Our data processing agreement lists every sub-processor, including OpenAI and Anthropic, the AI providers behind Cura’s AI features, and where each one processes data.",
   },
 ];
@@ -48,19 +48,19 @@ const roadmap = [
   {
     label: "Cyber Essentials",
     sublabel: "In progress",
-    color: "#0d9488",
+    color: "#0f766e",
     desc: "The UK government-backed baseline for protection against common cyber attacks. We will publish our certificate number here once it is issued.",
   },
   {
     label: "NHS DSP Toolkit",
     sublabel: "In progress",
-    color: "#0d9488",
+    color: "#0f766e",
     desc: "The NHS Data Security and Protection Toolkit assessment, required for connecting to NHS services such as GP Connect.",
   },
   {
     label: "Clinical safety (DCB0129)",
     sublabel: "In progress",
-    color: "#0d9488",
+    color: "#0f766e",
     desc: "A clinical safety case and hazard log for the medication features, signed off by a qualified Clinical Safety Officer.",
   },
 ];
@@ -88,7 +88,7 @@ export default function SecurityPage() {
       <section className="pb-28">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-14">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>
+            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--c-teal)" }}>
               What Cura does today
             </p>
             <h2 className="lp-serif text-4xl lg:text-5xl font-bold" style={{ color: "var(--text-primary)" }}>
@@ -114,7 +114,7 @@ export default function SecurityPage() {
       <section className="py-20" style={{ background: "var(--bg-card)" }}>
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>
+            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--c-teal)" }}>
               Certifications
             </p>
             <h2 className="lp-serif text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
@@ -146,7 +146,7 @@ export default function SecurityPage() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>
+              <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--c-teal)" }}>
                 Audit Trail
               </p>
               <h2 className="lp-serif text-4xl font-bold mb-5" style={{ color: "var(--text-primary)" }}>
@@ -166,14 +166,14 @@ export default function SecurityPage() {
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-9 h-9 rounded-xl flex items-center justify-center"
                   style={{ background: "rgba(13, 148, 136,0.12)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
-                  <FileSearch size={16} style={{ color: "#0d9488" }} />
+                  <FileSearch size={16} style={{ color: "var(--c-teal)" }} />
                 </div>
                 <span className="font-semibold" style={{ color: "var(--text-primary)" }}>What gets logged</span>
               </div>
               <ul className="space-y-3">
                 {auditItems.map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm" style={{ color: "var(--text-muted)" }}>
-                    <div className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ background: "#0d9488" }} />
+                    <div className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ background: "#0f766e" }} />
                     {item}
                   </li>
                 ))}
@@ -188,13 +188,13 @@ export default function SecurityPage() {
           <div className="lp-card rounded-3xl p-8 md:p-10 flex flex-col md:flex-row gap-8 items-start">
             <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
               style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
-              <AlertCircle size={22} style={{ color: "#0d9488" }} />
+              <AlertCircle size={22} style={{ color: "var(--c-teal)" }} />
             </div>
             <div>
               <div className="flex items-center gap-3 mb-3">
                 <h3 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Responsible Disclosure</h3>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full"
-                  style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "#0d9488" }}>
+                  style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "var(--c-teal)" }}>
                   Security Researchers Welcome
                 </span>
               </div>
@@ -202,7 +202,7 @@ export default function SecurityPage() {
                 We operate a responsible disclosure programme and work collaboratively with security
                 researchers who report potential vulnerabilities. If you believe you&apos;ve found a
                 security issue in Cura, please email{" "}
-                <a href="mailto:security@cura.com" style={{ color: "#0d9488" }}>security@cura.com</a>{" "}
+                <a href="mailto:security@cura.com" style={{ color: "var(--c-teal)" }}>security@cura.com</a>{" "}
                .
               </p>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
@@ -220,7 +220,7 @@ export default function SecurityPage() {
           <div className="lp-card rounded-3xl p-8 md:p-10 flex flex-col md:flex-row gap-8 items-start">
             <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
               style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.2)" }}>
-              <Eye size={22} style={{ color: "#0d9488" }} />
+              <Eye size={22} style={{ color: "var(--c-teal)" }} />
             </div>
             <div>
               <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>Privacy by Design</h3>
@@ -232,7 +232,7 @@ export default function SecurityPage() {
               <div className="flex flex-wrap gap-3">
                 {["Data minimisation","Purpose limitation","Role-based access","Right to erasure"].map((item) => (
                   <span key={item} className="text-xs px-3 py-1.5 rounded-full"
-                    style={{ border: "1px solid rgba(13, 148, 136,0.25)", background: "rgba(13, 148, 136,0.07)", color: "#0d9488" }}>
+                    style={{ border: "1px solid rgba(13, 148, 136,0.25)", background: "rgba(13, 148, 136,0.07)", color: "var(--c-teal)" }}>
                     {item}
                   </span>
                 ))}
@@ -244,18 +244,18 @@ export default function SecurityPage() {
 
       <section className="py-16 pb-24">
         <div className="max-w-4xl mx-auto px-6">
-          <div className="relative rounded-3xl overflow-hidden p-12 text-center" style={{ background: "#0d9488" }}>
+          <div className="relative rounded-3xl overflow-hidden p-12 text-center" style={{ background: "#0f766e" }}>
             <h2 className="lp-serif text-3xl lg:text-4xl font-extrabold text-white mb-4">
               Ask for our security pack
             </h2>
-            <p className="mb-8 max-w-lg mx-auto" style={{ color: "rgba(255,255,255,0.8)" }}>
+            <p className="mb-8 max-w-lg mx-auto" style={{ color: "rgba(255,255,255,0.92)" }}>
               Our data processing agreement, sub-processor list and security answers for
               your due diligence. Ask and we will send them.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="mailto:security@cura.com"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold transition-all"
-                style={{ background: "#ffffff", color: "#0d9488" }}>
+                style={{ background: "#ffffff", color: "var(--c-teal)" }}>
                 Ask for the security pack <ArrowRight size={16} />
               </a>
               <a href="/integrations"

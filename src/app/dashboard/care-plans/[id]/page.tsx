@@ -115,7 +115,7 @@ function SectionEditor({
         )}
         <button onClick={save} disabled={saving || !title.trim()}
           className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-xl text-white disabled:opacity-50"
-          style={{ background: "#0d9488" }}>
+          style={{ background: "#0f766e" }}>
           <Save size={12} />{saving ? "Saving…" : "Save"}
         </button>
       </div>
@@ -293,7 +293,7 @@ export default function CarePlanDetailPage({ params }: { params: Promise<{ id: s
           </h2>
           <button onClick={() => setEditSection("new")}
             className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg text-white"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Plus size={12} /> Add Section
           </button>
         </div>
@@ -366,7 +366,7 @@ export default function CarePlanDetailPage({ params }: { params: Promise<{ id: s
               <div className="flex justify-end">
                 <button onClick={addNote} disabled={addingNote || !noteBody.trim()}
                   className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg text-white disabled:opacity-50"
-                  style={{ background: "#0d9488" }}>
+                  style={{ background: "#0f766e" }}>
                   <CheckCircle size={12} />{addingNote ? "Adding…" : "Add Note"}
                 </button>
               </div>

@@ -174,7 +174,7 @@ export default function StaffProfilePage({ params }: { params: Promise<{ id: str
 
       {/* Header */}
       <div className="rounded-2xl p-5 flex items-center gap-5" style={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)" }}>
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0 text-white" style={{ background: "#0d9488" }}>
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0 text-white" style={{ background: "#0f766e" }}>
           {user.avatar ? <img src={user.avatar} alt={user.full_name} className="w-full h-full rounded-2xl object-cover" /> : initials}
         </div>
         <div className="min-w-0 flex-1">
@@ -189,7 +189,7 @@ export default function StaffProfilePage({ params }: { params: Promise<{ id: str
             <ArrowLeft size={13} /> Team
           </Link>
           {can("staff.manage") && (
-            <Link href="/dashboard/team" className="flex items-center gap-1.5 text-xs px-3 py-2 rounded-xl text-white" style={{ background: "#0d9488" }}>
+            <Link href="/dashboard/team" className="flex items-center gap-1.5 text-xs px-3 py-2 rounded-xl text-white" style={{ background: "#0f766e" }}>
               <Pencil size={13} /> Manage
             </Link>
           )}

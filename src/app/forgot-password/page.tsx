@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
             <div className="text-center">
               <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-6"
                 style={{ background: "rgba(13, 148, 136,0.1)" }}>
-                <CheckCircle size={26} style={{ color: "#0d9488" }} />
+                <CheckCircle size={26} style={{ color: "var(--c-teal)" }} />
               </div>
               <h1 className="lp-serif text-2xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>Check your email</h1>
               <p className="text-sm leading-relaxed mb-8" style={{ color: "var(--text-muted)" }}>
@@ -69,7 +69,7 @@ export default function ForgotPasswordPage() {
                 you&apos;ll receive a reset link shortly. Check your spam folder if it doesn&apos;t arrive.
               </p>
               <Link href="/login" className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-xl transition-colors"
-                style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "#0d9488" }}>
+                style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "var(--c-teal)" }}>
                 Return to login
               </Link>
             </div>
@@ -77,7 +77,7 @@ export default function ForgotPasswordPage() {
             <>
               <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6"
                 style={{ background: "rgba(13, 148, 136,0.1)" }}>
-                <Mail size={22} style={{ color: "#0d9488" }} />
+                <Mail size={22} style={{ color: "var(--c-teal)" }} />
               </div>
               <h1 className="lp-serif text-2xl font-bold mb-2" style={{ color: "var(--text-primary)" }}>Forgot your password?</h1>
               <p className="text-sm mb-8 leading-relaxed" style={{ color: "var(--text-muted)" }}>

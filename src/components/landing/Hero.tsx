@@ -51,7 +51,7 @@ function DoseChip() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.25 }}
             className="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md"
-            style={given ? { background: "var(--mint)", color: "var(--teal)" } : { background: "#fdf0d3", color: "#9a6412" }}
+            style={given ? { background: "var(--mint)", color: "var(--teal)" } : { background: "#fdf0d3", color: "#956111" }}
           >
             {given ? "✓ Given" : "Due"}
           </motion.span>

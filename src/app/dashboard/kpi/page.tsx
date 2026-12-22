@@ -221,7 +221,7 @@ export default function KPIPage() {
                 <span style={{ color: "var(--c-teal)" }}>{residents.avg_ai_risk_score}/100</span>
               </div>
               <div className="h-2 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
-                <div className="h-full rounded-full" style={{ width: `${residents.avg_ai_risk_score}%`, background: "linear-gradient(90deg, #0d9488, #0d9488)" }} />
+                <div className="h-full rounded-full" style={{ width: `${residents.avg_ai_risk_score}%`, background: "linear-gradient(90deg, #0f766e, #0f766e)" }} />
               </div>
             </div>
           </div>

@@ -106,7 +106,7 @@ export default function EditResidentPage({ params }: { params: Promise<{ id: str
         <h1 className="text-xl font-bold text-white">Edit — {resident.full_name}</h1>
         <button type="submit" disabled={saving}
           className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-          style={{ background: "#0d9488" }}>
+          style={{ background: "#0f766e" }}>
           <Save size={14} />{saving ? "Saving…" : "Save Changes"}
         </button>
       </div>

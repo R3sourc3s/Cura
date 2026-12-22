@@ -311,7 +311,7 @@ function VitalsTab({ residentId, canEdit }: { residentId: number; canEdit: boole
               </button>
               <button onClick={handleSave} disabled={saving || !form.recorded_at}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {saving ? "Saving…" : "Save Vitals"}
               </button>
             </div>
@@ -741,7 +741,7 @@ function CareNotesTab({ residentId }: { residentId: number }) {
   return (
     <div className="space-y-3">
       <div className="flex justify-end">
-        <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}><Plus size={14} /> Add Note</button>
+        <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg, #0f766e, #0f766e)" }}><Plus size={14} /> Add Note</button>
       </div>
       {notes.length === 0 ? (
         <div className="text-center py-12 rounded-2xl" style={{ background:"var(--bg-card)", border:"1px solid var(--border)" }}>
@@ -785,7 +785,7 @@ function CareNotesTab({ residentId }: { residentId: number }) {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowForm(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"rgba(var(--fg-rgb),0.06)",color:"var(--text-secondary)",border:"1px solid rgba(var(--fg-rgb),0.08)"}}>Cancel</button>
-              <button onClick={handleSave} disabled={saving||!form.content} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save Note"}</button>
+              <button onClick={handleSave} disabled={saving||!form.content} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg, #0f766e, #0f766e)"}}>{saving?"Saving…":"Save Note"}</button>
             </div>
           </div>
         </Modal>
@@ -958,7 +958,7 @@ export default function ResidentDetailPage({ params }: { params: Promise<{ id: s
               <button
                 onClick={() => router.push(`/dashboard/residents/${resident.id}/edit`)}
                 className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white transition-all"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 <Edit2 size={14} /> Edit
               </button>
             )}

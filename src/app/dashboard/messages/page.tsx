@@ -168,7 +168,7 @@ export default function MessagesPage() {
               className="flex-1 text-sm px-3 py-2 rounded-xl outline-none resize-none"
               style={{ background:"var(--input-bg)", border:"1px solid var(--border-strong)", color:"var(--text-primary)" }} />
             <button aria-label="Send message" onClick={handleSend} disabled={sending||!content.trim()} className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 disabled:opacity-40"
-              style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}>
+              style={{ background:"linear-gradient(135deg, #0f766e, #0f766e)" }}>
               <Send size={14} className="text-white" />
             </button>
           </div>

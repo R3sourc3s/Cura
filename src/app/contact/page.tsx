@@ -5,13 +5,13 @@ import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
 import { Mail, Phone, MapPin, MessageSquare, Headphones, Newspaper, HelpCircle, CheckCircle } from "lucide-react";
 
-const GREEN = "#0d9488";
+const GREEN = "#0f766e";
 
 const contactOptions = [
   { icon: MessageSquare, title: "Sales",   desc: "Talk to our team about pricing and demos", email: "sales@curacareplatform.co.uk",   color: GREEN },
-  { icon: Headphones,    title: "Support", desc: "Get help with technical issues",            email: "support@curacareplatform.co.uk", color: "#0d9488" },
+  { icon: Headphones,    title: "Support", desc: "Get help with technical issues",            email: "support@curacareplatform.co.uk", color: "#0f766e" },
   { icon: Newspaper,     title: "Press",   desc: "Media enquiries and press kit requests",    email: "press@curacareplatform.co.uk",   color: GREEN },
-  { icon: HelpCircle,    title: "General", desc: "Anything else — we're here to help",        email: "hello@curacareplatform.co.uk",   color: "#0d9488" },
+  { icon: HelpCircle,    title: "General", desc: "Anything else — we're here to help",        email: "hello@curacareplatform.co.uk",   color: "#0f766e" },
 ];
 
 export default function ContactPage() {

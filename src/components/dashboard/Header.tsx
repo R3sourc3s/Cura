@@ -115,7 +115,7 @@ function SearchInput({ mobile = false, inputRef }: { mobile?: boolean; inputRef?
               onMouseEnter={e => (e.currentTarget.style.background = "var(--input-bg)")}
               onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
               <div className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {r.full_name[0]}
               </div>
               <div>
@@ -221,7 +221,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
             onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true }))}>
             <Search size={11} />
             <span>Quick find</span>
-            <kbd style={{ background: "var(--border)", borderRadius: 4, padding: "1px 5px", fontFamily: "monospace", fontSize: 10 }}>⌘K</kbd>
+            <kbd style={{ background: "var(--border)", color: "var(--text-secondary)", borderRadius: 4, padding: "1px 5px", fontFamily: "monospace", fontSize: 10 }}>⌘K</kbd>
           </button>
         </div>
 
@@ -304,7 +304,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
               className="flex items-center gap-2 px-2 md:px-3 py-1.5 rounded-xl transition-all"
               style={{ background: menuOpen ? "rgba(13, 148, 136,0.08)" : "var(--input-bg)", border: "1px solid var(--border-strong)" }}>
               <div className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {initials}
               </div>
               <div className="text-left hidden sm:block">

@@ -360,7 +360,7 @@ function IncidentDetail({ incident, onClose, onUpdate }: {
                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submitFollowUp(); } }} />
               <button onClick={submitFollowUp} disabled={addingFollowUp || !followUpText.trim()}
                 className="px-3 py-2 text-sm font-semibold rounded-xl text-white disabled:opacity-40"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {addingFollowUp ? "…" : "Add"}
               </button>
             </div>

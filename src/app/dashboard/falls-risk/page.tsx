@@ -114,7 +114,7 @@ export default function FallsRiskPage() {
             {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
           </select>
           {selectedResident && (
-            <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}><Plus size={14} /> New Assessment</button>
+            <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg, #0f766e, #0f766e)" }}><Plus size={14} /> New Assessment</button>
           )}
         </div>
       </div>
@@ -263,7 +263,7 @@ export default function FallsRiskPage() {
 
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--border)",color:"var(--text-secondary)",border:"1px solid var(--border-strong)"}}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save Assessment"}</button>
+              <button onClick={handleCreate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg, #0f766e, #0f766e)"}}>{saving?"Saving…":"Save Assessment"}</button>
             </div>
           </div>
         </Modal>

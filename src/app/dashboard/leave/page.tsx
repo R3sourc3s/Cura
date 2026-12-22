@@ -211,7 +211,7 @@ export default function LeavePage() {
         <button
           onClick={() => setShowRequestModal(true)}
           className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-          style={{ background: "#0d9488" }}
+          style={{ background: "#0f766e" }}
         >
           <Plus size={14} /> Request Leave
         </button>
@@ -245,7 +245,7 @@ export default function LeavePage() {
             className="flex-1 py-2 text-sm font-semibold rounded-lg transition-all"
             style={
               activeTab === t.key
-                ? { background: "#0d9488", color: "#fff" }
+                ? { background: "#0f766e", color: "#fff" }
                 : { color: "var(--text-muted)" }
             }
           >
@@ -389,7 +389,7 @@ export default function LeavePage() {
             <button
               onClick={() => setShowTypeModal(true)}
               className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-              style={{ background: "#0d9488" }}
+              style={{ background: "#0f766e" }}
             >
               <Plus size={14} /> Add Leave Type
             </button>
@@ -521,7 +521,7 @@ export default function LeavePage() {
                 onClick={handleSubmitRequest}
                 disabled={saving || !requestForm.leave_type || !requestForm.start_date || !requestForm.end_date || !requestForm.days_requested}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}
+                style={{ background: "#0f766e" }}
               >
                 {saving ? "Submitting…" : "Submit Request"}
               </button>
@@ -595,7 +595,7 @@ export default function LeavePage() {
                 onClick={handleSubmitType}
                 disabled={savingType || !typeForm.name}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}
+                style={{ background: "#0f766e" }}
               >
                 {savingType ? "Saving…" : "Add Type"}
               </button>
