@@ -1,0 +1,12 @@
+/* AI page. Kept separate from landing.css so it merges cleanly with other page work. */
+@keyframes ai-rise { from { opacity: 0; transform: translateY(8px); } }
+.lx .ai-card { animation: ai-rise 320ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.lx .ai-card:nth-child(2) { animation-delay: 40ms; }
+.lx .ai-card:nth-child(3) { animation-delay: 70ms; }
+.lx .ai-card:nth-child(4) { animation-delay: 95ms; }
+.lx .ai-card:nth-child(5) { animation-delay: 115ms; }
+.lx .ai-card:nth-child(6) { animation-delay: 130ms; }
+.lx .ai-num { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .lx .ai-card { animation: none; }
+}

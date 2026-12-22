@@ -1,172 +1,147 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight, Check, X } from "lucide-react";
 import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
-import {
-  AlertCircle, Brain, FileText, Search, ArrowRight, Database, Sparkles, TrendingUp, ShieldCheck,
-} from "lucide-react";
+import "./ai.css";
 
-const capabilities = [
+/*
+ * Each entry matches a route under src/app/api/ai/. Keep this page in step with them,
+ * and with docs/compliance/subprocessors.md for where the data goes.
+ */
+const jobs = [
   {
-    icon: AlertCircle,
-    title: "AI Risk Scoring",
-    color: "#0d9488",
-    desc: "Cura's predictive engine analyses vitals, care notes, medication changes and incident history to calculate a real-time risk score for every resident. Fall risks, pressure sore deterioration, and behavioural changes are flagged hours — not days — before they escalate. Your team gets a prioritised morning brief, not a wall of data.",
+    title: "Draft a care plan",
+    reads: "The resident's record, medicines, falls assessment, recent care notes, incidents and vitals",
+    gives: "A care plan in sections with risk levels, saved as a draft and marked as written by AI",
   },
   {
-    icon: Brain,
-    title: "AI Care Plans",
-    color: "#0d9488",
-    desc: "Care plans that write themselves — almost. Cura drafts person-centred care plans using structured assessment data, resident preferences, and clinical guidance. Staff review and approve, meaning plans are always up to date without consuming hours of nursing time. AI ensures no standard is missed, no outcome forgotten.",
+    title: "Summarise a care plan",
+    reads: "The care plan, the resident's details and current medicines",
+    gives: "A short plain-English summary for the start of a shift",
   },
   {
-    icon: FileText,
-    title: "Compliance Reports",
-    color: "#0d9488",
-    desc: "CQC inspections no longer need to be a scramble. Cura's AI assembles evidence packs, flags gaps against the Key Lines of Enquiry, and generates draft narrative summaries across Safe, Effective, Caring, Responsive, and Well-Led. Inspectors receive thorough, consistent evidence — and your team stays calm.",
+    title: "Read a prescription",
+    reads: "A photo of the prescription",
+    gives: "The medicine, dose, route and frequency filled in, for staff to check before saving",
   },
   {
-    icon: Search,
-    title: "Natural Language Search",
-    color: "#0d9488",
-    desc: "Ask Cura anything in plain English. \"Which residents haven't had their pain assessed this week?\" or \"Show me all falls involving residents on anticoagulants in the last 90 days.\" No filters, no SQL, no training required. The AI understands clinical context and surfaces the exact records your team needs.",
+    title: "Risk score",
+    reads: "The resident's details, current medicines and medication records",
+    gives: "A score from 0 to 100 with a one-sentence reason, when a member of staff asks for it",
+  },
+  {
+    title: "Compliance gap report",
+    reads: "Your audit scores and open actions",
+    gives: "A report across the five CQC key questions, with up to five suggested actions",
+  },
+  {
+    title: "Ask Cura",
+    reads: "Today's picture: residents at high falls risk, doses given and pending, care plans due for review, audit scores",
+    gives: "Answers to questions about the home in plain English",
   },
 ];
 
-const steps = [
-  {
-    num: "01",
-    icon: Database,
-    title: "Connect your data",
-    desc: "Cura integrates with your existing systems — pharmacy, GP, HR, and finance. All data flows into a unified, encrypted care record. Nothing to migrate manually.",
-  },
-  {
-    num: "02",
-    icon: Sparkles,
-    title: "AI analyses patterns",
-    desc: "Our models, trained on UK care home data and clinical guidelines, continuously monitor every resident record. Anomalies, trends, and risks are identified automatically, 24/7.",
-  },
-  {
-    num: "03",
-    icon: TrendingUp,
-    title: "Get actionable insights",
-    desc: "Insights surface as prioritised tasks in your team's workflow — not buried in dashboards. The right person gets the right alert at the right time, with one-tap evidence attached.",
-  },
+const does = [
+  "Saves typing and reading",
+  "Shows its output as a draft",
+  "Works only when someone asks it to",
+  "Only for signed-in staff, with usage limits",
+];
+
+const doesNot = [
+  "Make clinical decisions",
+  "Check for drug interactions",
+  "Watch residents in the background",
+  "Replace a nurse's or GP's judgement",
 ];
 
 export default function AIPage() {
   return (
     <SiteShell>
-
       <PageHero
-        eyebrow="Cura AI Platform"
-        title={<>AI that thinks like <em className="italic" style={{ color: "var(--teal)" }}>a senior carer</em></>}
-        lead={<>Not generic AI bolted onto a care system. Cura AI is trained on UK care home workflows, CQC frameworks, and real clinical patterns — so every insight it surfaces is relevant, contextual, and actionable.</>}
+        eyebrow="AI in Cura"
+        align="center"
+        title={<>AI drafts. <em className="italic" style={{ color: "var(--teal)" }}>Your staff decide.</em></>}
+        lead={<>Cura uses AI for six jobs that take time away from residents: writing, reading and summarising. Everything it produces is a draft a person checks.</>}
       />
 
-      <section className="pt-2 pb-24">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-            <a href="mailto:info@cura.com"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-white"
-              style={{ background: "#0d9488" }}>
-              See AI in Action <ArrowRight size={16} />
-            </a>
-            <a href="/features"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold transition-all"
-              style={{ border: "1.5px solid var(--border)", color: "var(--text-primary)" }}>
-              Explore All Features
-            </a>
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="pb-28" style={{ background: "var(--bg-card)" }}>
-        <div className="max-w-6xl mx-auto px-6 pt-20">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>Core AI Capabilities</p>
-            <h2 className="lp-serif text-4xl lg:text-5xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>
-              Four ways AI transforms care delivery
-            </h2>
-            <p className="text-lg max-w-xl mx-auto" style={{ color: "var(--text-muted)" }}>
-              Every AI feature is designed to reduce admin burden and improve resident outcomes — not add complexity.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {capabilities.map(({ icon: Icon, title, color, desc }, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }} className="lp-card rounded-3xl p-8">
-                <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-5"
-                  style={{ background: `${color}12`, border: `1px solid ${color}25` }}>
-                  <Icon size={22} style={{ color }} />
-                </div>
-                <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>{title}</h3>
-                <p className="leading-relaxed" style={{ color: "var(--text-muted)" }}>{desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>How It Works</p>
-            <h2 className="lp-serif text-4xl lg:text-5xl font-bold" style={{ color: "var(--text-primary)" }}>
-              From data to decisions in seconds
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {steps.map(({ num, icon: Icon, title, desc }, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }} className="relative">
-                {i < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-6 h-px pointer-events-none"
-                    style={{ background: "linear-gradient(90deg, var(--border), transparent)", width: "calc(100% - 3rem)", left: "calc(100% + 1.5rem)", top: "1.5rem" }} />
-                )}
-                <div className="lp-card rounded-3xl p-8 h-full">
-                  <div className="lp-serif text-5xl font-black mb-5 leading-none" style={{ color: "var(--border)" }}>{num}</div>
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
-                    style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.2)" }}>
-                    <Icon size={18} style={{ color: "#0d9488" }} />
+      {/* The six jobs */}
+      <section className="pb-16" aria-labelledby="jobs-h">
+        <div className="lx-wrap">
+          <h2 id="jobs-h" className="sr-only">What the AI does</h2>
+          <ol className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {jobs.map((j, i) => (
+              <li key={j.title} className="ai-card rounded-3xl p-7 flex flex-col" style={{ background: "var(--paper)", border: "1px solid var(--line)" }}>
+                <span className="text-[13px] font-semibold ai-num" style={{ color: "var(--teal)" }}>{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-[24px] leading-tight mt-2" style={{ color: "var(--navy)" }}>{j.title}</h3>
+                <dl className="mt-5 space-y-4 text-[15px] leading-relaxed">
+                  <div>
+                    <dt className="text-[12px] font-semibold uppercase tracking-[0.1em] mb-1" style={{ color: "var(--ink-3)" }}>Reads</dt>
+                    <dd style={{ color: "var(--ink-2)" }}>{j.reads}</dd>
                   </div>
-                  <h3 className="text-lg font-bold mb-3" style={{ color: "var(--text-primary)" }}>{title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{desc}</p>
-                </div>
-              </motion.div>
+                  <div>
+                    <dt className="text-[12px] font-semibold uppercase tracking-[0.1em] mb-1" style={{ color: "var(--ink-3)" }}>Gives you</dt>
+                    <dd style={{ color: "var(--ink-2)" }}>{j.gives}</dd>
+                  </div>
+                </dl>
+              </li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Does / doesn't */}
+      <section className="py-14" aria-labelledby="limits-h">
+        <div className="lx-wrap">
+          <h2 id="limits-h" className="text-[34px] md:text-[44px] leading-[1.08] max-w-[22ch]" style={{ color: "var(--navy)" }}>
+            Clear about what it&apos;s for.
+          </h2>
+          <div className="grid md:grid-cols-2 gap-5 mt-9">
+            <div className="rounded-3xl p-7 md:p-9" style={{ background: "var(--mint)" }}>
+              <h3 className="text-[13px] font-semibold uppercase tracking-[0.1em] mb-5" style={{ color: "var(--teal)" }}>Cura&apos;s AI</h3>
+              <ul className="space-y-3">
+                {does.map((d) => (
+                  <li key={d} className="flex gap-3 text-[16px]" style={{ color: "var(--navy)" }}>
+                    <Check size={18} className="shrink-0 mt-0.5" style={{ color: "var(--teal)" }} aria-hidden />{d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-3xl p-7 md:p-9" style={{ background: "var(--paper)", border: "1px solid var(--line)" }}>
+              <h3 className="text-[13px] font-semibold uppercase tracking-[0.1em] mb-5" style={{ color: "var(--coral)" }}>It doesn&apos;t</h3>
+              <ul className="space-y-3">
+                {doesNot.map((d) => (
+                  <li key={d} className="flex gap-3 text-[16px]" style={{ color: "var(--navy)" }}>
+                    <X size={18} className="shrink-0 mt-0.5" style={{ color: "var(--coral)" }} aria-hidden />{d}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12" style={{ background: "var(--bg-card)" }}>
-        <div className="max-w-4xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-            className="flex flex-col sm:flex-row items-center gap-6 lp-card rounded-2xl p-6 sm:p-8">
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.2)" }}>
-              <ShieldCheck size={22} style={{ color: "#0d9488" }} />
-            </div>
-            <div>
-              <h3 className="font-semibold mb-1" style={{ color: "var(--text-primary)" }}>
-                All AI processing is GDPR-compliant, UK data residency
-              </h3>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                Cura AI runs entirely within UK data centres. No resident data is ever sent to
-                third-party AI providers. Our models are trained on anonymised, consented datasets
-                and undergo annual penetration testing. Full audit logs of every AI decision are
-                available to your Data Protection Officer on request.
+      {/* Where the data goes */}
+      <section className="py-14" aria-labelledby="data-h">
+        <div className="lx-wrap">
+          <div className="rounded-[28px] px-7 py-9 md:px-12 md:py-12 grid lg:grid-cols-[1fr_1.3fr] gap-8 lg:gap-14" style={{ background: "var(--navy)", color: "#fff" }}>
+            <h2 id="data-h" className="text-[30px] md:text-[38px] leading-[1.1]">Where the data goes</h2>
+            <div className="space-y-4 text-[16px] leading-relaxed" style={{ color: "rgba(255,255,255,.8)" }}>
+              <p>
+                These features use AI models from OpenAI. When someone uses one, the details that job needs are sent to OpenAI to write the response. That can include a resident&apos;s name, conditions and medicines, or a photo of a prescription.
+              </p>
+              <p>OpenAI processes the data in the United States. Nothing is sent until a member of staff uses a feature.</p>
+              <p>
+                Cura hasn&apos;t trained its own AI model. Ask us for the full list of companies that process data for Cura and the safeguards for each.
               </p>
             </div>
-          </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pt-2 pb-20">
+        <div className="lx-wrap flex flex-col sm:flex-row gap-3 justify-center">
+          <Link href="/features" className="lx-btn lx-btn-ghost">All features <ArrowRight size={16} aria-hidden /></Link>
         </div>
       </section>
     </SiteShell>
