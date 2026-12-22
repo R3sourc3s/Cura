@@ -38,7 +38,7 @@ const kloes = [
       "Outcome-focused care plans with measurable goals",
       "Automated vitals trend analysis and alerts",
       "MUST screening, nutrition monitoring and fluid balance",
-      "GP & community health integration (EMIS, SystmOne)",
+      "GP and hospital contacts and appointments in one place",
     ],
   },
   {
