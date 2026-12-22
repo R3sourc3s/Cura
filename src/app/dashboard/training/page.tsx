@@ -87,7 +87,7 @@ export default function TrainingPage() {
 
       {/* Filters */}
       <div className="flex gap-2 flex-wrap">
-        <select value={filterStaff} onChange={e => setFilterStaff(e.target.value)} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+        <select aria-label="Filter by staff" value={filterStaff} onChange={e => setFilterStaff(e.target.value)} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
           <option value="">All staff</option>
           {staff.map(s => <option key={s.id} value={s.id}>{s.full_name}</option>)}
         </select>
@@ -142,24 +142,24 @@ export default function TrainingPage() {
       {showCreate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(13, 148, 136,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Training Record</h3><button onClick={()=>setShowCreate(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Training Record</h3><button aria-label="Close" onClick={()=>setShowCreate(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Staff Member *</label>
-              <select value={form.staff_member} onChange={e=>setForm(f=>({...f,staff_member:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Staff Member" value={form.staff_member} onChange={e=>setForm(f=>({...f,staff_member:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 <option value="">Select…</option>{staff.map(s=><option key={s.id} value={s.id}>{s.full_name} ({s.role})</option>)}
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Training Course *</label>
-              <input value={form.course_name} onChange={e=>setForm(f=>({...f,course_name:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="e.g. Fire Safety, Moving & Handling…"/></div>
+              <input aria-label="Training Course" value={form.course_name} onChange={e=>setForm(f=>({...f,course_name:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="e.g. Fire Safety, Moving & Handling…"/></div>
               <div className="grid grid-cols-2 gap-2">
                 <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Completed Date</label>
-                <input type="date" value={form.completed_date} onChange={e=>setForm(f=>({...f,completed_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+                <input aria-label="Completed Date" type="date" value={form.completed_date} onChange={e=>setForm(f=>({...f,completed_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
                 <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Expiry Date</label>
-                <input type="date" value={form.expiry_date} onChange={e=>setForm(f=>({...f,expiry_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+                <input aria-label="Expiry Date" type="date" value={form.expiry_date} onChange={e=>setForm(f=>({...f,expiry_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               </div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Provider</label>
-              <input value={form.provider} onChange={e=>setForm(f=>({...f,provider:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Training provider name"/></div>
+              <input aria-label="Provider" value={form.provider} onChange={e=>setForm(f=>({...f,provider:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Training provider name"/></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Notes</label>
-              <textarea rows={2} value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>
+              <textarea aria-label="Notes" rows={2} value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card)",color:"var(--text-secondary)",border:"1px solid var(--border)"}}>Cancel</button>

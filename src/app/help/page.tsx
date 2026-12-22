@@ -72,7 +72,7 @@ export default function HelpPage() {
               size={20}
               className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--ink-2)] pointer-events-none"
             />
-            <input
+            <input aria-label="Search for articles, guides, and FAQs"
               type="text"
               placeholder="Search for articles, guides, and FAQs…"
               value={query}

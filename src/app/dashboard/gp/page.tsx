@@ -402,7 +402,7 @@ export default function GPIntegrationPage() {
           <div className="flex flex-wrap gap-3">
             <div className="relative flex-1 min-w-48">
               <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <input type="text" placeholder="Search resident or referred to…" value={searchRef} onChange={e => setSearchRef(e.target.value)}
+              <input aria-label="Search resident or referred to" type="text" placeholder="Search resident or referred to…" value={searchRef} onChange={e => setSearchRef(e.target.value)}
                 className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
             </div>
@@ -412,7 +412,7 @@ export default function GPIntegrationPage() {
             ].map((f, i) => (
               <div key={i} className="relative">
                 <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-                <select value={f.value} onChange={e => f.set(e.target.value)}
+                <select value={f.value} onChange={e => f.set(e.target.value)} aria-label={`Filter: ${String(f.opts[0][1]).replace(/^All /, "")}`}
                   className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
                   style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                   {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -481,13 +481,13 @@ export default function GPIntegrationPage() {
           <div className="flex flex-wrap gap-3">
             <div className="relative flex-1 min-w-48">
               <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <input type="text" placeholder="Search resident or diagnosis…" value={searchDis} onChange={e => setSearchDis(e.target.value)}
+              <input aria-label="Search resident or diagnosis" type="text" placeholder="Search resident or diagnosis…" value={searchDis} onChange={e => setSearchDis(e.target.value)}
                 className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
             </div>
             <div className="relative">
               <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <select value={filterDisStatus} onChange={e => setFilterDisStatus(e.target.value)}
+              <select aria-label="Filter by discharge status" value={filterDisStatus} onChange={e => setFilterDisStatus(e.target.value)}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                 {[["","All Status"],["received","Received"],["reviewed","Reviewed"],["action_required","Action Required"],["completed","Completed"]].map(([v,l]) =>
@@ -553,7 +553,7 @@ export default function GPIntegrationPage() {
         <div className="space-y-3">
           <div className="relative">
             <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-            <input type="text" placeholder="Search practice or GP name…" value={searchGP} onChange={e => setSearchGP(e.target.value)}
+            <input aria-label="Search practice or GP name" type="text" placeholder="Search practice or GP name…" value={searchGP} onChange={e => setSearchGP(e.target.value)}
               className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
               style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
           </div>
@@ -605,7 +605,7 @@ export default function GPIntegrationPage() {
         <div className="space-y-3">
           <div className="relative">
             <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-            <input type="text" placeholder="Search hospital or department…" value={searchHosp} onChange={e => setSearchHosp(e.target.value)}
+            <input aria-label="Search hospital or department" type="text" placeholder="Search hospital or department…" value={searchHosp} onChange={e => setSearchHosp(e.target.value)}
               className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
               style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
           </div>
@@ -658,17 +658,17 @@ export default function GPIntegrationPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">New Referral</h3>
-              <button onClick={() => setShowNewReferral(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowNewReferral(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
-                { label: "Resident *", el: <select value={refForm.resident} onChange={e => setRefForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}><option value="">Select resident…</option>{residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
-                { label: "Referral Type", el: <select value={refForm.referral_type} onChange={e => setRefForm(f => ({ ...f, referral_type: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>{REFERRAL_TYPES.map(t => <option key={t} value={t}>{REFERRAL_TYPE_LABEL[t]}</option>)}</select> },
-                { label: "Referred To *", el: <input value={refForm.referred_to} onChange={e => setRefForm(f => ({ ...f, referred_to: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Dr Smith / City Hospital Cardiology…" /> },
-                { label: "Urgency", el: <select value={refForm.urgency} onChange={e => setRefForm(f => ({ ...f, urgency: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}><option value="routine">Routine</option><option value="urgent">Urgent</option><option value="emergency">Emergency</option></select> },
-                { label: "Referral Date *", el: <input type="date" value={refForm.referral_date} onChange={e => setRefForm(f => ({ ...f, referral_date: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
-                { label: "Appointment Date (if known)", el: <input type="datetime-local" value={refForm.appointment_date} onChange={e => setRefForm(f => ({ ...f, appointment_date: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
-                { label: "Reason *", el: <textarea rows={3} placeholder="Reason for referral…" value={refForm.reason} onChange={e => setRefForm(f => ({ ...f, reason: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} /> },
+                { label: "Resident *", el: <select aria-label="Resident" value={refForm.resident} onChange={e => setRefForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}><option value="">Select resident…</option>{residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
+                { label: "Referral Type", el: <select aria-label="Referral Type" value={refForm.referral_type} onChange={e => setRefForm(f => ({ ...f, referral_type: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>{REFERRAL_TYPES.map(t => <option key={t} value={t}>{REFERRAL_TYPE_LABEL[t]}</option>)}</select> },
+                { label: "Referred To *", el: <input aria-label="Referred To" value={refForm.referred_to} onChange={e => setRefForm(f => ({ ...f, referred_to: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Dr Smith / City Hospital Cardiology…" /> },
+                { label: "Urgency", el: <select aria-label="Urgency" value={refForm.urgency} onChange={e => setRefForm(f => ({ ...f, urgency: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}><option value="routine">Routine</option><option value="urgent">Urgent</option><option value="emergency">Emergency</option></select> },
+                { label: "Referral Date *", el: <input aria-label="Referral Date" type="date" value={refForm.referral_date} onChange={e => setRefForm(f => ({ ...f, referral_date: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
+                { label: "Appointment Date (if known)", el: <input aria-label="Appointment Date (if known)" type="datetime-local" value={refForm.appointment_date} onChange={e => setRefForm(f => ({ ...f, appointment_date: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
+                { label: "Reason *", el: <textarea aria-label="Reason" rows={3} placeholder="Reason for referral…" value={refForm.reason} onChange={e => setRefForm(f => ({ ...f, reason: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} /> },
               ].map(({ label, el }) => (
                 <div key={label}><label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>{label}</label>{el}</div>
               ))}
@@ -696,7 +696,7 @@ export default function GPIntegrationPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add GP Contact</h3>
-              <button onClick={() => setShowNewGP(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowNewGP(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
@@ -707,12 +707,12 @@ export default function GPIntegrationPage() {
                 { label: "Email",           key: "email",         placeholder: "admin@practise.nhs.uk" },
               ].map(({ label, key, placeholder }) => (
                 <div key={key}><label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>{label}</label>
-                  <input value={gpForm[key as keyof typeof gpForm]} onChange={e => setGpForm(f => ({ ...f, [key]: e.target.value }))}
+                  <input aria-label={label} value={gpForm[key as keyof typeof gpForm]} onChange={e => setGpForm(f => ({ ...f, [key]: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder={placeholder} />
                 </div>
               ))}
               <div><label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Address</label>
-                <textarea rows={2} value={gpForm.address} onChange={e => setGpForm(f => ({ ...f, address: e.target.value }))}
+                <textarea aria-label="Address" rows={2} value={gpForm.address} onChange={e => setGpForm(f => ({ ...f, address: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} placeholder="123 High Street, London…" />
               </div>
             </div>
@@ -739,7 +739,7 @@ export default function GPIntegrationPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Hospital Contact</h3>
-              <button onClick={() => setShowNewHospital(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowNewHospital(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
@@ -748,16 +748,16 @@ export default function GPIntegrationPage() {
                 { label: "Phone",           key: "phone",         placeholder: "01234 567890" },
               ].map(({ label, key, placeholder }) => (
                 <div key={key}><label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>{label}</label>
-                  <input value={hospForm[key as keyof typeof hospForm]} onChange={e => setHospForm(f => ({ ...f, [key]: e.target.value }))}
+                  <input aria-label={label} value={hospForm[key as keyof typeof hospForm]} onChange={e => setHospForm(f => ({ ...f, [key]: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder={placeholder} />
                 </div>
               ))}
               <div><label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Address</label>
-                <textarea rows={2} value={hospForm.address} onChange={e => setHospForm(f => ({ ...f, address: e.target.value }))}
+                <textarea aria-label="Address" rows={2} value={hospForm.address} onChange={e => setHospForm(f => ({ ...f, address: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} placeholder="Hospital Road, London…" />
               </div>
               <div><label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Notes</label>
-                <textarea rows={2} value={hospForm.notes} onChange={e => setHospForm(f => ({ ...f, notes: e.target.value }))}
+                <textarea aria-label="Notes" rows={2} value={hospForm.notes} onChange={e => setHospForm(f => ({ ...f, notes: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} placeholder="Any additional notes…" />
               </div>
             </div>

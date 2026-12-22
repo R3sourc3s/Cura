@@ -189,7 +189,7 @@ export default function DevicesPage() {
 
                   <div className="flex items-center gap-2 flex-shrink-0">
                     {can("devices.manage") ? (
-                      <select value={d.resident ?? ""} onChange={e => assignResident(d, e.target.value)}
+                      <select aria-label={`Resident for ${d.name}`} value={d.resident ?? ""} onChange={e => assignResident(d, e.target.value)}
                         className="text-xs px-2.5 py-1.5 rounded-lg outline-none" style={inputStyle}>
                         <option value="">Unassigned</option>
                         {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
@@ -224,26 +224,26 @@ export default function DevicesPage() {
             <div className="space-y-3">
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Name *</label>
-                <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="e.g. Margaret's fall pendant" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Name" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="e.g. Margaret's fall pendant" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Type</label>
-                <select value={form.device_type} onChange={e => setForm(f => ({ ...f, device_type: e.target.value as DeviceType }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+                <select aria-label="Type" value={form.device_type} onChange={e => setForm(f => ({ ...f, device_type: e.target.value as DeviceType }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                   {DEVICE_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
                 </select>
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Device ID *</label>
-                <input value={form.external_id} onChange={e => setForm(f => ({ ...f, external_id: e.target.value }))} placeholder="Serial number / gateway ID" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Device ID" value={form.external_id} onChange={e => setForm(f => ({ ...f, external_id: e.target.value }))} placeholder="Serial number / gateway ID" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
                 <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>Must match the ID the device sends when reporting data.</p>
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Manufacturer</label>
-                <input value={form.manufacturer} onChange={e => setForm(f => ({ ...f, manufacturer: e.target.value }))} placeholder="Optional" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Manufacturer" value={form.manufacturer} onChange={e => setForm(f => ({ ...f, manufacturer: e.target.value }))} placeholder="Optional" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Assign to resident</label>
-                <select value={form.resident} onChange={e => setForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+                <select aria-label="Assign to resident" value={form.resident} onChange={e => setForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                   <option value="">Unassigned for now</option>
                   {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
                 </select>

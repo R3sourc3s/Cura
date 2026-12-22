@@ -13,6 +13,7 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import VoiceInputButton from "@/components/ui/VoiceInputButton";
 import { useSafetyCheck } from "@/components/medications/SafetyCheck";
 import MedicationInsights from "./MedicationInsights";
+import Field from "@/components/ui/Field";
 
 const STATUS_CONFIG = {
   given:    { icon: CheckCircle, color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)", label: "Given" },
@@ -43,16 +44,6 @@ function GlassCard({ children, className = "" }: { children: React.ReactNode; cl
   );
 }
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
-      </label>
-      {children}
-    </div>
-  );
-}
 
 const BLANK = {
   resident: "",
@@ -169,7 +160,7 @@ function MedModal({ initial, residents, onClose, onSaved }: { initial?: Medicati
               {initial ? "Edit Medication" : "Add Medication"}
             </h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -185,7 +176,7 @@ function MedModal({ initial, residents, onClose, onSaved }: { initial?: Medicati
 
           {!initial && (
             <div className="rounded-xl p-3.5" style={{ background: "rgba(109, 79, 209,0.06)", border: "1px dashed rgba(109, 79, 209,0.3)" }}>
-              <input ref={fileInputRef} type="file" accept="image/*" capture="environment" className="hidden"
+              <input aria-label="Prescription photo" ref={fileInputRef} type="file" accept="image/*" capture="environment" className="hidden"
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) handleScanPrescription(f); e.target.value = ""; }} />
               <button type="button" onClick={() => fileInputRef.current?.click()} disabled={scanning}
                 className="w-full flex items-center justify-center gap-2 py-2 text-sm font-semibold rounded-lg disabled:opacity-60"
@@ -284,7 +275,7 @@ function MedModal({ initial, residents, onClose, onSaved }: { initial?: Medicati
                 <div className={`w-4 h-4 bg-white rounded-full shadow transition-transform ${form.is_controlled ? "translate-x-5" : "translate-x-0"}`} />
               </div>
               <div>
-                <input type="checkbox" className="hidden" checked={form.is_controlled}
+                <input type="checkbox" className="sr-only toggle-input" checked={form.is_controlled}
                   onChange={(e) => set("is_controlled", e.target.checked)} />
                 <span className="text-sm font-medium text-white">Controlled Drug (CD)</span>
                 <p className="text-xs" style={{ color: "var(--text-muted)" }}>Requires additional authorisation</p>
@@ -297,7 +288,7 @@ function MedModal({ initial, residents, onClose, onSaved }: { initial?: Medicati
               <label className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>Notes</label>
               <VoiceInputButton onTranscript={(t) => set("notes", (form.notes ? form.notes + " " : "") + t)} title="Dictate notes" />
             </div>
-            <textarea className={inputCls} style={inputStyle} value={form.notes} rows={3}
+            <textarea aria-label="Notes" className={inputCls} style={inputStyle} value={form.notes} rows={3}
               onChange={(e) => set("notes", e.target.value)} placeholder="Additional notes… (or use the mic to dictate)" />
           </div>
         </form>
@@ -507,7 +498,7 @@ export default function MedicationsClient({ initialMeds, initialMar, initialResi
                       </div>
                     </div>
                     {can("medications.edit") && (
-                      <button onClick={() => { setEditMed(med); setShowModal(true); }}
+                      <button aria-label={`Edit ${med.drug_name}`} onClick={() => { setEditMed(med); setShowModal(true); }}
                         className="w-7 h-7 rounded-lg flex items-center justify-center"
                         style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-teal2)" }}>
                         <Edit2 size={12} />

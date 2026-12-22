@@ -120,14 +120,14 @@ export default function AppointmentsPage() {
       <div className="flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-48">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <input type="text" placeholder="Search resident or provider…" value={search} onChange={e => setSearch(e.target.value)} className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
+          <input aria-label="Search resident or provider" type="text" placeholder="Search resident or provider…" value={search} onChange={e => setSearch(e.target.value)} className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
         </div>
         {[
           { value: filterStatus, set: setFilterStatus, opts: [["","All Status"],["scheduled","Scheduled"],["completed","Completed"],["cancelled","Cancelled"],["dna","DNA"]] },
           { value: filterType, set: setFilterType, opts: [["","All Types"],["gp","GP"],["hospital","Hospital"],["specialist","Specialist"],["dentist","Dentist"],["optician","Optician"],["physio","Physio"],["other","Other"]] },
         ].map((f, i) => (
           <div key={i} className="relative">
-            <select value={f.value} onChange={e => f.set(e.target.value)} className="text-sm pl-3 pr-8 py-2 rounded-xl outline-none appearance-none" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }}>
+            <select value={f.value} onChange={e => f.set(e.target.value)} aria-label={`Filter: ${String(f.opts[0][1]).replace(/^All /, "")}`} className="text-sm pl-3 pr-8 py-2 rounded-xl outline-none appearance-none" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }}>
               {f.opts.map(([v,l]) => <option key={v} value={v}>{l}</option>)}
             </select>
             <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
@@ -173,14 +173,14 @@ export default function AppointmentsPage() {
       {showCreate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Appointment</h3><button onClick={() => setShowCreate(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Appointment</h3><button aria-label="Close" onClick={() => setShowCreate(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
             <div className="space-y-3">
               {[
-                { label:"Resident *", el:<select value={form.resident} onChange={e=>setForm(f=>({...f,resident:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}><option value="">Select…</option>{residents.map(r=><option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
-                { label:"Type", el:<select value={form.appointment_type} onChange={e=>setForm(f=>({...f,appointment_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>{Object.entries(TYPE_CFG).map(([k,v])=><option key={k} value={k}>{v.label}</option>)}</select> },
-                { label:"Provider / Doctor *", el:<input value={form.provider_name} onChange={e=>setForm(f=>({...f,provider_name:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Dr Smith, City Hospital…" /> },
-                { label:"Location", el:<input value={form.location} onChange={e=>setForm(f=>({...f,location:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Address or clinic" /> },
-                { label:"Date & Time *", el:<input type="datetime-local" value={form.scheduled_at} onChange={e=>setForm(f=>({...f,scheduled_at:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
+                { label:"Resident *", el:<select aria-label="Resident" value={form.resident} onChange={e=>setForm(f=>({...f,resident:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}><option value="">Select…</option>{residents.map(r=><option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
+                { label:"Type", el:<select aria-label="Type" value={form.appointment_type} onChange={e=>setForm(f=>({...f,appointment_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>{Object.entries(TYPE_CFG).map(([k,v])=><option key={k} value={k}>{v.label}</option>)}</select> },
+                { label:"Provider / Doctor *", el:<input aria-label="Provider / Doctor" value={form.provider_name} onChange={e=>setForm(f=>({...f,provider_name:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Dr Smith, City Hospital…" /> },
+                { label:"Location", el:<input aria-label="Location" value={form.location} onChange={e=>setForm(f=>({...f,location:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Address or clinic" /> },
+                { label:"Date & Time *", el:<input aria-label="Date & Time" type="datetime-local" value={form.scheduled_at} onChange={e=>setForm(f=>({...f,scheduled_at:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
               ].map(({label,el})=><div key={label}><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>{label}</label>{el}</div>)}
               <div className="flex gap-4">
                 {[{id:"escort",label:"Escort required",key:"escort_required"},{id:"transport",label:"Transport arranged",key:"transport_arranged"}].map(({id,label,key})=>(
@@ -203,18 +203,18 @@ export default function AppointmentsPage() {
       {editAppt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
-            <div className="flex items-center justify-between mb-3"><h3 className="text-base font-bold text-white">Update Appointment</h3><button onClick={()=>setEditAppt(null)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
+            <div className="flex items-center justify-between mb-3"><h3 className="text-base font-bold text-white">Update Appointment</h3><button aria-label="Close" onClick={()=>setEditAppt(null)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <p className="text-sm mb-5" style={{color:"var(--text-secondary)"}}>{editAppt.resident_name} — {editAppt.provider_name}</p>
             <div className="space-y-3">
               {[
-                { label:"Status", el:<select value={editForm.status} onChange={e=>setEditForm(f=>({...f,status:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>{Object.entries(STATUS_CFG).map(([k,v])=><option key={k} value={k}>{v.label}</option>)}</select> },
-                { label:"Outcome / Notes", el:<textarea rows={3} value={editForm.outcome} onChange={e=>setEditForm(f=>({...f,outcome:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} /> },
+                { label:"Status", el:<select aria-label="Status" value={editForm.status} onChange={e=>setEditForm(f=>({...f,status:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>{Object.entries(STATUS_CFG).map(([k,v])=><option key={k} value={k}>{v.label}</option>)}</select> },
+                { label:"Outcome / Notes", el:<textarea aria-label="Outcome / Notes" rows={3} value={editForm.outcome} onChange={e=>setEditForm(f=>({...f,outcome:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} /> },
               ].map(({label,el})=><div key={label}><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>{label}</label>{el}</div>)}
               <div className="flex items-center gap-2">
                 <input type="checkbox" id="fu" checked={editForm.follow_up_required} onChange={e=>setEditForm(f=>({...f,follow_up_required:e.target.checked}))} className="w-4 h-4 rounded" />
                 <label htmlFor="fu" className="text-sm" style={{color:"var(--text-secondary)"}}>Follow-up required</label>
               </div>
-              {editForm.follow_up_required && <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Follow-up Notes</label><textarea rows={2} value={editForm.follow_up_notes} onChange={e=>setEditForm(f=>({...f,follow_up_notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>}
+              {editForm.follow_up_required && <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Follow-up Notes</label><textarea aria-label="Follow-up Notes" rows={2} value={editForm.follow_up_notes} onChange={e=>setEditForm(f=>({...f,follow_up_notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>}
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setEditAppt(null)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>

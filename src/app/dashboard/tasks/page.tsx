@@ -232,7 +232,7 @@ export default function TasksPage() {
         <div className="flex items-center gap-2 mt-3">
           {/* Status dropdown */}
           <div className="relative flex-1">
-            <select
+            <select aria-label={`Status for ${task.title}`}
               disabled={isUpdating}
               value={task.status}
               onChange={e => updateStatus(task, e.target.value)}
@@ -306,7 +306,7 @@ export default function TasksPage() {
       <div className="flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-48">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <input
+          <input aria-label="Search tasks"
             type="text"
             placeholder="Search tasks…"
             value={search}
@@ -321,7 +321,7 @@ export default function TasksPage() {
         ].map((f, i) => (
           <div key={i} className="relative">
             <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-            <select
+            <select aria-label={`Filter: ${String(f.opts[0][1]).replace(/^All /, "")}`}
               value={f.value}
               onChange={e => f.set(e.target.value)}
               className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
@@ -387,7 +387,7 @@ export default function TasksPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Task</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
@@ -396,7 +396,7 @@ export default function TasksPage() {
               {/* Title */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Title *</label>
-                <input
+                <input aria-label="Title"
                   type="text"
                   placeholder="Task title…"
                   value={form.title}
@@ -409,7 +409,7 @@ export default function TasksPage() {
               {/* Description */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Description</label>
-                <textarea
+                <textarea aria-label="Description"
                   rows={3}
                   placeholder="Optional details…"
                   value={form.description}
@@ -423,7 +423,7 @@ export default function TasksPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Priority</label>
-                  <select
+                  <select aria-label="Priority"
                     value={form.priority}
                     onChange={e => setForm(f => ({ ...f, priority: e.target.value }))}
                     className={inputClass()}
@@ -434,7 +434,7 @@ export default function TasksPage() {
                 </div>
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Category</label>
-                  <select
+                  <select aria-label="Category"
                     value={form.category}
                     onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
                     className={inputClass()}
@@ -448,7 +448,7 @@ export default function TasksPage() {
               {/* Assigned to (text) */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Assigned To</label>
-                <input
+                <input aria-label="Assigned To"
                   type="text"
                   placeholder="Staff name…"
                   value={form.assigned_to_text}
@@ -461,7 +461,7 @@ export default function TasksPage() {
               {/* Resident (optional) */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Resident (optional)</label>
-                <select
+                <select aria-label="Resident (optional)"
                   value={form.resident}
                   onChange={e => setForm(f => ({ ...f, resident: e.target.value }))}
                   className={inputClass()}
@@ -475,7 +475,7 @@ export default function TasksPage() {
               {/* Due date */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Due Date</label>
-                <input
+                <input aria-label="Due Date"
                   type="datetime-local"
                   value={form.due_date}
                   onChange={e => setForm(f => ({ ...f, due_date: e.target.value }))}
@@ -487,7 +487,7 @@ export default function TasksPage() {
               {/* Notes */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Notes</label>
-                <textarea
+                <textarea aria-label="Notes"
                   rows={2}
                   placeholder="Additional notes…"
                   value={form.notes}

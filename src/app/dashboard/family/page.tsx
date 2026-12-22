@@ -330,7 +330,7 @@ export default function FamilyPage() {
           {/* Search */}
           <div className="relative max-w-sm">
             <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-            <input type="text" placeholder="Search name, email, resident…" value={memberSearch}
+            <input aria-label="Search name, email, resident" type="text" placeholder="Search name, email, resident…" value={memberSearch}
               onChange={e => setMemberSearch(e.target.value)}
               className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
               style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
@@ -430,7 +430,7 @@ export default function FamilyPage() {
           <div className="flex flex-wrap gap-3">
             <div className="relative flex-1 min-w-48">
               <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <input type="text" placeholder="Search subject, resident, sender…" value={msgSearch}
+              <input aria-label="Search subject, resident, sender" type="text" placeholder="Search subject, resident, sender…" value={msgSearch}
                 onChange={e => setMsgSearch(e.target.value)}
                 className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
@@ -448,7 +448,7 @@ export default function FamilyPage() {
               <div key={i} className="relative">
                 <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2"
                   style={{ color: "var(--text-muted)" }} />
-                <select value={f.value} onChange={e => f.set(e.target.value)}
+                <select value={f.value} onChange={e => f.set(e.target.value)} aria-label={`Filter: ${String(f.opts[0][1]).replace(/^All /, "")}`}
                   className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
                   style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                   {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -543,7 +543,7 @@ export default function FamilyPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Family Member</h3>
-              <button onClick={() => { setShowMemberModal(false); setMemberForm(blankMemberForm); }}
+              <button aria-label="Close" onClick={() => { setShowMemberModal(false); setMemberForm(blankMemberForm); }}
                 style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
@@ -552,7 +552,7 @@ export default function FamilyPage() {
               {/* Resident */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Resident *</label>
-                <select value={memberForm.resident}
+                <select aria-label="Resident" value={memberForm.resident}
                   onChange={e => setMemberForm(f => ({ ...f, resident: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()}>
                   <option value="">Select resident…</option>
@@ -563,13 +563,13 @@ export default function FamilyPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>First Name *</label>
-                  <input type="text" placeholder="First name" value={memberForm.first_name}
+                  <input aria-label="First Name" type="text" placeholder="First name" value={memberForm.first_name}
                     onChange={e => setMemberForm(f => ({ ...f, first_name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
                 </div>
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Last Name *</label>
-                  <input type="text" placeholder="Last name" value={memberForm.last_name}
+                  <input aria-label="Last Name" type="text" placeholder="Last name" value={memberForm.last_name}
                     onChange={e => setMemberForm(f => ({ ...f, last_name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
                 </div>
@@ -577,7 +577,7 @@ export default function FamilyPage() {
               {/* Relationship */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Relationship</label>
-                <select value={memberForm.relationship}
+                <select aria-label="Relationship" value={memberForm.relationship}
                   onChange={e => setMemberForm(f => ({ ...f, relationship: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()}>
                   {RELATIONSHIPS.map(r => <option key={r} value={r}>{REL_LABEL[r]}</option>)}
@@ -587,13 +587,13 @@ export default function FamilyPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Phone</label>
-                  <input type="tel" placeholder="+44…" value={memberForm.phone}
+                  <input aria-label="Phone" type="tel" placeholder="+44…" value={memberForm.phone}
                     onChange={e => setMemberForm(f => ({ ...f, phone: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
                 </div>
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Email</label>
-                  <input type="email" placeholder="email@example.com" value={memberForm.email}
+                  <input aria-label="Email" type="email" placeholder="email@example.com" value={memberForm.email}
                     onChange={e => setMemberForm(f => ({ ...f, email: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
                 </div>
@@ -618,7 +618,7 @@ export default function FamilyPage() {
               {/* Notes */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Notes</label>
-                <textarea rows={3} placeholder="Any additional notes…" value={memberForm.notes}
+                <textarea aria-label="Notes" rows={3} placeholder="Any additional notes…" value={memberForm.notes}
                   onChange={e => setMemberForm(f => ({ ...f, notes: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={fieldStyle()} />
               </div>
@@ -648,7 +648,7 @@ export default function FamilyPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">New Message to Family</h3>
-              <button onClick={() => { setShowMessageModal(false); setMessageForm(blankMessageForm); }}
+              <button aria-label="Close" onClick={() => { setShowMessageModal(false); setMessageForm(blankMessageForm); }}
                 style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
@@ -657,7 +657,7 @@ export default function FamilyPage() {
               {/* Resident */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Resident *</label>
-                <select value={messageForm.resident}
+                <select aria-label="Resident" value={messageForm.resident}
                   onChange={e => setMessageForm(f => ({ ...f, resident: e.target.value, family_member: "" }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()}>
                   <option value="">Select resident…</option>
@@ -667,7 +667,7 @@ export default function FamilyPage() {
               {/* Family Member (optional) */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Family Member (optional)</label>
-                <select value={messageForm.family_member}
+                <select aria-label="Family Member (optional)" value={messageForm.family_member}
                   onChange={e => setMessageForm(f => ({ ...f, family_member: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()}
                   disabled={!messageForm.resident}>
@@ -680,14 +680,14 @@ export default function FamilyPage() {
               {/* Subject */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Subject *</label>
-                <input type="text" placeholder="Message subject…" value={messageForm.subject}
+                <input aria-label="Subject" type="text" placeholder="Message subject…" value={messageForm.subject}
                   onChange={e => setMessageForm(f => ({ ...f, subject: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
               </div>
               {/* Body */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Message *</label>
-                <textarea rows={5} placeholder="Write your message…" value={messageForm.body}
+                <textarea aria-label="Message" rows={5} placeholder="Write your message…" value={messageForm.body}
                   onChange={e => setMessageForm(f => ({ ...f, body: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={fieldStyle()} />
               </div>

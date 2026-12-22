@@ -311,3 +311,13 @@ body {
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
+
+/* ── Accessibility: switch-style toggles ───────────────────────
+   The real checkbox is visually hidden (still focusable); show the
+   focus ring on the whole switch row instead. */
+label:has(> input.toggle-input:focus-visible),
+label:has(> div > input.toggle-input:focus-visible) {
+  outline: 2px solid var(--c-teal2);
+  outline-offset: 3px;
+  border-radius: 10px;
+}

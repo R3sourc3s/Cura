@@ -59,7 +59,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-medium mb-2" style={{ color: "var(--text-secondary)" }}>Username</label>
-              <input
+              <input aria-label="Username"
                 type="text"
                 value={form.username}
                 onChange={(e) => setForm({ ...form, username: e.target.value })}
@@ -80,7 +80,7 @@ export default function LoginPage() {
                 </Link>
               </div>
               <div className="relative">
-                <input
+                <input aria-label="Password"
                   type={showPassword ? "text" : "password"}
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -91,7 +91,7 @@ export default function LoginPage() {
                   onFocus={e => (e.target.style.borderColor = "rgba(13, 148, 136,0.5)")}
                   onBlur={e => (e.target.style.borderColor = "var(--border)")}
                 />
-                <button type="button" onClick={() => setShowPassword(!showPassword)}
+                <button aria-label={showPassword ? "Hide password" : "Show password"} type="button" onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
                   style={{ color: "var(--text-muted)" }}>
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}

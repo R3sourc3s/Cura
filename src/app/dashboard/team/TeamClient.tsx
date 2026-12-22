@@ -11,6 +11,7 @@ import {
   Users, Plus, X, Save, Search, Shield, Edit2, Trash2,
   CheckCircle, XCircle, Mail, Phone,
 } from "lucide-react";
+import Field from "@/components/ui/Field";
 
 const ROLES: { value: User["role"]; label: string; color: string; bg: string }[] = [
   { value: "admin",   label: "Admin",        color: "var(--c-red)", bg: "rgba(239,68,68,0.12)"   },
@@ -31,16 +32,6 @@ const inputStyle = {
   color: "var(--text-primary)",
 };
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
-      </label>
-      {children}
-    </div>
-  );
-}
 
 function Avatar({ user, size = 36 }: { user: User; size?: number }) {
   const initials = `${user.first_name[0] ?? ""}${user.last_name[0] ?? ""}`.toUpperCase();
@@ -117,7 +108,7 @@ function UserModal({ user, onClose, onSaved }: {
             </div>
             <h2 className="text-base font-bold text-white">{isEdit ? `Edit ${user.full_name}` : "Add Team Member"}</h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -329,7 +320,7 @@ export default function TeamClient({ initialUsers }: { initialUsers: User[] }) {
 
       <div className="relative">
         <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-        <input
+        <input aria-label="Search by name, email or username"
           className="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl outline-none"
           style={{ background: "var(--bg-card)", border: "1px solid var(--bg-card-hover)", color: "var(--text-primary)" }}
           placeholder="Search by name, email or username…"
@@ -394,7 +385,7 @@ export default function TeamClient({ initialUsers }: { initialUsers: User[] }) {
                     <div className="flex items-center gap-2 justify-end">
                       {can("team.manage") && (
                         <>
-                          <button onClick={() => setEditUser(u)}
+                          <button aria-label={`Edit ${u.full_name}`} onClick={() => setEditUser(u)}
                             className="w-7 h-7 rounded-lg flex items-center justify-center"
                             style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)" }}>
                             <Edit2 size={12} style={{ color: "var(--text-secondary)" }} />

@@ -326,7 +326,7 @@ export default function RecruitmentPage() {
           <div className="flex flex-wrap gap-3">
             <div className="relative flex-1 min-w-48">
               <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <input type="text" placeholder="Search title or department…" value={jobSearch}
+              <input aria-label="Search title or department" type="text" placeholder="Search title or department…" value={jobSearch}
                 onChange={e => setJobSearch(e.target.value)}
                 className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
@@ -337,7 +337,7 @@ export default function RecruitmentPage() {
             ].map((f, i) => (
               <div key={i} className="relative">
                 <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-                <select value={f.value} onChange={e => f.set(e.target.value)}
+                <select value={f.value} onChange={e => f.set(e.target.value)} aria-label={`Filter: ${String(f.opts[0][1]).replace(/^All /, "")}`}
                   className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
                   style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                   {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -445,14 +445,14 @@ export default function RecruitmentPage() {
           <div className="flex flex-wrap gap-3">
             <div className="relative flex-1 min-w-48">
               <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <input type="text" placeholder="Search name or email…" value={appSearch}
+              <input aria-label="Search name or email" type="text" placeholder="Search name or email…" value={appSearch}
                 onChange={e => setAppSearch(e.target.value)}
                 className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
             </div>
             <div className="relative">
               <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <select value={selectedJob} onChange={e => setSelectedJob(e.target.value === "" ? "" : Number(e.target.value))}
+              <select aria-label="Filter by job" value={selectedJob} onChange={e => setSelectedJob(e.target.value === "" ? "" : Number(e.target.value))}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                 <option value="">All Jobs</option>
@@ -539,7 +539,7 @@ export default function RecruitmentPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Job Posting</h3>
-              <button onClick={() => setShowJobModal(false)} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={() => setShowJobModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
@@ -547,20 +547,20 @@ export default function RecruitmentPage() {
               {[
                 {
                   label: "Job Title *",
-                  el: <input type="text" placeholder="e.g. Senior Care Assistant" value={jobForm.title}
+                  el: <input aria-label="Job Title" type="text" placeholder="e.g. Senior Care Assistant" value={jobForm.title}
                     onChange={e => setJobForm(f => ({ ...f, title: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Department",
-                  el: <input type="text" placeholder="e.g. Dementia Care" value={jobForm.department}
+                  el: <input aria-label="Department" type="text" placeholder="e.g. Dementia Care" value={jobForm.department}
                     onChange={e => setJobForm(f => ({ ...f, department: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Contract Type",
                   el: (
-                    <select value={jobForm.contract_type}
+                    <select aria-label="Contract Type" value={jobForm.contract_type}
                       onChange={e => setJobForm(f => ({ ...f, contract_type: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE}>
                       {Object.entries(CONTRACT_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -570,7 +570,7 @@ export default function RecruitmentPage() {
                 {
                   label: "Status",
                   el: (
-                    <select value={jobForm.status}
+                    <select aria-label="Status" value={jobForm.status}
                       onChange={e => setJobForm(f => ({ ...f, status: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE}>
                       {Object.entries(JOB_STATUS_CFG).map(([v, c]) => <option key={v} value={v}>{c.label}</option>)}
@@ -579,25 +579,25 @@ export default function RecruitmentPage() {
                 },
                 {
                   label: "Salary Range",
-                  el: <input type="text" placeholder="e.g. £25,000–£28,000 pa" value={jobForm.salary_range}
+                  el: <input aria-label="Salary Range" type="text" placeholder="e.g. £25,000–£28,000 pa" value={jobForm.salary_range}
                     onChange={e => setJobForm(f => ({ ...f, salary_range: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Posted Date",
-                  el: <input type="date" value={jobForm.posted_date}
+                  el: <input aria-label="Posted Date" type="date" value={jobForm.posted_date}
                     onChange={e => setJobForm(f => ({ ...f, posted_date: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Closing Date",
-                  el: <input type="date" value={jobForm.closing_date}
+                  el: <input aria-label="Closing Date" type="date" value={jobForm.closing_date}
                     onChange={e => setJobForm(f => ({ ...f, closing_date: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Description",
-                  el: <textarea rows={4} placeholder="Describe the role and requirements…" value={jobForm.description}
+                  el: <textarea aria-label="Description" rows={4} placeholder="Describe the role and requirements…" value={jobForm.description}
                     onChange={e => setJobForm(f => ({ ...f, description: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={FIELD_STYLE} />,
                 },
@@ -634,7 +634,7 @@ export default function RecruitmentPage() {
               <h3 className="text-base font-bold text-white">
                 {editingApp ? "Edit Applicant" : "Add Applicant"}
               </h3>
-              <button onClick={closeAppModal} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={closeAppModal} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
@@ -643,7 +643,7 @@ export default function RecruitmentPage() {
                 {
                   label: "Job Posting *",
                   el: (
-                    <select value={appForm.job_posting}
+                    <select aria-label="Job Posting" value={appForm.job_posting}
                       onChange={e => setAppForm(f => ({ ...f, job_posting: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE}>
                       <option value="">Select job posting…</option>
@@ -653,32 +653,32 @@ export default function RecruitmentPage() {
                 },
                 {
                   label: "First Name *",
-                  el: <input type="text" placeholder="First name" value={appForm.first_name}
+                  el: <input aria-label="First Name" type="text" placeholder="First name" value={appForm.first_name}
                     onChange={e => setAppForm(f => ({ ...f, first_name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Last Name *",
-                  el: <input type="text" placeholder="Last name" value={appForm.last_name}
+                  el: <input aria-label="Last Name" type="text" placeholder="Last name" value={appForm.last_name}
                     onChange={e => setAppForm(f => ({ ...f, last_name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Email *",
-                  el: <input type="email" placeholder="email@example.com" value={appForm.email}
+                  el: <input aria-label="Email" type="email" placeholder="email@example.com" value={appForm.email}
                     onChange={e => setAppForm(f => ({ ...f, email: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Phone",
-                  el: <input type="tel" placeholder="+44 7700 000000" value={appForm.phone}
+                  el: <input aria-label="Phone" type="tel" placeholder="+44 7700 000000" value={appForm.phone}
                     onChange={e => setAppForm(f => ({ ...f, phone: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Status",
                   el: (
-                    <select value={appForm.status}
+                    <select aria-label="Status" value={appForm.status}
                       onChange={e => setAppForm(f => ({ ...f, status: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE}>
                       {Object.entries(APP_STATUS_CFG).map(([v, c]) => <option key={v} value={v}>{c.label}</option>)}
@@ -687,13 +687,13 @@ export default function RecruitmentPage() {
                 },
                 {
                   label: "Interview Date",
-                  el: <input type="datetime-local" value={appForm.interview_date}
+                  el: <input aria-label="Interview Date" type="datetime-local" value={appForm.interview_date}
                     onChange={e => setAppForm(f => ({ ...f, interview_date: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={FIELD_STYLE} />,
                 },
                 {
                   label: "Notes",
-                  el: <textarea rows={3} placeholder="Interview notes, feedback…" value={appForm.notes}
+                  el: <textarea aria-label="Notes" rows={3} placeholder="Interview notes, feedback…" value={appForm.notes}
                     onChange={e => setAppForm(f => ({ ...f, notes: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={FIELD_STYLE} />,
                 },

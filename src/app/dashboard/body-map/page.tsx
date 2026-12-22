@@ -203,7 +203,7 @@ export default function BodyMapPage() {
             <p className="text-xs" style={{ color:"var(--text-muted)" }}>Wound &amp; skin integrity tracker — body &amp; head views</p>
           </div>
         </div>
-        <select value={selectedResident} onChange={e => { setSelectedResident(e.target.value ? Number(e.target.value) : ""); setSelectedWound(null); }}
+        <select aria-label="Select resident" value={selectedResident} onChange={e => { setSelectedResident(e.target.value ? Number(e.target.value) : ""); setSelectedWound(null); }}
           className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
           <option value="">Select resident…</option>
           {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
@@ -479,21 +479,21 @@ export default function BodyMapPage() {
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Wound — {[...BODY_SIDES, ...HEAD_SIDES].find(s=>s.id===side)?.label ?? side}{side.startsWith("head-") ? " (Head)" : ""}</h3>
-              <button onClick={() => { setShowAddWound(false); setPendingClick(null); setFormError(null); }} style={{ color:"var(--text-muted)" }}><X size={18}/></button>
+              <button aria-label="Close" onClick={() => { setShowAddWound(false); setPendingClick(null); setFormError(null); }} style={{ color:"var(--text-muted)" }}><X size={18}/></button>
             </div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Wound Type</label>
-              <select value={woundForm.wound_type} onChange={e=>setWoundForm(f=>({...f,wound_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Wound Type" value={woundForm.wound_type} onChange={e=>setWoundForm(f=>({...f,wound_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 {WOUND_TYPES.map(t=><option key={t} value={t}>{WOUND_TYPE_LABEL[t]}</option>)}
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Grade</label>
-              <select value={woundForm.grade} onChange={e=>setWoundForm(f=>({...f,grade:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Grade" value={woundForm.grade} onChange={e=>setWoundForm(f=>({...f,grade:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 {GRADES.map(g=><option key={g} value={g}>{GRADE_LABEL[g]}</option>)}
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>First Observed *</label>
-              <input type="date" value={woundForm.first_observed} onChange={e=>setWoundForm(f=>({...f,first_observed:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+              <input aria-label="First Observed" type="date" value={woundForm.first_observed} onChange={e=>setWoundForm(f=>({...f,first_observed:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Description <span style={{color:"var(--c-red)"}}>*</span></label>
-              <textarea rows={2} value={woundForm.description} onChange={e=>{setWoundForm(f=>({...f,description:e.target.value})); if(formError) setFormError(null);}} placeholder="Describe the wound (required)" className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>
+              <textarea aria-label="Description" rows={2} value={woundForm.description} onChange={e=>{setWoundForm(f=>({...f,description:e.target.value})); if(formError) setFormError(null);}} placeholder="Describe the wound (required)" className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>
               <p className="text-xs px-2 py-1.5 rounded-lg" style={{ color:"var(--text-muted)", background:"var(--bg-card)" }}>
                 📍 {[...BODY_SIDES, ...HEAD_SIDES].find(s=>s.id===side)?.label ?? side}{side.startsWith("head-") ? " (Head)" : ""} · {pendingClick?.x}%, {pendingClick?.y}%
               </p>
@@ -515,25 +515,25 @@ export default function BodyMapPage() {
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">New Assessment</h3>
-              <button onClick={() => setShowAddAssessment(false)} style={{ color:"var(--text-muted)" }}><X size={18}/></button>
+              <button aria-label="Close" onClick={() => setShowAddAssessment(false)} style={{ color:"var(--text-muted)" }}><X size={18}/></button>
             </div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Assessment Date *</label>
-              <input type="date" value={assessForm.assessment_date} onChange={e=>setAssessForm(f=>({...f,assessment_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+              <input aria-label="Assessment Date" type="date" value={assessForm.assessment_date} onChange={e=>setAssessForm(f=>({...f,assessment_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               <div className="grid grid-cols-3 gap-2">
                 {(["length_cm","width_cm","depth_cm"] as const).map(key=>(
                   <div key={key}><label className="block text-xs mb-1 capitalize" style={{color:"var(--text-secondary)"}}>{key.replace("_cm"," (cm)")}</label>
-                  <input type="number" step="0.1" value={assessForm[key]} onChange={e=>setAssessForm(f=>({...f,[key]:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+                  <input aria-label={key.replace("_cm", " (cm)")} type="number" step="0.1" value={assessForm[key]} onChange={e=>setAssessForm(f=>({...f,[key]:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
                 ))}
               </div>
               {(["appearance","treatment","dressing_used"] as const).map(key=>(
                 <div key={key}><label className="block text-xs mb-1 capitalize" style={{color:"var(--text-secondary)"}}>{key.replace(/_/g," ")}</label>
-                <input value={assessForm[key]} onChange={e=>setAssessForm(f=>({...f,[key]:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+                <input aria-label={key.replace(/_/g, " ")} value={assessForm[key]} onChange={e=>setAssessForm(f=>({...f,[key]:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               ))}
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Next Review Date</label>
-              <input type="date" value={assessForm.next_review} onChange={e=>setAssessForm(f=>({...f,next_review:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+              <input aria-label="Next Review Date" type="date" value={assessForm.next_review} onChange={e=>setAssessForm(f=>({...f,next_review:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Notes</label>
-              <textarea rows={2} value={assessForm.notes} onChange={e=>setAssessForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>
+              <textarea aria-label="Notes" rows={2} value={assessForm.notes} onChange={e=>setAssessForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowAddAssessment(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card)",color:"var(--text-secondary)",border:"1px solid var(--border)"}}>Cancel</button>
@@ -553,7 +553,7 @@ export default function BodyMapPage() {
                 </div>
                 <h3 className="text-base font-bold text-white">Delete Wound Record</h3>
               </div>
-              <button onClick={() => setDeleteModal(null)} style={{ color:"var(--text-muted)" }}><X size={18}/></button>
+              <button aria-label="Close" onClick={() => setDeleteModal(null)} style={{ color:"var(--text-muted)" }}><X size={18}/></button>
             </div>
 
             <div className="rounded-xl p-3 mb-4" style={{ background:"rgba(248,113,113,0.06)", border:"1px solid rgba(248,113,113,0.12)" }}>
@@ -572,7 +572,7 @@ export default function BodyMapPage() {
                 <label className="block text-xs font-semibold mb-1.5" style={{ color:"var(--text-secondary)" }}>
                   Reason for deletion <span style={{ color:"var(--c-red)" }}>*</span>
                 </label>
-                <textarea
+                <textarea aria-label="Reason for deletion"
                   rows={3}
                   placeholder="e.g. Duplicate entry, recorded in error, wound merged with another record…"
                   value={deleteReason}

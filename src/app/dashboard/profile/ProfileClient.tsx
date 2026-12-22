@@ -6,6 +6,7 @@ import type { User } from "@/types";
 import { useToast } from "@/components/Toast";
 import { UserCircle, Save, Lock, Phone, Mail, BadgeCheck, FolderOpen } from "lucide-react";
 import LinkedDocuments from "@/components/documents/LinkedDocuments";
+import Field from "@/components/ui/Field";
 
 const ROLE_LABELS: Record<string, string> = {
   admin: "Admin", manager: "Care Manager", nurse: "Nurse", carer: "Carer", hr: "HR",
@@ -27,14 +28,6 @@ function Section({ title, icon: Icon, children }: { title: string; icon: React.E
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>{label}</label>
-      {children}
-    </div>
-  );
-}
 
 export default function ProfileClient({ initialUser }: { initialUser: User }) {
   const { toast } = useToast();
@@ -129,7 +122,7 @@ export default function ProfileClient({ initialUser }: { initialUser: User }) {
           <Field label="Phone">
             <div className="relative">
               <Phone size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <input className={`${inputCls} pl-9`} style={inputStyle} value={profile.phone}
+              <input aria-label="Phone" className={`${inputCls} pl-9`} style={inputStyle} value={profile.phone}
                 onChange={(e) => setProfile((p) => ({ ...p, phone: e.target.value }))} placeholder="07700 900000" />
             </div>
           </Field>

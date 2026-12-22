@@ -156,22 +156,22 @@ export default function SafeguardingPage() {
       {showCreate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(239,68,68,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Raise Safeguarding Concern</h3><button onClick={()=>setShowCreate(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Raise Safeguarding Concern</h3><button aria-label="Close" onClick={()=>setShowCreate(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Resident *</label>
-              <select value={form.resident} onChange={e=>setForm(f=>({...f,resident:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Resident" value={form.resident} onChange={e=>setForm(f=>({...f,resident:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 <option value="">Select…</option>{residents.map(r=><option key={r.id} value={r.id}>{r.full_name}</option>)}
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Category *</label>
-              <select value={form.category} onChange={e=>setForm(f=>({...f,category:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Category" value={form.category} onChange={e=>setForm(f=>({...f,category:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 {Object.entries(CATEGORIES).map(([k,v])=><option key={k} value={k}>{v}</option>)}
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Date Raised</label>
-              <input type="date" value={form.date_raised} onChange={e=>setForm(f=>({...f,date_raised:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+              <input aria-label="Date Raised" type="date" value={form.date_raised} onChange={e=>setForm(f=>({...f,date_raised:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Description *</label>
-              <textarea rows={3} value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} placeholder="Describe the concern in detail…"/></div>
+              <textarea aria-label="Description" rows={3} value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} placeholder="Describe the concern in detail…"/></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Immediate Action Taken</label>
-              <textarea rows={2} value={form.immediate_action_taken} onChange={e=>setForm(f=>({...f,immediate_action_taken:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>
+              <textarea aria-label="Immediate Action Taken" rows={2} value={form.immediate_action_taken} onChange={e=>setForm(f=>({...f,immediate_action_taken:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={form.referred_to_authority} onChange={e=>setForm(f=>({...f,referred_to_authority:e.target.checked}))} className="w-4 h-4 rounded"/>
                 <span className="text-sm" style={{color:"var(--text-secondary)"}}>Referred to local authority</span>
@@ -179,9 +179,9 @@ export default function SafeguardingPage() {
               {form.referred_to_authority && (
                 <div className="grid grid-cols-2 gap-2">
                   <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Referral Date</label>
-                  <input type="date" value={form.referral_date} onChange={e=>setForm(f=>({...f,referral_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+                  <input aria-label="Referral Date" type="date" value={form.referral_date} onChange={e=>setForm(f=>({...f,referral_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
                   <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Reference No.</label>
-                  <input value={form.referral_reference} onChange={e=>setForm(f=>({...f,referral_reference:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+                  <input aria-label="Reference No." value={form.referral_reference} onChange={e=>setForm(f=>({...f,referral_reference:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
                 </div>
               )}
             </div>

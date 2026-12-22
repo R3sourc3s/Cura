@@ -206,17 +206,17 @@ export default function DocumentsPage() {
       <div className="flex flex-col sm:flex-row gap-2">
         <div className="relative flex-1">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <input type="text" placeholder="Search documents…" value={search} onChange={e => setSearch(e.target.value)}
+          <input aria-label="Search documents" type="text" placeholder="Search documents…" value={search} onChange={e => setSearch(e.target.value)}
             className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
             style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }} />
         </div>
-        <select value={filterResident} onChange={e => { setFilterResident(e.target.value); if (e.target.value) setFilterStaff(""); }}
+        <select aria-label="Filter by resident" value={filterResident} onChange={e => { setFilterResident(e.target.value); if (e.target.value) setFilterStaff(""); }}
           className="text-sm px-3 py-2 rounded-xl outline-none sm:w-48"
           style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: filterResident ? "var(--text-primary)" : "var(--text-muted)" }}>
           <option value="">All residents</option>
           {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
         </select>
-        <select value={filterStaff} onChange={e => { setFilterStaff(e.target.value); if (e.target.value) setFilterResident(""); }}
+        <select aria-label="Filter by staff" value={filterStaff} onChange={e => { setFilterStaff(e.target.value); if (e.target.value) setFilterResident(""); }}
           className="text-sm px-3 py-2 rounded-xl outline-none sm:w-48"
           style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: filterStaff ? "var(--text-primary)" : "var(--text-muted)" }}>
           <option value="">All staff</option>
@@ -308,15 +308,15 @@ export default function DocumentsPage() {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-auto" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">{editDoc ? "Edit Document" : "Upload Document"}</h3><button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">{editDoc ? "Edit Document" : "Upload Document"}</h3><button aria-label="Close" onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
             <div className="space-y-3">
               <div>
                 <label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Title *</label>
-                <input value={form.title} onChange={e=>setForm(f=>({...f,title:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}} placeholder="Record name (e.g. Fire Safety Policy)" />
+                <input aria-label="Title" value={form.title} onChange={e=>setForm(f=>({...f,title:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}} placeholder="Record name (e.g. Fire Safety Policy)" />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Category</label>
-                <select value={form.category} onChange={e=>setForm(f=>({...f,category:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}}>{CATEGORIES.map(c=><option key={c} value={c}>{CAT_LABEL[c]}</option>)}</select>
+                <select aria-label="Category" value={form.category} onChange={e=>setForm(f=>({...f,category:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}}>{CATEGORIES.map(c=><option key={c} value={c}>{CAT_LABEL[c]}</option>)}</select>
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Link to (optional)</label>
@@ -330,13 +330,13 @@ export default function DocumentsPage() {
                   ))}
                 </div>
                 {linkType === "resident" && (
-                  <select value={form.resident} onChange={e=>setForm(f=>({...f,resident:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}}>
+                  <select aria-label="Resident" value={form.resident} onChange={e=>setForm(f=>({...f,resident:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}}>
                     <option value="">Select resident…</option>
                     {residents.map(r=><option key={r.id} value={r.id}>{r.full_name}</option>)}
                   </select>
                 )}
                 {linkType === "staff" && (
-                  <select value={form.staff_member} onChange={e=>setForm(f=>({...f,staff_member:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}}>
+                  <select aria-label="Staff member" value={form.staff_member} onChange={e=>setForm(f=>({...f,staff_member:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}}>
                     <option value="">Select staff member…</option>
                     {staff.map(s=><option key={s.id} value={s.id}>{s.full_name}{s.role?` (${s.role})`:""}</option>)}
                   </select>
@@ -361,7 +361,7 @@ export default function DocumentsPage() {
 
               <div>
                 <label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>{editDoc ? "Add more files" : "Files *"}</label>
-                <input type="file" multiple onChange={e=>setFiles(Array.from(e.target.files ?? []))} className="w-full text-sm px-3 py-2 rounded-xl" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-secondary)"}} />
+                <input aria-label={editDoc ? "Add more files" : "Files"} type="file" multiple onChange={e=>setFiles(Array.from(e.target.files ?? []))} className="w-full text-sm px-3 py-2 rounded-xl" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-secondary)"}} />
                 {files.length > 0 && (
                   <div className="mt-2 space-y-1 max-h-40 overflow-auto">
                     {files.map((f, i) => (
@@ -377,15 +377,15 @@ export default function DocumentsPage() {
 
               <div>
                 <label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Version</label>
-                <input value={form.version} onChange={e=>setForm(f=>({...f,version:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}} placeholder="e.g. 2.1" />
+                <input aria-label="Version" value={form.version} onChange={e=>setForm(f=>({...f,version:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}} placeholder="e.g. 2.1" />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Expiry Date</label>
-                <input type="date" value={form.expiry_date} onChange={e=>setForm(f=>({...f,expiry_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}} />
+                <input aria-label="Expiry Date" type="date" value={form.expiry_date} onChange={e=>setForm(f=>({...f,expiry_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}} />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Notes</label>
-                <textarea rows={2} value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}} />
+                <textarea aria-label="Notes" rows={2} value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={{background:"var(--input-bg)",border:"1px solid var(--border-strong)",color:"var(--text-primary)"}} />
               </div>
             </div>
             {error && <p className="mt-3 text-xs px-3 py-2 rounded-lg" style={{ background: "rgba(225,29,72,0.1)", color: "var(--c-red)" }}>{error}</p>}

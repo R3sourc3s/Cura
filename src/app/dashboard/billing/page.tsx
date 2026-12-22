@@ -244,7 +244,7 @@ export default function BillingPage() {
           <div className="flex flex-wrap gap-3">
             <div className="relative flex-1 min-w-48">
               <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <input
+              <input aria-label="Search resident or invoice number"
                 type="text"
                 placeholder="Search resident or invoice number…"
                 value={search}
@@ -255,7 +255,7 @@ export default function BillingPage() {
             </div>
             <div className="relative">
               <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <select
+              <select aria-label="Filter by status"
                 value={filterStatus}
                 onChange={e => setFilterStatus(e.target.value)}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
@@ -412,7 +412,7 @@ export default function BillingPage() {
           >
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">New Invoice</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
@@ -421,7 +421,7 @@ export default function BillingPage() {
                 {
                   label: "Resident *",
                   el: (
-                    <input
+                    <input aria-label="Resident"
                       type="text"
                       placeholder="Resident name or ID"
                       value={form.resident}
@@ -434,7 +434,7 @@ export default function BillingPage() {
                 {
                   label: "Invoice Number *",
                   el: (
-                    <input
+                    <input aria-label="Invoice Number"
                       type="text"
                       placeholder="e.g. 2024-001"
                       value={form.invoice_number}
@@ -447,7 +447,7 @@ export default function BillingPage() {
                 {
                   label: "Period Start *",
                   el: (
-                    <input
+                    <input aria-label="Period Start"
                       type="date"
                       value={form.period_start}
                       onChange={e => setForm(f => ({ ...f, period_start: e.target.value }))}
@@ -459,7 +459,7 @@ export default function BillingPage() {
                 {
                   label: "Period End *",
                   el: (
-                    <input
+                    <input aria-label="Period End"
                       type="date"
                       value={form.period_end}
                       onChange={e => setForm(f => ({ ...f, period_end: e.target.value }))}
@@ -471,7 +471,7 @@ export default function BillingPage() {
                 {
                   label: "Issue Date *",
                   el: (
-                    <input
+                    <input aria-label="Issue Date"
                       type="date"
                       value={form.issue_date}
                       onChange={e => setForm(f => ({ ...f, issue_date: e.target.value }))}
@@ -483,7 +483,7 @@ export default function BillingPage() {
                 {
                   label: "Due Date *",
                   el: (
-                    <input
+                    <input aria-label="Due Date"
                       type="date"
                       value={form.due_date}
                       onChange={e => setForm(f => ({ ...f, due_date: e.target.value }))}
@@ -495,7 +495,7 @@ export default function BillingPage() {
                 {
                   label: "Notes",
                   el: (
-                    <textarea
+                    <textarea aria-label="Notes"
                       rows={3}
                       placeholder="Optional notes…"
                       value={form.notes}

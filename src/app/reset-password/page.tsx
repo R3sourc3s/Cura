@@ -87,12 +87,12 @@ function ResetPasswordContent() {
             <div>
               <label className="block text-sm font-medium mb-2" style={{ color: "var(--text-secondary)" }}>New password</label>
               <div className="relative">
-                <input type={showPassword ? "text" : "password"} value={form.password}
+                <input aria-label="New password" type={showPassword ? "text" : "password"} value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   className="w-full px-4 py-3 pr-12 rounded-xl text-sm outline-none transition-all"
                   style={inputStyle} placeholder="At least 8 characters" required autoFocus
                   onFocus={inputFocus} onBlur={inputBlur} />
-                <button type="button" onClick={() => setShowPassword(!showPassword)}
+                <button aria-label={showPassword ? "Hide password" : "Show password"} type="button" onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors" style={{ color: "var(--text-muted)" }}>
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -102,12 +102,12 @@ function ResetPasswordContent() {
             <div>
               <label className="block text-sm font-medium mb-2" style={{ color: "var(--text-secondary)" }}>Confirm new password</label>
               <div className="relative">
-                <input type={showConfirm ? "text" : "password"} value={form.confirm}
+                <input aria-label="Confirm new password" type={showConfirm ? "text" : "password"} value={form.confirm}
                   onChange={(e) => setForm({ ...form, confirm: e.target.value })}
                   className="w-full px-4 py-3 pr-12 rounded-xl text-sm outline-none transition-all"
                   style={inputStyle} placeholder="Repeat your password" required
                   onFocus={inputFocus} onBlur={inputBlur} />
-                <button type="button" onClick={() => setShowConfirm(!showConfirm)}
+                <button aria-label={showConfirm ? "Hide password" : "Show password"} type="button" onClick={() => setShowConfirm(!showConfirm)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors" style={{ color: "var(--text-muted)" }}>
                   {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>

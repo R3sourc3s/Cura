@@ -142,44 +142,44 @@ export default function AccreditationsPanel() {
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Accreditation</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Name *</label>
-                <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="e.g. Cyber Essentials Plus" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Name" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="e.g. Cyber Essentials Plus" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Category</label>
-                  <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value as Accreditation["category"] }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+                  <select aria-label="Category" value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value as Accreditation["category"] }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                     {Object.entries(CATEGORY_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Status</label>
-                  <select value={form.status} onChange={e => setForm(f => ({ ...f, status: e.target.value as Accreditation["status"] }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+                  <select aria-label="Status" value={form.status} onChange={e => setForm(f => ({ ...f, status: e.target.value as Accreditation["status"] }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                     {Object.entries(STATUS_CFG).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
                   </select>
                 </div>
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Issuing Body</label>
-                <input value={form.issuing_body} onChange={e => setForm(f => ({ ...f, issuing_body: e.target.value }))} placeholder="e.g. IASME" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Issuing Body" value={form.issuing_body} onChange={e => setForm(f => ({ ...f, issuing_body: e.target.value }))} placeholder="e.g. IASME" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Valid From</label>
-                  <input type="date" value={form.valid_from} onChange={e => setForm(f => ({ ...f, valid_from: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                  <input aria-label="Valid From" type="date" value={form.valid_from} onChange={e => setForm(f => ({ ...f, valid_from: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
                 </div>
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Valid Until</label>
-                  <input type="date" value={form.valid_until} onChange={e => setForm(f => ({ ...f, valid_until: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                  <input aria-label="Valid Until" type="date" value={form.valid_until} onChange={e => setForm(f => ({ ...f, valid_until: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
                 </div>
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Reference Number</label>
-                <input value={form.reference_number} onChange={e => setForm(f => ({ ...f, reference_number: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Reference Number" value={form.reference_number} onChange={e => setForm(f => ({ ...f, reference_number: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
             </div>
             <div className="flex gap-3 mt-5">

@@ -251,7 +251,7 @@ export default function EnquiriesPage() {
       <div className="flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-48">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <input
+          <input aria-label="Search name, contact, email"
             type="text"
             placeholder="Search name, contact, email…"
             value={search}
@@ -280,7 +280,7 @@ export default function EnquiriesPage() {
         ].map((f, i) => (
           <div key={i} className="relative">
             <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-            <select
+            <select aria-label={`Filter: ${String(f.opts[0][1]).replace(/^All /, "")}`}
               value={f.value}
               onChange={e => f.set(e.target.value)}
               className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
@@ -405,7 +405,7 @@ export default function EnquiriesPage() {
           >
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Enquiry</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
@@ -414,7 +414,7 @@ export default function EnquiriesPage() {
               {/* Prospective Resident */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Prospective Resident Name *</label>
-                <input
+                <input aria-label="Prospective Resident Name"
                   type="text"
                   placeholder="Full name…"
                   value={form.prospective_resident_name}
@@ -426,7 +426,7 @@ export default function EnquiriesPage() {
 
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Date of Birth</label>
-                <input
+                <input aria-label="Date of Birth"
                   type="date"
                   value={form.date_of_birth}
                   onChange={e => setForm(f => ({ ...f, date_of_birth: e.target.value }))}
@@ -438,7 +438,7 @@ export default function EnquiriesPage() {
               {/* Contact */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Contact Name *</label>
-                <input
+                <input aria-label="Contact Name"
                   type="text"
                   placeholder="Contact person…"
                   value={form.contact_name}
@@ -450,7 +450,7 @@ export default function EnquiriesPage() {
 
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Relationship</label>
-                <input
+                <input aria-label="Relationship"
                   type="text"
                   placeholder="e.g. Son, Daughter, Social Worker…"
                   value={form.contact_relationship}
@@ -463,7 +463,7 @@ export default function EnquiriesPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Phone</label>
-                  <input
+                  <input aria-label="Phone"
                     type="tel"
                     placeholder="Contact phone…"
                     value={form.contact_phone}
@@ -474,7 +474,7 @@ export default function EnquiriesPage() {
                 </div>
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Email</label>
-                  <input
+                  <input aria-label="Email"
                     type="email"
                     placeholder="Contact email…"
                     value={form.contact_email}
@@ -490,7 +490,7 @@ export default function EnquiriesPage() {
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Funding Type</label>
                   <div className="relative">
-                    <select
+                    <select aria-label="Funding Type"
                       value={form.funding_type}
                       onChange={e => setForm(f => ({ ...f, funding_type: e.target.value }))}
                       className="w-full text-sm px-3 pr-8 py-2 rounded-xl outline-none appearance-none"
@@ -506,7 +506,7 @@ export default function EnquiriesPage() {
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Status</label>
                   <div className="relative">
-                    <select
+                    <select aria-label="Status"
                       value={form.status}
                       onChange={e => setForm(f => ({ ...f, status: e.target.value }))}
                       className="w-full text-sm px-3 pr-8 py-2 rounded-xl outline-none appearance-none"
@@ -525,7 +525,7 @@ export default function EnquiriesPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Enquiry Date *</label>
-                  <input
+                  <input aria-label="Enquiry Date"
                     type="date"
                     value={form.enquiry_date}
                     onChange={e => setForm(f => ({ ...f, enquiry_date: e.target.value }))}
@@ -535,7 +535,7 @@ export default function EnquiriesPage() {
                 </div>
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Assessment Date</label>
-                  <input
+                  <input aria-label="Assessment Date"
                     type="datetime-local"
                     value={form.assessment_date}
                     onChange={e => setForm(f => ({ ...f, assessment_date: e.target.value }))}
@@ -548,7 +548,7 @@ export default function EnquiriesPage() {
               {/* Care Needs */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Care Needs</label>
-                <textarea
+                <textarea aria-label="Care Needs"
                   rows={3}
                   placeholder="Describe care requirements…"
                   value={form.care_needs}
@@ -561,7 +561,7 @@ export default function EnquiriesPage() {
               {/* Notes */}
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Notes</label>
-                <textarea
+                <textarea aria-label="Notes"
                   rows={2}
                   placeholder="Additional notes…"
                   value={form.notes}

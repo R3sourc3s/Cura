@@ -152,11 +152,11 @@ export default function NutritionPage() {
           <div><h1 className="text-lg font-bold text-white">Fluid & Nutrition</h1><p className="text-xs" style={{ color:"var(--text-muted)" }}>Daily intake monitoring</p></div>
         </div>
         <div className="flex items-center gap-3">
-          <select value={selectedResident} onChange={e => setSelectedResident(e.target.value ? Number(e.target.value) : "")} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+          <select aria-label="Select resident" value={selectedResident} onChange={e => setSelectedResident(e.target.value ? Number(e.target.value) : "")} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
             <option value="">Select resident…</option>
             {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
           </select>
-          <input type="date" value={date} onChange={e => setDate(e.target.value)} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+          <input aria-label="Date" type="date" value={date} onChange={e => setDate(e.target.value)} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
         </div>
       </div>
 
@@ -315,21 +315,21 @@ export default function NutritionPage() {
       {showPegSetup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(109, 79, 209,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Set Up PEG Chart</h3><button onClick={()=>setShowPegSetup(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Set Up PEG Chart</h3><button aria-label="Close" onClick={()=>setShowPegSetup(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Tube Type</label>
-              <select value={pegForm.tube_type} onChange={e=>setPegForm(f=>({...f,tube_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Tube Type" value={pegForm.tube_type} onChange={e=>setPegForm(f=>({...f,tube_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 <option value="peg">PEG</option><option value="rig">RIG</option><option value="ng">NG</option><option value="jejunostomy">Jejunostomy</option>
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Tube Size (Fr)</label>
-              <input value={pegForm.tube_size_fr} onChange={e=>setPegForm(f=>({...f,tube_size_fr:e.target.value}))} placeholder="e.g. 16Fr" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+              <input aria-label="Tube Size (Fr)" value={pegForm.tube_size_fr} onChange={e=>setPegForm(f=>({...f,tube_size_fr:e.target.value}))} placeholder="e.g. 16Fr" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Feed Regimen</label>
-              <input value={pegForm.feed_regimen} onChange={e=>setPegForm(f=>({...f,feed_regimen:e.target.value}))} placeholder="e.g. Nutrison 1.5kcal, 20:00–08:00" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+              <input aria-label="Feed Regimen" value={pegForm.feed_regimen} onChange={e=>setPegForm(f=>({...f,feed_regimen:e.target.value}))} placeholder="e.g. Nutrison 1.5kcal, 20:00–08:00" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               <div className="grid grid-cols-2 gap-3">
                 <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Rate (ml/hr)</label>
-                <input type="number" min="0" value={pegForm.feed_rate_ml_per_hr} onChange={e=>setPegForm(f=>({...f,feed_rate_ml_per_hr:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+                <input aria-label="Rate (ml/hr)" type="number" min="0" value={pegForm.feed_rate_ml_per_hr} onChange={e=>setPegForm(f=>({...f,feed_rate_ml_per_hr:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
                 <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Water flush (ml)</label>
-                <input type="number" min="0" value={pegForm.water_flush_ml} onChange={e=>setPegForm(f=>({...f,water_flush_ml:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+                <input aria-label="Water flush (ml)" type="number" min="0" value={pegForm.water_flush_ml} onChange={e=>setPegForm(f=>({...f,water_flush_ml:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               </div>
             </div>
             <div className="flex gap-3 mt-5">
@@ -344,20 +344,20 @@ export default function NutritionPage() {
       {showFeedLog && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(109, 79, 209,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Feed / Site Check</h3><button onClick={()=>setShowFeedLog(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Feed / Site Check</h3><button aria-label="Close" onClick={()=>setShowFeedLog(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Entry Type</label>
-              <select value={feedForm.entry_type} onChange={e=>setFeedForm(f=>({...f,entry_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Entry Type" value={feedForm.entry_type} onChange={e=>setFeedForm(f=>({...f,entry_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 <option value="feed">Feed Administered</option><option value="flush">Water Flush</option>
                 <option value="site_check">Site Check</option><option value="medication">Medication via Tube</option>
               </select></div>
               {feedForm.entry_type !== "site_check" && (
                 <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Volume (ml)</label>
-                <input type="number" min="0" value={feedForm.volume_ml} onChange={e=>setFeedForm(f=>({...f,volume_ml:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+                <input aria-label="Volume (ml)" type="number" min="0" value={feedForm.volume_ml} onChange={e=>setFeedForm(f=>({...f,volume_ml:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               )}
               {feedForm.entry_type === "site_check" && (
                 <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Site Condition</label>
-                <select value={feedForm.site_condition} onChange={e=>setFeedForm(f=>({...f,site_condition:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+                <select aria-label="Site Condition" value={feedForm.site_condition} onChange={e=>setFeedForm(f=>({...f,site_condition:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                   <option value="normal">Normal</option><option value="redness">Redness</option><option value="leaking">Leaking</option>
                   <option value="granulation">Granulation Tissue</option><option value="infected">Signs of Infection</option>
                 </select></div>
@@ -367,7 +367,7 @@ export default function NutritionPage() {
                 Tolerated well
               </label>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Notes</label>
-              <input value={feedForm.notes} onChange={e=>setFeedForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Optional"/></div>
+              <input aria-label="Notes" value={feedForm.notes} onChange={e=>setFeedForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Optional"/></div>
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowFeedLog(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
@@ -381,16 +381,16 @@ export default function NutritionPage() {
       {showFluid && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Fluid Intake</h3><button onClick={()=>setShowFluid(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Fluid Intake</h3><button aria-label="Close" onClick={()=>setShowFluid(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Type</label>
-              <select value={fluidForm.fluid_type} onChange={e=>setFluidForm(f=>({...f,fluid_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Type" value={fluidForm.fluid_type} onChange={e=>setFluidForm(f=>({...f,fluid_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 {Object.entries(FLUID_TYPES).map(([k,v])=><option key={k} value={k}>{v}</option>)}
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Amount (ml)</label>
-              <input type="number" min="0" max="2000" value={fluidForm.amount_ml} onChange={e=>setFluidForm(f=>({...f,amount_ml:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+              <input aria-label="Amount (ml)" type="number" min="0" max="2000" value={fluidForm.amount_ml} onChange={e=>setFluidForm(f=>({...f,amount_ml:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Notes</label>
-              <input value={fluidForm.notes} onChange={e=>setFluidForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Optional"/></div>
+              <input aria-label="Notes" value={fluidForm.notes} onChange={e=>setFluidForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Optional"/></div>
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowFluid(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
@@ -404,22 +404,22 @@ export default function NutritionPage() {
       {showMeal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Meal</h3><button onClick={()=>setShowMeal(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Meal</h3><button aria-label="Close" onClick={()=>setShowMeal(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Meal</label>
-              <select value={mealForm.meal_type} onChange={e=>setMealForm(f=>({...f,meal_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Meal" value={mealForm.meal_type} onChange={e=>setMealForm(f=>({...f,meal_type:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 {Object.entries(MEAL_TYPES).map(([k,v])=><option key={k} value={k}>{v}</option>)}
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Completion %</label>
-              <select value={mealForm.completion_percent} onChange={e=>setMealForm(f=>({...f,completion_percent:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Completion %" value={mealForm.completion_percent} onChange={e=>setMealForm(f=>({...f,completion_percent:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 {[0,25,50,75,100].map(v=><option key={v} value={v}>{v}%</option>)}
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Appetite</label>
-              <select value={mealForm.appetite} onChange={e=>setMealForm(f=>({...f,appetite:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Appetite" value={mealForm.appetite} onChange={e=>setMealForm(f=>({...f,appetite:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 <option value="good">Good</option><option value="fair">Fair</option><option value="poor">Poor</option>
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Notes</label>
-              <input value={mealForm.notes} onChange={e=>setMealForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Optional"/></div>
+              <input aria-label="Notes" value={mealForm.notes} onChange={e=>setMealForm(f=>({...f,notes:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Optional"/></div>
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowMeal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>

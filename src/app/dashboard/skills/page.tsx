@@ -267,7 +267,7 @@ export default function SkillsPage() {
             <div className="relative">
               <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2"
                 style={{ color: "var(--text-muted)" }} />
-              <select value={filterCategory} onChange={e => setFilterCategory(e.target.value)}
+              <select aria-label="Filter by category" value={filterCategory} onChange={e => setFilterCategory(e.target.value)}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                 <option value="">All Categories</option>
@@ -359,7 +359,7 @@ export default function SkillsPage() {
             <div className="relative flex-1 min-w-48">
               <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2"
                 style={{ color: "var(--text-muted)" }} />
-              <input type="text" placeholder="Search staff or skill…" value={search}
+              <input aria-label="Search staff or skill" type="text" placeholder="Search staff or skill…" value={search}
                 onChange={e => setSearch(e.target.value)}
                 className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
@@ -379,7 +379,7 @@ export default function SkillsPage() {
               <div key={i} className="relative">
                 <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2"
                   style={{ color: "var(--text-muted)" }} />
-                <select value={f.value} onChange={e => f.set(e.target.value)}
+                <select value={f.value} onChange={e => f.set(e.target.value)} aria-label={`Filter: ${String(f.opts[0][1]).replace(/^All /, "")}`}
                   className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
                   style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                   {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -479,20 +479,20 @@ export default function SkillsPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Skill</h3>
-              <button onClick={() => setShowAddSkill(false)} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={() => setShowAddSkill(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Skill Name *</label>
-                <input value={skillForm.name} onChange={e => setSkillForm(f => ({ ...f, name: e.target.value }))}
+                <input aria-label="Skill Name" value={skillForm.name} onChange={e => setSkillForm(f => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Manual Handling, Dementia Care…"
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Category</label>
-                <select value={skillForm.category} onChange={e => setSkillForm(f => ({ ...f, category: e.target.value }))}
+                <select aria-label="Category" value={skillForm.category} onChange={e => setSkillForm(f => ({ ...f, category: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                   {CATEGORIES.map(c => (
                     <option key={c} value={c}>{CATEGORY_CFG[c]?.label ?? c}</option>
@@ -501,7 +501,7 @@ export default function SkillsPage() {
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Description</label>
-                <textarea rows={3} value={skillForm.description}
+                <textarea aria-label="Description" rows={3} value={skillForm.description}
                   onChange={e => setSkillForm(f => ({ ...f, description: e.target.value }))}
                   placeholder="Brief description of this skill…"
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} />
@@ -539,14 +539,14 @@ export default function SkillsPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Staff Skill</h3>
-              <button onClick={() => setShowAddStaffSkill(false)} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={() => setShowAddStaffSkill(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Staff Member *</label>
-                <select value={staffSkillForm.staff_member}
+                <select aria-label="Staff Member" value={staffSkillForm.staff_member}
                   onChange={e => setStaffSkillForm(f => ({ ...f, staff_member: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                   <option value="">Select staff member…</option>
@@ -557,7 +557,7 @@ export default function SkillsPage() {
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Skill *</label>
-                <select value={staffSkillForm.skill}
+                <select aria-label="Skill" value={staffSkillForm.skill}
                   onChange={e => setStaffSkillForm(f => ({ ...f, skill: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                   <option value="">Select skill…</option>
@@ -568,7 +568,7 @@ export default function SkillsPage() {
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Proficiency</label>
-                <select value={staffSkillForm.proficiency}
+                <select aria-label="Proficiency" value={staffSkillForm.proficiency}
                   onChange={e => setStaffSkillForm(f => ({ ...f, proficiency: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                   {PROFICIENCIES.map(p => (
@@ -579,13 +579,13 @@ export default function SkillsPage() {
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Acquired Date</label>
-                  <input type="date" value={staffSkillForm.acquired_date}
+                  <input aria-label="Acquired Date" type="date" value={staffSkillForm.acquired_date}
                     onChange={e => setStaffSkillForm(f => ({ ...f, acquired_date: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
                 </div>
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Cert. Expiry</label>
-                  <input type="date" value={staffSkillForm.certification_expiry}
+                  <input aria-label="Cert. Expiry" type="date" value={staffSkillForm.certification_expiry}
                     onChange={e => setStaffSkillForm(f => ({ ...f, certification_expiry: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
                 </div>
@@ -600,7 +600,7 @@ export default function SkillsPage() {
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Notes</label>
-                <textarea rows={2} value={staffSkillForm.notes}
+                <textarea aria-label="Notes" rows={2} value={staffSkillForm.notes}
                   onChange={e => setStaffSkillForm(f => ({ ...f, notes: e.target.value }))}
                   placeholder="Optional notes…"
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} />

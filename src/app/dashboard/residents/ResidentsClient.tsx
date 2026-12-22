@@ -8,6 +8,7 @@ import { useToast } from "@/components/Toast";
 import { useUser } from "@/context/UserContext";
 import { Search, Filter, Users, AlertTriangle, Plus, Eye, Edit2, Trash2, X, Save, Upload } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
+import Field from "@/components/ui/Field";
 
 const RISK = {
   critical: { bg: "rgba(239,68,68,0.15)",  text: "var(--c-red)", dot: "#ef4444" },
@@ -60,16 +61,6 @@ const BLANK_FORM = {
 const inputCls = "w-full px-3 py-2.5 text-sm rounded-xl outline-none";
 const inputStyle = { background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" };
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
-      </label>
-      {children}
-    </div>
-  );
-}
 
 function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (r: Resident) => void }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -118,7 +109,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
             </div>
             <h2 className="text-base font-bold text-white">Add New Resident</h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -285,13 +276,13 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
         style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
         <div className="relative flex-1">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <input value={search} onChange={(e) => setSearch(e.target.value)}
+          <input aria-label="Search by name, NHS, room" value={search} onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, NHS, room…" className="w-full pl-9 pr-3 py-2 text-sm rounded-xl outline-none"
             style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }} />
         </div>
         <div className="flex items-center gap-2">
           <Filter size={14} style={{ color: "var(--text-muted)" }} />
-          <select value={riskFilter} onChange={(e) => setRiskFilter(e.target.value)}
+          <select aria-label="Filter by risk level" value={riskFilter} onChange={(e) => setRiskFilter(e.target.value)}
             className="flex-1 sm:flex-none text-sm px-3 py-2 rounded-xl outline-none cursor-pointer"
             style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: riskFilter ? "var(--text-primary)" : "var(--text-muted)" }}>
             <option value="">All risk levels</option>
@@ -343,12 +334,12 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
                     className="flex-1 text-xs font-semibold py-2 rounded-lg text-white disabled:opacity-50" style={{ background: "#dc2626" }}>
                     {deletingId === r.id ? "…" : "Confirm"}
                   </button>
-                  <button onClick={() => setConfirmId(null)} className="w-8 flex items-center justify-center py-2 rounded-lg" style={{ color: "var(--text-muted)" }}>
+                  <button aria-label="Close" onClick={() => setConfirmId(null)} className="w-8 flex items-center justify-center py-2 rounded-lg" style={{ color: "var(--text-muted)" }}>
                     <X size={12} />
                   </button>
                 </>
               ) : (
-                <button onClick={() => setConfirmId(r.id)}
+                <button aria-label={`Delete ${r.full_name}`} onClick={() => setConfirmId(r.id)}
                   className="w-9 flex items-center justify-center py-2 rounded-lg"
                   style={{ background: "rgba(239,68,68,0.08)", color: "var(--c-red)", border: "1px solid rgba(239,68,68,0.15)" }}>
                   <Trash2 size={12} />
@@ -421,12 +412,12 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
                           className="text-xs font-semibold px-2.5 py-1.5 rounded-lg text-white disabled:opacity-50" style={{ background: "#dc2626" }}>
                           {deletingId === r.id ? "…" : "Confirm"}
                         </button>
-                        <button onClick={() => setConfirmId(null)} className="text-xs px-2 py-1.5 rounded-lg" style={{ color: "var(--text-muted)" }}>
+                        <button aria-label="Close" onClick={() => setConfirmId(null)} className="text-xs px-2 py-1.5 rounded-lg" style={{ color: "var(--text-muted)" }}>
                           <X size={12} />
                         </button>
                       </div>
                     ) : (
-                      <button onClick={() => setConfirmId(r.id)}
+                      <button aria-label={`Delete ${r.full_name}`} onClick={() => setConfirmId(r.id)}
                         className="flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg"
                         style={{ background: "rgba(239,68,68,0.08)", color: "var(--c-red)", border: "1px solid rgba(239,68,68,0.15)" }}>
                         <Trash2 size={12} />

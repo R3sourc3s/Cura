@@ -185,7 +185,7 @@ export default function IntegrationsPage() {
                     </div>
                   </div>
                   {can("integrations.manage") && k.is_active && (
-                    <button onClick={() => setRevokeId(k.id)} className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                    <button aria-label={`Revoke ${k.name}`} onClick={() => setRevokeId(k.id)} className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                       style={{ background: "rgba(239,68,68,0.08)", color: "var(--c-red)" }}>
                       <Trash2 size={13} />
                     </button>
@@ -258,7 +258,7 @@ export default function IntegrationsPage() {
               <>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-base font-bold text-white">Save your API key</h3>
-                  <button onClick={() => { setShowKeyModal(false); setNewRawKey(null); }} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+                  <button aria-label="Close" onClick={() => { setShowKeyModal(false); setNewRawKey(null); }} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
                 </div>
                 <p className="text-xs mb-3" style={{ color: "var(--c-amber)" }}>
                   This is shown once. Store it securely — Cura never stores the raw key and cannot show it again.
@@ -279,17 +279,17 @@ export default function IntegrationsPage() {
               <>
                 <div className="flex items-center justify-between mb-5">
                   <h3 className="text-base font-bold text-white">New API Key</h3>
-                  <button onClick={() => setShowKeyModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+                  <button aria-label="Close" onClick={() => setShowKeyModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
                 </div>
                 <div className="space-y-3">
                   <div>
                     <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Name *</label>
-                    <input value={keyForm.name} onChange={e => setKeyForm(f => ({ ...f, name: e.target.value }))}
+                    <input aria-label="Name" value={keyForm.name} onChange={e => setKeyForm(f => ({ ...f, name: e.target.value }))}
                       placeholder="e.g. Lloyds Pharmacy integration" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
                   </div>
                   <div>
                     <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Scope</label>
-                    <select value={keyForm.scope} onChange={e => setKeyForm(f => ({ ...f, scope: e.target.value as "read_only" | "read_write" }))}
+                    <select aria-label="Scope" value={keyForm.scope} onChange={e => setKeyForm(f => ({ ...f, scope: e.target.value as "read_only" | "read_write" }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                       <option value="read_only">Read-only</option>
                       <option value="read_write">Read &amp; write</option>
@@ -312,16 +312,16 @@ export default function IntegrationsPage() {
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13,148,136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">New Webhook</h3>
-              <button onClick={() => setShowHookModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowHookModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Name</label>
-                <input value={hookForm.name} onChange={e => setHookForm(f => ({ ...f, name: e.target.value }))} placeholder="e.g. Partner ops alerts" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Name" value={hookForm.name} onChange={e => setHookForm(f => ({ ...f, name: e.target.value }))} placeholder="e.g. Partner ops alerts" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Target URL *</label>
-                <input value={hookForm.target_url} onChange={e => setHookForm(f => ({ ...f, target_url: e.target.value }))} placeholder="https://partner.example.com/webhooks/cura" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Target URL" value={hookForm.target_url} onChange={e => setHookForm(f => ({ ...f, target_url: e.target.value }))} placeholder="https://partner.example.com/webhooks/cura" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div>
                 <label className="block text-xs mb-1.5" style={{ color: "var(--text-secondary)" }}>Events *</label>
