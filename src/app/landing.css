@@ -163,3 +163,55 @@
 
 /* Section headings across the marketing site use the editorial serif */
 .lx h2 { font-family: var(--font-lora), Georgia, serif; font-weight: 400; letter-spacing: -0.015em; }
+
+/* ── Pricing page ───────────────────────────────────────────────── */
+.lx { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* Press feedback on every marketing button; hover lift only where hover exists */
+.lx-btn:active { transform: scale(0.97); }
+@media (hover: none) { .lx-btn:hover { transform: none; } }
+
+/* Monthly / annual segmented control: one sliding indicator */
+.pr-seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+.pr-seg-indicator { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--navy); transition: transform 200ms var(--ease-out); }
+.pr-seg[data-annual="true"] .pr-seg-indicator { transform: translateX(100%); }
+.pr-seg button { position: relative; z-index: 1; padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-2); transition: color 200ms ease; white-space: nowrap; }
+.pr-seg button[aria-pressed="true"] { color: #fff; }
+.pr-seg button:active { transform: scale(0.97); }
+
+/* Resident slider */
+.pr-range { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--teal) var(--fill), var(--line) var(--fill)); outline: none; }
+.pr-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--teal); box-shadow: 0 2px 6px rgba(21,25,63,.18); cursor: grab; transition: transform 120ms var(--ease-out); }
+.pr-range::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.1); }
+.pr-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--teal); cursor: grab; }
+.pr-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--mint); outline-offset: 2px; }
+
+/* Plan card entrance: one staggered group, transform + opacity only */
+@keyframes pr-in { from { opacity: 0; transform: translateY(8px); } }
+.pr-card { animation: pr-in 320ms var(--ease-out) both; }
+.pr-card:nth-child(2) { animation-delay: 50ms; }
+.pr-card:nth-child(3) { animation-delay: 90ms; }
+.pr-card:nth-child(4) { animation-delay: 120ms; }
+
+/* Price swap when billing changes: brief blur bridges old and new value */
+@keyframes pr-price { from { opacity: 0; filter: blur(3px); } }
+.pr-price { animation: pr-price 180ms var(--ease-out); font-variant-numeric: tabular-nums; }
+.pr-num { font-variant-numeric: tabular-nums; }
+
+/* FAQ: grid-rows accordion, interruptible CSS transitions */
+.pr-faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms var(--ease-out); }
+.pr-faq-body > div { overflow: hidden; }
+.pr-faq[data-open="true"] .pr-faq-body { grid-template-rows: 1fr; }
+.pr-faq-chevron { transition: transform 200ms var(--ease-out); }
+.pr-faq[data-open="true"] .pr-faq-chevron { transform: rotate(180deg); }
+
+/* Comparison table */
+.pr-table th, .pr-table td { padding: 14px 16px; }
+.pr-table tbody tr + tr td, .pr-table tbody tr + tr th { border-top: 1px solid var(--line); }
+.pr-table .pr-sticky { position: sticky; left: 0; background: var(--paper); z-index: 1; }
+.pr-table .pr-hi { background: rgba(205, 238, 230, 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-card, .pr-price { animation: none; }
+  .pr-seg-indicator, .pr-faq-body, .pr-faq-chevron { transition-duration: 0ms; }
+}

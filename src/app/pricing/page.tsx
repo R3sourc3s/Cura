@@ -1,330 +1,316 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useId, useState } from "react";
+import { Check, ChevronDown, Minus, ArrowRight } from "lucide-react";
 import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
-import { CheckCircle, XCircle, Zap, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  plans, comparison, monthlyCost, formatPounds, ANNUAL_DISCOUNT, FREE_RESIDENT_LIMIT, SALES_EMAIL,
+  type Cell, type Plan,
+} from "@/lib/pricing";
 
-const plans = [
-  {
-    name: "Free",
-    tagline: "For very small homes and pilots",
-    monthlyPrice: 0,
-    color: "#6d4fd1",
-    popular: false,
-    cta: "Start for Free",
-    features: [
-      "Up to 8 residents",
-      "Medications / eMAR",
-      "Care notes & handover",
-      "Incidents",
-      "1 admin user",
-      "Community & email support",
-    ],
-  },
-  {
-    name: "Starter",
-    tagline: "For single care homes getting started",
-    monthlyPrice: 299,
-    color: "var(--text-muted)",
-    popular: false,
-    cta: "Start Free Trial",
-    features: [
-      "Up to 20 residents",
-      "Medications / eMAR",
-      "Basic care plans",
-      "Care notes & handover",
-      "Rota management",
-      "Task management",
-      "Incidents & body map",
-      "Email & chat support",
-      "Standard compliance reports",
-    ],
-  },
-  {
-    name: "Professional",
-    tagline: "For homes serious about excellence",
-    monthlyPrice: 599,
-    color: "#0d9488",
-    popular: true,
-    cta: "Start Free Trial",
-    features: [
-      "Up to 60 residents",
-      "All Starter features",
-      "AI risk scoring & care plans",
-      "Staff & HR module",
-      "Training matrix",
-      "Visitors & documents",
-      "Nutrition & activities",
-      "Pharmacy integration",
-      "Family Portal",
-      "Priority 24/7 support",
-      "Advanced analytics",
-    ],
-  },
-  {
-    name: "Enterprise",
-    tagline: "For groups managing multiple homes",
-    monthlyPrice: null,
-    color: "#0d9488",
-    popular: false,
-    cta: "Talk to Sales",
-    features: [
-      "Unlimited residents",
-      "All Professional features",
-      "Multi-site management dashboard",
-      "GP & NHS Spine integration",
-      "Recruitment & billing modules",
-      "Dedicated Customer Success Manager",
-      "SLA guarantee",
-      "On-premise deployment option",
-      "Custom AI model training",
-      "API access & custom integrations",
-      "Bespoke onboarding & training",
-    ],
-  },
-];
-
-type FeatureRow = { label: string; free: boolean | string; starter: boolean | string; pro: boolean | string; enterprise: boolean | string };
-
-const comparisonRows: FeatureRow[] = [
-  { label: "Residents",              free: "Up to 8",     starter: "Up to 20",     pro: "Up to 60",       enterprise: "Unlimited" },
-  { label: "Medications / eMAR",     free: true,          starter: true,           pro: true,             enterprise: true },
-  { label: "Care Plans",             free: false,         starter: "Basic",        pro: "AI-powered",     enterprise: "AI + Custom" },
-  { label: "Staff & HR",             free: false,         starter: false,          pro: true,             enterprise: true },
-  { label: "AI Risk Scoring",        free: false,         starter: false,          pro: true,             enterprise: true },
-  { label: "Family Portal",          free: false,         starter: false,          pro: true,             enterprise: true },
-  { label: "Pharmacy Integration",   free: false,         starter: false,          pro: true,             enterprise: true },
-  { label: "GP Integration",         free: false,         starter: false,          pro: false,            enterprise: true },
-  { label: "Multi-site Management",  free: false,         starter: false,          pro: false,            enterprise: true },
-  { label: "API Access",             free: false,         starter: false,          pro: false,            enterprise: true },
-  { label: "On-premise Option",      free: false,         starter: false,          pro: false,            enterprise: true },
-  { label: "Contract",               free: "1-month rolling", starter: "1-month rolling", pro: "1-month rolling", enterprise: "Annual/bespoke" },
-  { label: "Support",                free: "Community & email", starter: "Email & Chat", pro: "Priority 24/7",  enterprise: "Dedicated CSM" },
-  { label: "SLA Guarantee",          free: false,         starter: false,          pro: false,            enterprise: true },
-];
+const AVERAGE_HOME = 47; // average UK care home size (carehome.co.uk, 2026)
 
 const faqs = [
   {
-    q: "Is the Free plan really free, forever?",
-    a: "Yes. Up to 8 residents and 1 admin user, no time limit, no credit card required. It's there for very small homes and for anyone who wants to properly trial Cura on real data before committing to a paid plan.",
+    q: "How is the price worked out?",
+    a: "You pay per resident, per month. A 30-resident home on Professional pays £210 a month before VAT. If your numbers change, your bill changes with them. Staff accounts are not charged.",
   },
   {
-    q: "Do I need a credit card to start a free trial?",
-    a: "No. Your 30-day free trial starts immediately with no credit card required. We'll remind you before the trial ends so you can decide whether to continue.",
+    q: "Is the Free plan really free?",
+    a: `Yes. Up to ${FREE_RESIDENT_LIMIT} residents and one admin user, with no time limit and no card details. It suits very small homes, and anyone who wants to try Cura with real records before paying.`,
   },
   {
-    q: "Am I locked into a long contract?",
-    a: "No. Free, Starter, and Professional are all 1-month rolling contracts — cancel any time with no penalty. Choosing annual billing is optional and just saves you 20%; it's never required.",
+    q: "Do I need a card to start a trial?",
+    a: "No. Essentials and Professional both come with a 30-day free trial and no card. We'll check in before it ends so you can decide whether to carry on.",
   },
   {
-    q: "Can I change plans later?",
-    a: "Yes — you can upgrade or downgrade at any time, including from Free to a paid plan as you grow past 8 residents. Upgrades take effect immediately; downgrades apply at the next billing cycle.",
+    q: "Am I tied into a contract?",
+    a: `No. Essentials and Professional are monthly rolling: cancel any time. Paying a year up front is optional and saves ${ANNUAL_DISCOUNT * 100}%.`,
   },
   {
-    q: "How does annual billing work?",
-    a: "Choosing annual billing saves you 20% compared to the monthly rate. You're billed once upfront for the year. If your care home closes or you need to cancel, we offer a pro-rated refund for unused months.",
+    q: "What does setting up involve?",
+    a: "We help move your existing records across, run a live walkthrough with your team, and stay on hand for the first weeks. Most of the work is ours, not yours.",
   },
   {
-    q: "What's included in onboarding?",
-    a: "All plans include guided onboarding: data migration assistance, a live walkthrough for your team, and access to our help centre and video library. Enterprise customers receive bespoke onboarding with a dedicated implementation manager.",
+    q: "What is a Founding Home?",
+    a: "Cura is new, and we're working closely with our first ten care homes. Founding Homes get three months of Professional free, then half price for a year, in return for honest feedback and, if you're happy, a short case study.",
   },
   {
-    q: "Is the pricing inclusive of VAT?",
-    a: "All prices shown are exclusive of VAT. VAT at the standard UK rate (currently 20%) will be added to your invoice. Care homes registered for VAT can reclaim this in the usual way.",
+    q: "Are prices shown with VAT?",
+    a: "No. Prices exclude VAT, which is added at the standard UK rate on your invoice.",
   },
 ];
 
-function FeatureCell({ value }: { value: boolean | string }) {
+function Mark({ value, highlighted }: { value: Cell; highlighted?: boolean }) {
   if (typeof value === "string") {
-    return <span className="text-sm" style={{ color: "var(--text-secondary)" }}>{value}</span>;
+    return <span className="text-[14px]" style={{ color: "var(--ink-2)" }}>{value}</span>;
   }
   return value ? (
-    <CheckCircle size={18} style={{ color: "#0d9488" }} className="mx-auto" />
+    <Check size={18} className="mx-auto" style={{ color: highlighted ? "var(--teal)" : "var(--teal-2)" }} aria-label="Included" />
   ) : (
-    <XCircle size={18} className="mx-auto" style={{ color: "var(--border)" }} />
+    <Minus size={16} className="mx-auto" style={{ color: "var(--line)" }} aria-label="Not included" />
+  );
+}
+
+function PlanCard({ plan, annual, residents }: { plan: Plan; annual: boolean; residents: number }) {
+  const hi = plan.highlight;
+  const rate = plan.perResident ? plan.perResident * (annual ? 1 - ANNUAL_DISCOUNT : 1) : plan.perResident;
+  const cost = monthlyCost(plan, residents, annual);
+  const muted = hi ? "rgba(255,255,255,.68)" : "var(--ink-3)";
+
+  let headline: string;
+  let sub: string;
+  if (plan.perResident === null) { headline = "Quoted"; sub = "for your group of homes"; }
+  else if (cost === null) { headline = "Not available"; sub = `Free covers up to ${FREE_RESIDENT_LIMIT} residents`; }
+  else { headline = cost === 0 ? "Free" : `${formatPounds(cost)} a month`; sub = `for ${residents} resident${residents === 1 ? "" : "s"}`; }
+
+  return (
+    <article
+      className="pr-card relative rounded-3xl p-7 flex flex-col"
+      style={{
+        background: hi ? "var(--navy)" : "var(--paper)",
+        color: hi ? "#fff" : "var(--navy)",
+        boxShadow: hi ? "0 30px 60px -30px rgba(21,25,63,.5)" : "0 1px 0 var(--line)",
+        border: hi ? "none" : "1px solid var(--line)",
+      }}
+    >
+      <div className="flex items-center justify-between gap-2 mb-2 h-7">
+        <h3 className="text-[18px] font-semibold">{plan.name}</h3>
+        {hi && (
+          <span className="text-[10.5px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full whitespace-nowrap" style={{ background: "var(--sun)", color: "var(--navy)" }}>
+            Recommended
+          </span>
+        )}
+      </div>
+      <p className="text-[14px] leading-snug min-h-[40px]" style={{ color: muted }}>{plan.desc}</p>
+
+      <div className="mt-6 h-[52px] flex items-end">
+        {rate === null ? (
+          <p className="lx-serif text-[36px] leading-none">Let&apos;s talk</p>
+        ) : (
+          <p key={`${plan.id}-${annual}`} className="pr-price lx-serif text-[48px] leading-none">
+            {formatPounds(rate)}
+          </p>
+        )}
+      </div>
+      <p className="text-[13px] mt-2" style={{ color: muted }}>
+        {plan.priceNote}{annual && plan.perResident ? ", billed yearly" : ""}
+      </p>
+
+      <div
+        className="pr-num mt-5 rounded-xl px-3 py-2.5"
+        style={{ background: hi ? "rgba(255,255,255,.08)" : "var(--cream)" }}
+        aria-live="polite"
+      >
+        <p className="text-[15px] font-semibold whitespace-nowrap"
+          style={{ color: cost === null && plan.perResident === 0 ? "var(--coral)" : hi ? "#fff" : "var(--navy)" }}>
+          {headline}
+        </p>
+        <p className="text-[12.5px] whitespace-nowrap" style={{ color: muted }}>{sub}</p>
+      </div>
+
+      <div className="h-px my-6" style={{ background: hi ? "rgba(255,255,255,.12)" : "var(--line)" }} />
+
+      {plan.includesFrom && (
+        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: muted }}>{plan.includesFrom}</p>
+      )}
+      <ul className="space-y-2.5 mb-8 flex-1">
+        {plan.features.map((f) => (
+          <li key={f} className="flex gap-2.5 text-[14px]" style={{ color: hi ? "rgba(255,255,255,.88)" : "var(--ink-2)" }}>
+            <Check size={15} className="shrink-0 mt-0.5" style={{ color: hi ? "var(--sun)" : "var(--teal)" }} aria-hidden />
+            {f}
+          </li>
+        ))}
+      </ul>
+      <a href={plan.href} className={`lx-btn ${hi ? "lx-btn-white" : "lx-btn-ghost"}`}>
+        {plan.cta}
+      </a>
+    </article>
+  );
+}
+
+function Faq({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className="pr-faq" data-open={open} style={{ borderTop: "1px solid var(--line)" }}>
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((o) => !o)}
+          className="w-full flex items-center justify-between gap-6 py-5 text-left text-[17px] font-medium"
+          style={{ color: "var(--navy)" }}
+        >
+          {q}
+          <ChevronDown size={18} className="pr-faq-chevron shrink-0" style={{ color: "var(--ink-3)" }} aria-hidden />
+        </button>
+      </h3>
+      <div id={id} className="pr-faq-body" role="region" aria-hidden={!open}>
+        <div>
+          <p className="pb-6 pr-10 text-[15px] leading-relaxed" style={{ color: "var(--ink-2)" }}>{a}</p>
+        </div>
+      </div>
+    </div>
   );
 }
 
 export default function PricingPage() {
   const [annual, setAnnual] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const displayPrice = (plan: typeof plans[0]) => {
-    if (plan.monthlyPrice === null) return "Custom";
-    if (plan.monthlyPrice === 0) return "£0";
-    const price = annual ? Math.round(plan.monthlyPrice * 0.8) : plan.monthlyPrice;
-    return `£${price}`;
-  };
+  const [residents, setResidents] = useState(30);
+  const fill = `${((residents - 1) / (150 - 1)) * 100}%`;
 
   return (
     <SiteShell>
-
       <PageHero
         eyebrow="Pricing"
-        title={<>Transparent. <em className="italic" style={{ color: "var(--teal)" }}>No surprises.</em></>}
-        lead={<>A genuinely free tier for small homes, a 30-day free trial on everything else, and 1-month rolling contracts across the board — no annual lock-in required.</>}
         align="center"
+        title={<>Pay for the residents you care for. <em className="italic" style={{ color: "var(--teal)" }}>Nothing else.</em></>}
+        lead={<>A simple price per resident, a free plan for small homes, and monthly rolling contracts. Staff accounts are never charged.</>}
       />
 
-      <section className="pt-2 pb-16">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            
-          </motion.div>
+      {/* Controls */}
+      <section className="pb-10">
+        <div className="lx-wrap">
+          <div className="mx-auto max-w-[880px] rounded-3xl p-6 md:p-7 grid md:grid-cols-[1fr_auto] gap-6 md:gap-10 items-center"
+            style={{ background: "var(--paper)", border: "1px solid var(--line)" }}>
+            <div>
+              <div className="flex items-baseline justify-between mb-3">
+                <label htmlFor="residents" className="text-[14px] font-semibold" style={{ color: "var(--navy)" }}>
+                  How many residents?
+                </label>
+                <span className="pr-num lx-serif text-[28px] leading-none" style={{ color: "var(--navy)" }}>{residents}</span>
+              </div>
+              <input
+                id="residents"
+                type="range"
+                min={1}
+                max={150}
+                value={residents}
+                onChange={(e) => setResidents(Number(e.target.value))}
+                className="pr-range"
+                style={{ "--fill": fill } as React.CSSProperties}
+                aria-valuetext={`${residents} residents`}
+              />
+              <div className="flex justify-between mt-2 text-[12px]" style={{ color: "var(--ink-3)" }}>
+                <span>1</span>
+                <button type="button" onClick={() => setResidents(AVERAGE_HOME)} className="underline underline-offset-2 hover:text-[var(--teal)]">
+                  Average UK home: {AVERAGE_HOME}
+                </button>
+                <span>150</span>
+              </div>
+            </div>
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center justify-center gap-4 mt-8">
-            <span className={`text-sm font-medium`} style={{ color: !annual ? "var(--text-primary)" : "var(--text-muted)" }}>Monthly</span>
-            <button onClick={() => setAnnual(!annual)}
-              className="relative w-14 h-7 rounded-full transition-all duration-300 flex-shrink-0"
-              style={{ background: annual ? "#0d9488" : "var(--border)", border: "1px solid #c8bfb0" }}>
-              <span className="absolute top-1 w-5 h-5 bg-white rounded-full shadow transition-all duration-300"
-                style={{ left: annual ? "calc(100% - 1.5rem)" : "0.25rem" }} />
-            </button>
-            <span className={`text-sm font-medium`} style={{ color: annual ? "var(--text-primary)" : "var(--text-muted)" }}>
-              Annual
-              <span className="ml-2 text-xs px-2 py-0.5 rounded-full font-semibold"
-                style={{ background: "rgba(13, 148, 136,0.1)", color: "#0d9488", border: "1px solid rgba(13, 148, 136,0.25)" }}>
-                Save 20%
-              </span>
-            </span>
-          </motion.div>
+            <div className="flex flex-col items-start md:items-end gap-2">
+              <div className="pr-seg" data-annual={annual} role="group" aria-label="Billing period">
+                <span className="pr-seg-indicator" aria-hidden />
+                <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>Monthly</button>
+                <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>Yearly</button>
+              </div>
+              <p className="text-[12.5px]" style={{ color: annual ? "var(--teal)" : "var(--ink-3)" }}>
+                Save {ANNUAL_DISCOUNT * 100}% by paying yearly
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="pb-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {plans.map((plan, i) => (
-              <motion.div key={plan.name} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
-                className="relative rounded-3xl p-8 flex flex-col"
-                style={{
-                  background: plan.popular ? "var(--navy)" : "var(--bg-card)",
-                  border: plan.popular ? "none" : "1px solid var(--border)",
-                  boxShadow: plan.popular ? "0 30px 60px -30px rgba(21,25,63,.45)" : "0 2px 8px rgba(15,23,42,0.06)",
-                }}>
-                {plan.popular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold"
-                    style={{ background: "var(--sun)", color: "var(--navy)" }}>
-                    <Zap size={10} /> Most Popular
-                  </div>
-                )}
+      {/* Plans */}
+      <section className="pb-8">
+        <div className="lx-wrap">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            {plans.map((p) => <PlanCard key={p.id} plan={p} annual={annual} residents={residents} />)}
+          </div>
+          <p className="text-center text-[13px] mt-8" style={{ color: "var(--ink-3)" }}>
+            All prices exclude VAT. 30-day free trial on Essentials and Professional, no card needed.
+          </p>
+        </div>
+      </section>
 
-                <div className="mb-8">
-                  <div className="text-sm font-semibold mb-1" style={{ color: plan.popular ? "rgba(255,255,255,0.7)" : plan.color }}>{plan.name}</div>
-                  <div className="text-sm mb-5" style={{ color: plan.popular ? "rgba(255,255,255,0.65)" : "var(--text-muted)" }}>{plan.tagline}</div>
-                  <div className="flex items-baseline gap-1">
-                    <AnimatePresence mode="wait">
-                      <motion.span key={`${plan.name}-${annual}`} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.2 }}
-                        className="lp-serif text-4xl font-extrabold" style={{ color: plan.popular ? "#ffffff" : "var(--text-primary)" }}>
-                        {displayPrice(plan)}
-                      </motion.span>
-                    </AnimatePresence>
-                    {plan.monthlyPrice && (
-                      <span className="text-sm" style={{ color: plan.popular ? "rgba(255,255,255,0.6)" : "var(--text-muted)" }}>/month</span>
-                    )}
-                  </div>
-                  {annual && plan.monthlyPrice && (
-                    <p className="text-xs mt-1" style={{ color: plan.popular ? "rgba(255,255,255,0.7)" : "#0d9488" }}>
-                      Billed as £{Math.round(plan.monthlyPrice * 0.8 * 12)}/year
-                    </p>
-                  )}
-                </div>
+      {/* Founding Homes */}
+      <section className="py-14">
+        <div className="lx-wrap">
+          <div className="rounded-[28px] px-7 py-9 md:px-12 md:py-11 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center"
+            style={{ background: "var(--mint)" }}>
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] mb-3" style={{ color: "var(--teal)" }}>Founding Homes · 10 places</p>
+              <h2 className="text-[30px] md:text-[38px] leading-[1.1]" style={{ color: "var(--navy)" }}>
+                Three months free, then half price for a year.
+              </h2>
+              <p className="text-[16px] mt-4 max-w-[52ch]" style={{ color: "var(--ink-2)" }}>
+                For our first ten care homes, on Professional. We move your records across and train your team. In return, we ask for honest feedback.
+              </p>
+            </div>
+            <div className="flex md:justify-end">
+              <a href={`mailto:${SALES_EMAIL}?subject=Founding Homes place`} className="lx-btn lx-btn-navy">
+                Ask about a place <ArrowRight size={16} aria-hidden />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <ul className="space-y-3 mb-8 flex-1">
-                  {plan.features.map((feature, j) => (
-                    <li key={j} className="flex items-start gap-3 text-sm"
-                      style={{ color: plan.popular ? "rgba(255,255,255,0.85)" : "var(--text-secondary)" }}>
-                      <CheckCircle size={14} style={{ color: plan.popular ? "rgba(255,255,255,0.6)" : plan.color, flexShrink: 0, marginTop: "2px" }} />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <a href={plan.cta === "Talk to Sales" ? "mailto:info@cura.com" : "#"}
-                  className="flex items-center justify-center gap-2 py-3.5 rounded-2xl font-semibold text-sm transition-all"
-                  style={plan.popular
-                    ? { background: "#ffffff", color: "#0d9488" }
-                    : { border: `1.5px solid ${plan.color}40`, color: plan.color, background: `${plan.color}08` }}>
-                  {plan.cta} <ArrowRight size={14} />
-                </a>
-              </motion.div>
-            ))}
+      {/* Comparison */}
+      <section className="py-16">
+        <div className="lx-wrap">
+          <div className="text-center max-w-[640px] mx-auto mb-10">
+            <h2 className="text-[34px] md:text-[44px] leading-[1.08]" style={{ color: "var(--navy)" }}>Compare plans</h2>
+            <p className="text-[16px] mt-3" style={{ color: "var(--ink-2)" }}>Everything listed is in Cura today.</p>
           </div>
 
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
-            className="text-center text-sm mt-8" style={{ color: "var(--text-muted)" }}>
-            All prices exclude VAT. Questions?{" "}
-            <a href="mailto:info@cura.com" style={{ color: "#0d9488" }}>Talk to our team</a>
-          </motion.p>
-        </div>
-      </section>
-
-      <section className="py-20" style={{ background: "var(--bg-card)" }}>
-        <div className="max-w-5xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-            <h2 className="lp-serif text-3xl lg:text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>Full feature comparison</h2>
-            <p style={{ color: "var(--text-muted)" }}>Everything that&apos;s included in each plan</p>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            className="rounded-3xl overflow-hidden" style={{ border: "1px solid var(--border)" }}>
-            <div className="grid grid-cols-5 px-6 py-4" style={{ borderBottom: "1px solid var(--border)", background: "var(--bg-secondary)" }}>
-              <div className="text-sm font-semibold" style={{ color: "var(--text-muted)" }}>Feature</div>
-              {plans.map((p) => (
-                <div key={p.name} className="text-center text-sm font-semibold" style={{ color: p.color }}>{p.name}</div>
+          <div className="overflow-x-auto rounded-3xl" style={{ border: "1px solid var(--line)", background: "var(--paper)" }}>
+            <table className="pr-table w-full min-w-[720px] text-left">
+              <caption className="sr-only">Features included in each Cura plan</caption>
+              <thead>
+                <tr style={{ borderBottom: "1px solid var(--line)" }}>
+                  <th scope="col" className="pr-sticky text-[13px] font-semibold" style={{ color: "var(--ink-3)" }}>Feature</th>
+                  {plans.map((p) => (
+                    <th key={p.id} scope="col" className={`text-center text-[14px] font-semibold ${p.highlight ? "pr-hi" : ""}`} style={{ color: "var(--navy)" }}>
+                      {p.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              {comparison.map((group) => (
+                <tbody key={group.title}>
+                  <tr>
+                    <th scope="colgroup" colSpan={plans.length + 1} className="text-[12px] font-semibold uppercase tracking-[0.1em]"
+                      style={{ color: "var(--teal)", background: "var(--cream)", borderTop: "1px solid var(--line)" }}>
+                      {group.title}
+                    </th>
+                  </tr>
+                  {group.rows.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row" className="pr-sticky text-[14px] font-normal" style={{ color: "var(--ink-2)" }}>{row.label}</th>
+                      {plans.map((p) => (
+                        <td key={p.id} className={`text-center ${p.highlight ? "pr-hi" : ""}`}>
+                          <Mark value={row.values[p.id]} highlighted={p.highlight} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
               ))}
-            </div>
-            {comparisonRows.map((row, i) => (
-              <div key={i} className="grid grid-cols-5 px-6 py-3.5 items-center"
-                style={{ borderBottom: i < comparisonRows.length - 1 ? "1px solid var(--border)" : "none", background: i % 2 === 0 ? "#ffffff" : "var(--bg-secondary)" }}>
-                <div className="text-sm" style={{ color: "var(--text-secondary)" }}>{row.label}</div>
-                <div className="flex items-center justify-center"><FeatureCell value={row.free} /></div>
-                <div className="flex items-center justify-center"><FeatureCell value={row.starter} /></div>
-                <div className="flex items-center justify-center"><FeatureCell value={row.pro} /></div>
-                <div className="flex items-center justify-center"><FeatureCell value={row.enterprise} /></div>
-              </div>
-            ))}
-          </motion.div>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="max-w-3xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-            <h2 className="lp-serif text-3xl lg:text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>Frequently asked questions</h2>
-            <p style={{ color: "var(--text-muted)" }}>
-              Can&apos;t find the answer you&apos;re looking for?{" "}
-              <a href="mailto:info@cura.com" style={{ color: "#0d9488" }}>Ask us directly</a>
+      {/* FAQ */}
+      <section className="py-16 md:py-20">
+        <div className="lx-wrap grid md:grid-cols-[1fr_1.6fr] gap-10 md:gap-16">
+          <div>
+            <h2 className="text-[34px] md:text-[44px] leading-[1.08]" style={{ color: "var(--navy)" }}>Questions</h2>
+            <p className="text-[16px] mt-4" style={{ color: "var(--ink-2)" }}>
+              Something else on your mind?{" "}
+              <a href={`mailto:${SALES_EMAIL}`} className="underline underline-offset-2" style={{ color: "var(--teal)" }}>Email us</a>
+              {" "}and a person will reply.
             </p>
-          </motion.div>
-
-          <div className="space-y-3">
-            {faqs.map((faq, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }} className="rounded-2xl overflow-hidden" style={{ border: "1px solid var(--border)", background: "var(--bg-card)" }}>
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between px-6 py-5 text-left">
-                  <span className="font-medium pr-4" style={{ color: "var(--text-primary)" }}>{faq.q}</span>
-                  {openFaq === i
-                    ? <ChevronUp size={18} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
-                    : <ChevronDown size={18} style={{ color: "var(--text-muted)", flexShrink: 0 }} />}
-                </button>
-                <AnimatePresence>
-                  {openFaq === i && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }}>
-                      <div className="px-6 pb-5 text-sm leading-relaxed" style={{ color: "var(--text-muted)", borderTop: "1px solid var(--border)" }}>
-                        <div className="pt-4">{faq.a}</div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
+          </div>
+          <div style={{ borderBottom: "1px solid var(--line)" }}>
+            {faqs.map((f) => <Faq key={f.q} {...f} />)}
           </div>
         </div>
       </section>

@@ -1,44 +1,6 @@
+import Link from "next/link";
 import { Check } from "lucide-react";
-
-const plans = [
-  {
-    name: "Free",
-    desc: "For very small homes and pilots. No time limit.",
-    price: "£0",
-    per: "up to 8 residents",
-    cta: "Start for free",
-    href: "#demo",
-    features: ["Digital care plans & risk assessments", "eMAR medication management", "Incidents & handover", "1 admin user", "Community & email support"],
-  },
-  {
-    name: "Essentials",
-    desc: "For homes getting started with digital care records.",
-    price: "£4",
-    per: "per resident / month",
-    cta: "Start free trial",
-    href: "#demo",
-    features: ["Digital care plans & risk assessments", "eMAR medication management", "Shift rota builder", "Document storage", "Email support"],
-  },
-  {
-    name: "Professional",
-    desc: "For homes that want full compliance and reporting.",
-    price: "£7",
-    per: "per resident / month",
-    cta: "Start free trial",
-    href: "#demo",
-    highlight: true,
-    features: ["Everything in Essentials", "Live CQC compliance dashboard", "Staff HR & recruitment module", "Incident & safeguarding reports", "Family portal", "Phone & chat support"],
-  },
-  {
-    name: "Enterprise",
-    desc: "For groups managing multiple homes.",
-    price: "Talk to us",
-    per: "tailored pricing",
-    cta: "Book a call",
-    href: "/contact",
-    features: ["Everything in Professional", "Multi-home group dashboard", "Single sign-on (SSO)", "Dedicated account manager", "Custom integrations & API access", "SLA-backed support"],
-  },
-];
+import { plans, formatPounds, ANNUAL_DISCOUNT } from "@/lib/pricing";
 
 export default function Pricing() {
   return (
@@ -59,7 +21,7 @@ export default function Pricing() {
             const hi = p.highlight;
             return (
               <div
-                key={p.name}
+                key={p.id}
                 className="rounded-3xl p-7 flex flex-col"
                 style={{ background: hi ? "var(--navy)" : "#fff", color: hi ? "#fff" : "var(--navy)" }}
               >
@@ -67,13 +29,16 @@ export default function Pricing() {
                   <h3 className="text-[18px] font-semibold">{p.name}</h3>
                   {hi && (
                     <span className="text-[10.5px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full whitespace-nowrap" style={{ background: "var(--sun)", color: "var(--navy)" }}>
-                      Most popular
+                      Recommended
                     </span>
                   )}
                 </div>
                 <p className="text-[14px] mb-6" style={{ color: hi ? "rgba(255,255,255,.7)" : "var(--ink-3)" }}>{p.desc}</p>
-                <p className="lx-serif text-[44px] leading-none">{p.price}</p>
-                <p className="text-[13px] mt-2 mb-7" style={{ color: hi ? "rgba(255,255,255,.6)" : "var(--ink-3)" }}>{p.per}</p>
+                <p className="lx-serif text-[44px] leading-none">{p.perResident === null ? "Let's talk" : formatPounds(p.perResident)}</p>
+                <p className="text-[13px] mt-2 mb-7" style={{ color: hi ? "rgba(255,255,255,.6)" : "var(--ink-3)" }}>{p.priceNote}</p>
+                {p.includesFrom && (
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: hi ? "rgba(255,255,255,.6)" : "var(--ink-3)" }}>{p.includesFrom}</p>
+                )}
                 <ul className="space-y-2.5 mb-8 flex-1">
                   {p.features.map((f) => (
                     <li key={f} className="flex gap-2.5 text-[14px]" style={{ color: hi ? "rgba(255,255,255,.85)" : "var(--ink-2)" }}>
@@ -89,7 +54,8 @@ export default function Pricing() {
         </div>
 
         <p className="text-center text-[13px] mt-8" style={{ color: "var(--ink-3)" }}>
-          All prices exclude VAT. Billed monthly or annually (save 20%). 1-month rolling contracts, cancel any time.
+          All prices exclude VAT. Pay yearly and save {ANNUAL_DISCOUNT * 100}%. Monthly rolling contracts, cancel any time.{" "}
+          <Link href="/pricing" className="underline underline-offset-2" style={{ color: "var(--teal)" }}>Compare plans and work out your cost</Link>
         </p>
       </div>
     </section>
