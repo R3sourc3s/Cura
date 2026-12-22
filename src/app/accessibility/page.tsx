@@ -13,24 +13,21 @@ const works = [
   "A visible outline shows which control has keyboard focus",
   "A “Skip to main content” link on every page",
   "Saved and error messages are announced to screen readers",
-  "Confirmation prompts and medication safety warnings are proper dialogs: they take focus and close with Escape",
+  "Pop-up forms, confirmation prompts and medication safety warnings are proper dialogs: focus moves into them, Tab stays inside, Escape closes them and focus goes back where it was",
+  "Every form field, filter and icon-only button in the dashboard has a name that screen readers read out",
+  "On-off switches, such as “Injury was sustained”, work with the keyboard",
 ];
 
 const problems = [
   {
-    title: "Most pop-up forms in the dashboard",
-    text: "Forms such as Report incident open over the page without moving keyboard focus into them, aren't announced as dialogs, and don't close with Escape. Keyboard users have to tab past the page behind to reach the form.",
-    wcag: "2.4.3 Focus order; 4.1.2 Name, role, value",
-  },
-  {
-    title: "Unlabelled filters and buttons",
-    text: "Some filter menus and date fields (for example on Residents, MAR and Incidents) and some icon-only buttons (the previous and next day buttons on MAR, and the show-password button at login) have no name a screen reader can read out.",
-    wcag: "1.3.1 Info and relationships; 4.1.2 Name, role, value",
-  },
-  {
     title: "Low-contrast text",
-    text: "Some small labels on the homepage, the keyboard shortcut hint in the dashboard search, and some text on the login page don't have enough contrast with their background.",
+    text: "Some grey and coloured text on the homepage, the login page and most dashboard screens doesn't stand out enough from its background, which makes it hard to read for people with low vision.",
     wcag: "1.4.3 Contrast (minimum)",
+  },
+  {
+    title: "Small show-password button",
+    text: "The button that shows your password on the login page is 18 by 18 pixels, smaller than the 24 by 24 pixels needed to tap it reliably.",
+    wcag: "2.5.8 Target size (minimum)",
   },
   {
     title: "Links shown only by colour",
@@ -45,7 +42,7 @@ const notTested = [
   "The dark theme",
   "The family portal",
   "Charts and reports",
-  "Dashboard screens other than the four listed",
+  "Dashboard screens other than the twelve listed",
 ];
 
 export default function AccessibilityPage() {
@@ -62,7 +59,7 @@ export default function AccessibilityPage() {
           <div className="relative z-[1] rounded-3xl p-7 md:p-9" style={{ background: "var(--navy)", color: "#fff" }}>
             <p className="text-[12px] font-semibold uppercase tracking-[0.12em]" style={{ color: "rgba(255,255,255,.65)" }}>Where we are</p>
             <p className="text-[22px] md:text-[26px] leading-snug mt-3">
-              Cura partly meets the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. Some parts of the staff dashboard are hard to use with a keyboard or a screen reader.
+              Cura partly meets the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. The staff dashboard now works with a keyboard, but some text is too faint to read easily.
             </p>
             <p className="text-[16px] mt-4" style={{ color: "rgba(255,255,255,.78)" }}>
               Care staff, residents and families use Cura, often in a hurry and on shared devices. Everyone who needs it should be able to use it, so we list every problem we know about below.
@@ -88,7 +85,7 @@ export default function AccessibilityPage() {
 
           <h2>How we tested</h2>
           <p>
-            On {TESTED_ON} we ran automated checks with axe-core 4.13 (WCAG 2.0 and 2.1, levels A and AA) on the homepage, about, accessibility and login pages, and on four dashboard screens: Home, Residents, MAR and Incidents. We also tried the Report incident form with a keyboard only.
+            On {TESTED_ON} we ran automated checks with axe-core 4.13 (WCAG 2.0, 2.1 and 2.2, levels A and AA) on the homepage, about, accessibility and login pages, and on twelve dashboard screens: Home, Residents, MAR, Incidents, Medications, Care plans, Care notes, Handover, Staff, Rota, Compliance and Tasks. We also used the Report incident form with only a keyboard: opening it, moving through every field, turning switches on and off, and closing it with Escape.
           </p>
           <p>
             Automated tools find only some problems, and nobody independent has audited Cura yet. We haven&apos;t yet tested:
@@ -99,7 +96,7 @@ export default function AccessibilityPage() {
 
           <h2>What we&apos;re doing about it</h2>
           <p>
-            We&apos;re fixing the pop-up forms and the missing labels first, because they affect everyday care tasks. Contrast comes next, then testing with screen readers. We&apos;ll update this page as each fix goes live.
+            We fixed the pop-up forms and the missing labels first, because they affect everyday care tasks. A fix for the low-contrast text is being tested now. After that we&apos;ll enlarge the show-password button, underline links inside paragraphs, and test with screen readers. We&apos;ll update this page as each fix goes live.
           </p>
 
           <h2>Tell us about a problem</h2>
