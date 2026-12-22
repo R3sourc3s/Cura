@@ -25,7 +25,7 @@ Severity and likelihood use the DCB0129 five-point scales. Risk = the matrix cel
 | H07 | Misleading AI risk score or care plan draft | AI output can be wrong or out of date | Wrong level of care, missed risk | Prompts tell the model not to invent clinical information. Outputs are drafts | 3 / 3 / 3 | Label all AI output as a draft. Require a named staff member to accept it. Never let an AI score replace a validated tool (Waterlow, MUST, falls risk) |
 | H08 | Care record shown for the wrong resident | Similar names, wrong selection on a shared device | Care given based on someone else's needs | Resident name and room on each screen | 4 / 2 / 3 | Show resident photo on medication screens. Confirm identity before each dose |
 | H09 | Records unavailable during an outage | Hosting, database or network failure | Staff cannot see medication due or allergies | Status page with live checks | 4 / 2 / 3 | Printable or offline MAR for each round. Backup and restore plan (see [security-gaps.md](../security-gaps.md)) |
-| H10 | Records lost | No database backups or file storage backups defined | Loss of medication history, allergies, care plans | None found | 4 / 2 / 3 | Automated backups with tested restores |
+| H10 | Records lost | Hosting or storage failure, or accidental deletion | Loss of medication history, allergies, care plans | Nightly off-site backups of the database and uploads with a tested restore command (`docs/compliance/backups.md`). Not live until the production bucket is configured | 4 / 2 / 3 | Automated backups with tested restores |
 
 ## Next steps for the Clinical Safety Officer
 

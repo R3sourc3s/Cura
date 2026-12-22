@@ -4,7 +4,8 @@ import { useState } from "react";
 import { auth as authApi } from "@/lib/api";
 import type { User } from "@/types";
 import { useToast } from "@/components/Toast";
-import { UserCircle, Save, Lock, Phone, Mail, BadgeCheck, FolderOpen } from "lucide-react";
+import { UserCircle, Save, Lock, Phone, Mail, BadgeCheck, FolderOpen, ShieldCheck } from "lucide-react";
+import TwoStepSection from "./TwoStepSection";
 import LinkedDocuments from "@/components/documents/LinkedDocuments";
 import Field from "@/components/ui/Field";
 
@@ -79,7 +80,7 @@ export default function ProfileClient({ initialUser }: { initialUser: User }) {
           <UserCircle size={22} style={{ color: "var(--c-teal)" }} /> My Profile
         </h1>
         <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
-          Manage your account details and password
+          Manage your account details, password and sign-in security
         </p>
       </div>
 
@@ -160,6 +161,10 @@ export default function ProfileClient({ initialUser }: { initialUser: User }) {
             <Lock size={14} />{savingPw ? "Updating…" : "Change Password"}
           </button>
         </form>
+      </Section>
+
+      <Section title="Two-step login" icon={ShieldCheck}>
+        <TwoStepSection />
       </Section>
 
       <Section title="My Documents" icon={FolderOpen}>

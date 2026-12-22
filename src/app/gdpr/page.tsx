@@ -4,7 +4,7 @@ import { Shield, Server, UserCheck, Bell } from "lucide-react";
 
 const pillars = [
   { icon: Shield,    title: "Data Protection by Design",   desc: "Privacy is embedded into every feature from the start, not bolted on afterwards.",                                          color: "#0d9488" },
-  { icon: Server,    title: "UK Data Residency",            desc: "All data is stored and processed in the UK. No transfers to third countries without adequate safeguards.",                  color: "#0d9488" },
+  { icon: Server,    title: "Where Data Is Processed",      desc: "AI features send the details each task needs to OpenAI in the United States. The AI page explains what each feature sends.",                  color: "#0d9488" },
   { icon: UserCheck, title: "Lawful Basis for Every Process", desc: "Every processing activity has a documented lawful basis under Article 6 or Article 9 UK GDPR.",                       color: "#0d9488" },
   { icon: Bell,      title: "72-Hour Breach Notification",  desc: "We notify the ICO within 72 hours of becoming aware of a personal data breach, as required.",                              color: "#0d9488" },
 ];

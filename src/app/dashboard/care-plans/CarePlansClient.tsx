@@ -7,6 +7,7 @@ import type { CarePlan, Resident } from "@/types";
 import { ClipboardList, Bot, Calendar, Filter, Plus, X, Save, Sparkles } from "lucide-react";
 import { useToast } from "@/components/Toast";
 import Field from "@/components/ui/Field";
+import Modal from "@/components/ui/Modal";
 
 const STATUS = {
   active:       { bg: "rgba(92, 201, 181,0.12)",  text: "var(--c-green)",  label: "Active" },
@@ -54,7 +55,7 @@ function NewPlanModal({ residents, onClose, onCreated }: {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
       <div className="w-full max-w-md rounded-2xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
@@ -133,7 +134,7 @@ function NewPlanModal({ residents, onClose, onCreated }: {
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 

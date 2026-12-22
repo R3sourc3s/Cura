@@ -7,6 +7,7 @@ import VoiceInputButton from "@/components/ui/VoiceInputButton";
 import { throwIfNotOk, useSafetyCheck } from "@/components/medications/SafetyCheck";
 import { AllergyBanner } from "@/components/residents/Allergies";
 import type { Allergy } from "@/types";
+import Modal from "@/components/ui/Modal";
 
 interface Resident { id: number; full_name: string; room_number?: string; allergies?: Allergy[]; }
 
@@ -256,7 +257,7 @@ export default function PRNPage() {
 
       {/* Log form modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)" }} onClick={() => setShowForm(false)}>
+        <Modal onClose={() => setShowForm(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)" }} onClick={() => setShowForm(false)}>
           <div className="w-full max-w-md rounded-2xl p-5 space-y-4" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(var(--fg-rgb),0.1)" }} onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold text-white">Log PRN Administration</span>
@@ -336,7 +337,7 @@ export default function PRNPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
       {dialog}
     </div>

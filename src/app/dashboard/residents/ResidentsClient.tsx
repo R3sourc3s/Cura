@@ -9,6 +9,7 @@ import { useUser } from "@/context/UserContext";
 import { Search, Filter, Users, AlertTriangle, Plus, Eye, Edit2, Trash2, X, Save, Upload } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
 import Field from "@/components/ui/Field";
+import Modal from "@/components/ui/Modal";
 
 const RISK = {
   critical: { bg: "rgba(239,68,68,0.15)",  text: "var(--c-red)", dot: "#ef4444" },
@@ -96,7 +97,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
   const riskOpts = ["low", "medium", "high", "critical"];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-end"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-end"
       style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)" }}>
       <div className="h-full w-full max-w-xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", borderLeft: "1px solid var(--border-strong)" }}>
@@ -187,7 +188,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 

@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Wrench, Plus, X, Search, ChevronDown } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
 import { useToast } from "@/components/Toast";
+import Modal from "@/components/ui/Modal";
 
 interface MaintenanceIssue {
   id: number; reported_by_name?: string; assigned_to: string;
@@ -154,7 +155,7 @@ export default function MaintenancePage() {
 
       {/* Create Modal */}
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
+        <Modal onClose={() => setShowCreate(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Report Issue</h3><button aria-label="Close" onClick={() => setShowCreate(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
             <div className="space-y-3">
@@ -172,12 +173,12 @@ export default function MaintenancePage() {
               <button onClick={handleCreate} disabled={saving || !form.title} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Report"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Edit Modal */}
       {editIssue && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
+        <Modal onClose={() => setEditIssue(null)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-3"><h3 className="text-base font-bold text-white">{editIssue.title}</h3><button aria-label="Close" onClick={() => setEditIssue(null)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
             <p className="text-sm mb-5" style={{ color: "var(--text-secondary)" }}>{editIssue.description}</p>
@@ -193,7 +194,7 @@ export default function MaintenancePage() {
               <button onClick={handleUpdate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Update"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

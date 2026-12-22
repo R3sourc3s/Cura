@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
 import Field from "@/components/ui/Field";
+import Modal from "@/components/ui/Modal";
 
 const SEVERITY = {
   critical: { bg: "rgba(239,68,68,0.15)",  text: "var(--c-red)",  dot: "#ef4444" },
@@ -88,7 +89,7 @@ function CreateIncidentModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-end"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-end"
       style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)" }}>
       <div className="h-full w-full max-w-xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", borderLeft: "1px solid var(--border-strong)" }}>
@@ -217,7 +218,7 @@ function CreateIncidentModal({
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -258,7 +259,7 @@ function IncidentDetail({ incident, onClose, onUpdate }: {
   const st = STATUS[incident.status as keyof typeof STATUS] ?? STATUS.open;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-end"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-end"
       style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)" }}>
       <div className="h-full w-full max-w-xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", borderLeft: "1px solid var(--border-strong)" }}>
@@ -366,7 +367,7 @@ function IncidentDetail({ incident, onClose, onUpdate }: {
           </div>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 

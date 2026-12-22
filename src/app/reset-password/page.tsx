@@ -136,7 +136,7 @@ function ResetPasswordContent() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-6" style={{ background: "var(--bg-secondary)" }}>
+    <main id="main-content" tabIndex={-1} className="outline-none min-h-screen flex items-center justify-center p-6" style={{ background: "var(--bg-secondary)" }}>
       <div className="w-full max-w-md">
         <div className="flex items-center justify-between mb-10">
           <div className="flex items-center gap-2.5">
@@ -160,6 +160,6 @@ export default function ResetPasswordPage() {
           </Suspense>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

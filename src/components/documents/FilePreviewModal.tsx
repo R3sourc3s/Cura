@@ -2,6 +2,7 @@
 
 import { X, Download, FileText } from "lucide-react";
 import SpreadsheetPreview from "./SpreadsheetPreview";
+import Modal from "@/components/ui/Modal";
 
 export interface PreviewFile {
   id: number;
@@ -24,8 +25,8 @@ export default function FilePreviewModal({ file, onClose }: { file: PreviewFile;
   const previewUrl = `/api/v1/documents/files/${file.id}/preview/`;
   const downloadUrl = `/api/v1/documents/files/${file.id}/download/`;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.8)", backdropFilter: "blur(8px)" }} onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={file.name} className="rounded-2xl w-full max-w-4xl flex flex-col" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", maxHeight: "90vh" }} onClick={e => e.stopPropagation()}>
+    <Modal onClose={onClose} label={file.name} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.8)", backdropFilter: "blur(8px)" }} onClick={onClose}>
+      <div className="rounded-2xl w-full max-w-4xl flex flex-col" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", maxHeight: "90vh" }} onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-5 py-3 border-b" style={{ borderColor: "var(--border)" }}>
           <div className="min-w-0">
             <div className="text-sm font-semibold text-white truncate">{file.name}</div>
@@ -55,6 +56,6 @@ export default function FilePreviewModal({ file, onClose }: { file: PreviewFile;
           )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Award, Plus, X, Search, Filter, ChevronDown, ShieldCheck, AlertTriangle } from "lucide-react";
 import { useToast } from "@/components/Toast";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 
 interface Skill {
   id: number;
@@ -473,7 +474,7 @@ export default function SkillsPage() {
 
       {/* ── ADD SKILL MODAL ── */}
       {showAddSkill && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        <Modal onClose={() => setShowAddSkill(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md"
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
@@ -528,12 +529,12 @@ export default function SkillsPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* ── ADD STAFF SKILL MODAL ── */}
       {showAddStaffSkill && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        <Modal onClose={() => setShowAddStaffSkill(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md"
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
@@ -620,7 +621,7 @@ export default function SkillsPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

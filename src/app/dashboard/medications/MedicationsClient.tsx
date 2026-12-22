@@ -14,6 +14,7 @@ import VoiceInputButton from "@/components/ui/VoiceInputButton";
 import { useSafetyCheck } from "@/components/medications/SafetyCheck";
 import MedicationInsights from "./MedicationInsights";
 import Field from "@/components/ui/Field";
+import Modal from "@/components/ui/Modal";
 
 const STATUS_CONFIG = {
   given:    { icon: CheckCircle, color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)", label: "Given" },
@@ -145,7 +146,7 @@ function MedModal({ initial, residents, onClose, onSaved }: { initial?: Medicati
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-end"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-end"
       style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)" }}>
       <div className="h-full w-full max-w-xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", borderLeft: "1px solid var(--bg-card-hover)" }}>
@@ -308,7 +309,7 @@ function MedModal({ initial, residents, onClose, onSaved }: { initial?: Medicati
         </div>
       </div>
       {dialog}
-    </div>
+    </Modal>
   );
 }
 

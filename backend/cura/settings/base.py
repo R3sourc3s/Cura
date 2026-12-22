@@ -66,6 +66,7 @@ LOCAL_APPS = [
     "apps.integrations",
     "apps.partner_api",
     "apps.devices",
+    "apps.backups",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -162,11 +163,16 @@ REST_FRAMEWORK = {
         "uploads": "20/min",         # per user — heaviest endpoints (file uploads)
         "auth_login": "10/minute",   # brute-force protection on login
         "auth_password_reset": "5/hour",
+        "auth_mfa": "10/minute",     # second sign-in step; per-account lockout in mfa.py as well
         "ai": "30/hour",             # expensive LLM endpoints (defense-in-depth vs proxy limit)
         "partner_api": "1000/hour",  # third-party integration traffic (per API-key-authenticated user)
         "device_ingest": "6000/hour", # wearable/sensor data ingestion — higher frequency than partner reads
     },
 }
+
+# Two-step login (apps/authentication/mfa.py). Staff in these roles must set up an
+# authenticator app before they can sign in. Others can turn it on from their profile.
+MFA_REQUIRED_ROLES = env.list("MFA_REQUIRED_ROLES", default=["admin", "manager", "hr"])
 
 # JWT
 SIMPLE_JWT = {
@@ -185,6 +191,8 @@ CORS_ALLOW_CREDENTIALS = True
 ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
 
 # Redis / Celery
+from celery.schedules import crontab  # noqa: E402
+
 REDIS_URL = env("REDIS_URL", default="redis://localhost:6379/0")
 CELERY_BROKER_URL = REDIS_URL
 CELERY_RESULT_BACKEND = REDIS_URL
@@ -195,7 +203,25 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.medications.tasks.flag_overdue_doses",
         "schedule": 15 * 60,
     },
+    "nightly-backup": {
+        "task": "apps.backups.tasks.nightly_backup",
+        "schedule": crontab(hour=2, minute=30),  # 02:30 UTC (Celery default timezone)
+    },
 }
+
+# Backups (apps/backups). Nightly database and uploads backup to S3-compatible storage,
+# for example AWS S3 in eu-west-2 (London), or Cloudflare R2 / Backblaze B2 with an endpoint URL.
+# Use a bucket and credentials that are separate from the hosting provider.
+BACKUP_S3_BUCKET = env("BACKUP_S3_BUCKET", default="")
+BACKUP_S3_PREFIX = env("BACKUP_S3_PREFIX", default="cura-backups")
+BACKUP_S3_REGION = env("BACKUP_S3_REGION", default="eu-west-2")
+BACKUP_S3_ENDPOINT_URL = env("BACKUP_S3_ENDPOINT_URL", default="") or None
+BACKUP_S3_ACCESS_KEY_ID = env("BACKUP_S3_ACCESS_KEY_ID", default="")
+BACKUP_S3_SECRET_ACCESS_KEY = env("BACKUP_S3_SECRET_ACCESS_KEY", default="")
+# Ask the store to encrypt objects at rest (AWS S3 SSE). Turn off for stores that reject the header.
+BACKUP_S3_SERVER_SIDE_ENCRYPTION = env.bool("BACKUP_S3_SERVER_SIDE_ENCRYPTION", default=True)
+BACKUP_RETENTION_DAYS = env.int("BACKUP_RETENTION_DAYS", default=35)
+BACKUP_MIN_KEEP = env.int("BACKUP_MIN_KEEP", default=7)  # never prune below this many database backups
 
 # Cache — backs DRF throttling so rate limits are shared across workers and
 # survive restarts (uses a separate Redis DB from Celery).

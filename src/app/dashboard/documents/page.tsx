@@ -6,6 +6,7 @@ import { useUser } from "@/context/UserContext";
 import { useToast } from "@/components/Toast";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import FilePreviewModal from "@/components/documents/FilePreviewModal";
+import Modal from "@/components/ui/Modal";
 
 interface DocFile {
   id: number; name: string; file_url: string;
@@ -306,7 +307,7 @@ export default function DocumentsPage() {
 
       {/* Upload / Edit modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
+        <Modal onClose={() => setShowModal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-auto" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">{editDoc ? "Edit Document" : "Upload Document"}</h3><button aria-label="Close" onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
             <div className="space-y-3">
@@ -394,7 +395,7 @@ export default function DocumentsPage() {
               <button onClick={handleSaveClick} disabled={saving||!form.title.trim()||(!editDoc&&files.length===0)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?(editDoc?"Saving…":`Uploading…`):(editDoc?"Save Changes":(files.length>1?`Upload ${files.length} files`:"Upload"))}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Preview modal */}

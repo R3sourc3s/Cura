@@ -1,6 +1,7 @@
 from rest_framework import serializers
-from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, TokenObtainSerializer
 from rest_framework_simplejwt.exceptions import AuthenticationFailed
+from . import mfa
 from .models import User
 
 # Cura is a staff-only platform for now — next-of-kin/family accounts exist in
@@ -25,14 +26,19 @@ def _check_role_grant(role, request):
 
 class UserSerializer(serializers.ModelSerializer):
     full_name = serializers.SerializerMethodField()
+    mfa_enabled = serializers.SerializerMethodField()
 
     class Meta:
         model = User
-        fields = ["id", "username", "email", "first_name", "last_name", "full_name", "role", "phone", "avatar", "care_home", "is_group_admin"]
-        read_only_fields = ["id", "is_group_admin"]
+        fields = ["id", "username", "email", "first_name", "last_name", "full_name", "role", "phone", "avatar", "care_home", "is_group_admin", "mfa_enabled"]
+        read_only_fields = ["id", "is_group_admin", "mfa_enabled"]
 
     def get_full_name(self, obj):
         return obj.get_full_name()
+
+    def get_mfa_enabled(self, obj):
+        device = getattr(obj, "mfa_device", None)
+        return bool(device and device.confirmed_at)
 
 
 class AdminCreateUserSerializer(serializers.ModelSerializer):
@@ -83,12 +89,24 @@ class AdminUpdateUserSerializer(serializers.ModelSerializer):
         return instance
 
 
+def tokens_for(user):
+    """Issue a JWT access/refresh pair for a user who has passed every sign-in step."""
+    refresh = CuraTokenSerializer.get_token(user)
+    return {"refresh": str(refresh), "access": str(refresh.access_token)}
+
+
 class CuraTokenSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
-        data = super().validate(attrs)
-        if self.user.role not in STAFF_ROLES:
+        # Check the password only; session tokens are issued below once two-step login allows it.
+        TokenObtainSerializer.validate(self, attrs)
+        user = self.user
+        if user.role not in STAFF_ROLES:
             raise AuthenticationFailed("This account type cannot sign in to Cura yet.")
-        return data
+        if mfa.is_enabled(user):
+            return {"mfa_required": True, "mfa_token": mfa.issue_token(user, mfa.PURPOSE_VERIFY)}
+        if mfa.is_required(user):
+            return {"mfa_setup_required": True, "mfa_token": mfa.issue_token(user, mfa.PURPOSE_SETUP)}
+        return tokens_for(user)
 
     @classmethod
     def get_token(cls, user):

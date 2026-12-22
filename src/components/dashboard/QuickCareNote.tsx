@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NotebookPen, X, Send, ChevronDown } from "lucide-react";
+import Modal from "@/components/ui/Modal";
 
 interface Resident { id: number; full_name: string; room_number?: string; }
 
@@ -101,7 +102,7 @@ export default function QuickCareNote() {
 
       {/* Modal */}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4"
+        <Modal onClose={() => setOpen(false)} className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)" }}
           onClick={() => setOpen(false)}>
           <div className="w-full max-w-lg rounded-2xl p-5 space-y-4"
@@ -221,7 +222,7 @@ export default function QuickCareNote() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </>
   );

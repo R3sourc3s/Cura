@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/components/Toast";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -533,7 +534,7 @@ export default function RecruitmentPage() {
 
       {/* ── ADD JOB MODAL ── */}
       {showJobModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        <Modal onClose={() => setShowJobModal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
@@ -621,12 +622,12 @@ export default function RecruitmentPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* ── ADD / EDIT APPLICANT MODAL ── */}
       {showAppModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        <Modal onClose={closeAppModal} className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
@@ -734,7 +735,7 @@ export default function RecruitmentPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

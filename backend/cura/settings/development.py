@@ -18,3 +18,7 @@ LOGGING = {
         },
     },
 }
+
+# Two-step login is not forced in local development unless asked for, so seeded
+# demo accounts keep working. Set MFA_REQUIRED_ROLES=admin,manager,hr to try it.
+MFA_REQUIRED_ROLES = env.list("MFA_REQUIRED_ROLES", default=[])

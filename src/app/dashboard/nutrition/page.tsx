@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Utensils, Plus, X, Droplets, Syringe, Activity } from "lucide-react";
 import { useToast } from "@/components/Toast";
 import type { PEGChart, PEGFeedRecord } from "@/types";
+import Modal from "@/components/ui/Modal";
 
 interface FluidRecord {
   id: number; resident: number; recorded_by_name?: string;
@@ -313,7 +314,7 @@ export default function NutritionPage() {
 
       {/* PEG setup modal */}
       {showPegSetup && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
+        <Modal onClose={()=>setShowPegSetup(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(109, 79, 209,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Set Up PEG Chart</h3><button aria-label="Close" onClick={()=>setShowPegSetup(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
@@ -337,12 +338,12 @@ export default function NutritionPage() {
               <button onClick={handleSetupPeg} disabled={savingPeg} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#6d4fd1,#6d4fd1)"}}>{savingPeg?"Saving…":"Create Chart"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Log feed / check modal */}
       {showFeedLog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
+        <Modal onClose={()=>setShowFeedLog(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(109, 79, 209,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Feed / Site Check</h3><button aria-label="Close" onClick={()=>setShowFeedLog(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
@@ -374,12 +375,12 @@ export default function NutritionPage() {
               <button onClick={handleLogFeed} disabled={savingPeg} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#6d4fd1,#6d4fd1)"}}>{savingPeg?"Saving…":"Log Entry"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Add fluid modal */}
       {showFluid && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
+        <Modal onClose={()=>setShowFluid(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Fluid Intake</h3><button aria-label="Close" onClick={()=>setShowFluid(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
@@ -397,12 +398,12 @@ export default function NutritionPage() {
               <button onClick={handleAddFluid} disabled={saving||!fluidForm.amount_ml} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Log"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Add meal modal */}
       {showMeal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
+        <Modal onClose={()=>setShowMeal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Meal</h3><button aria-label="Close" onClick={()=>setShowMeal(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
@@ -426,7 +427,7 @@ export default function NutritionPage() {
               <button onClick={handleAddMeal} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,var(--c-green),#0d9488)"}}>{saving?"Saving…":"Log"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

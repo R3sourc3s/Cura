@@ -5,6 +5,7 @@ import { Award, Plus, X, ShieldAlert, CheckCircle2, Clock, AlertTriangle, MinusC
 import { useToast } from "@/components/Toast";
 import { useUser } from "@/context/UserContext";
 import type { Accreditation } from "@/types";
+import Modal from "@/components/ui/Modal";
 
 const STATUS_CFG: Record<Accreditation["status"], { label: string; color: string; bg: string; icon: typeof CheckCircle2 }> = {
   certified:      { label: "Certified",      color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)", icon: CheckCircle2 },
@@ -138,7 +139,7 @@ export default function AccreditationsPanel() {
       )}
 
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
+        <Modal onClose={() => setShowModal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Accreditation</h3>
@@ -187,7 +188,7 @@ export default function AccreditationsPanel() {
               <button onClick={handleSave} disabled={saving || !form.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Save"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/components/Toast";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 
 /* ─── Types ─────────────────────────────────────────────────── */
 interface FamilyMember {
@@ -537,7 +538,7 @@ export default function FamilyPage() {
 
       {/* ── Add Family Member Modal ── */}
       {showMemberModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+        <Modal onClose={() => { setShowMemberModal(false); setMemberForm(blankMemberForm); }} className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-lg my-4"
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
@@ -637,12 +638,12 @@ export default function FamilyPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* ── New Message Modal ── */}
       {showMessageModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+        <Modal onClose={() => { setShowMessageModal(false); setMessageForm(blankMessageForm); }} className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-lg my-4"
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
@@ -706,7 +707,7 @@ export default function FamilyPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
     </div>

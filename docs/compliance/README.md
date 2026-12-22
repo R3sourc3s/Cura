@@ -11,8 +11,9 @@ Status as of 22 December 2026. Nothing here is certified yet. The public site (`
 | Website claims match reality | Done (this branch) | Engineering | — |
 | Sub-processor list and data flows | Draft | Founder to confirm hosting region | [subprocessors.md](subprocessors.md) |
 | Data processing agreement (DPA) | Draft, needs solicitor review | Founder | [data-processing-agreement.md](data-processing-agreement.md) |
+| Backups and restore runbook | Code done; needs a production bucket | Founder | [backups.md](backups.md) |
 | Clinical safety case (DCB0129) | Hazard log started, needs a Clinical Safety Officer | Founder + CSO | [clinical-safety/hazard-log.md](clinical-safety/hazard-log.md) |
-| Security gaps blocking Cyber Essentials and DSPT | 7 open | Engineering | [security-gaps.md](security-gaps.md) |
+| Security gaps blocking Cyber Essentials and DSPT | 5 open (two-step login and backups fixed in code) | Engineering | [security-gaps.md](security-gaps.md) |
 | ICO registration | Not started | Founder | Checklist below |
 | Cyber Essentials | Not started | Founder | Checklist below |
 | DSPT | Not started | Founder | Checklist below |

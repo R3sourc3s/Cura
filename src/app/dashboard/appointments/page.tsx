@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { Calendar, Plus, X, ChevronDown, Search } from "lucide-react";
 import { useToast } from "@/components/Toast";
+import Modal from "@/components/ui/Modal";
 
 interface Appointment {
   id: number; resident: number; resident_name?: string;
@@ -171,7 +172,7 @@ export default function AppointmentsPage() {
 
       {/* Create Modal */}
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
+        <Modal onClose={() => setShowCreate(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Appointment</h3><button aria-label="Close" onClick={() => setShowCreate(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
             <div className="space-y-3">
@@ -196,12 +197,12 @@ export default function AppointmentsPage() {
               <button onClick={handleCreate} disabled={saving||!form.resident||!form.provider_name||!form.scheduled_at} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Edit Modal */}
       {editAppt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
+        <Modal onClose={()=>setEditAppt(null)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-3"><h3 className="text-base font-bold text-white">Update Appointment</h3><button aria-label="Close" onClick={()=>setEditAppt(null)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <p className="text-sm mb-5" style={{color:"var(--text-secondary)"}}>{editAppt.resident_name} — {editAppt.provider_name}</p>
@@ -221,7 +222,7 @@ export default function AppointmentsPage() {
               <button onClick={handleUpdate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Update"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Receipt, Plus, X, Search, Filter, ChevronDown, CreditCard, Users } from "lucide-react";
 import { useToast } from "@/components/Toast";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 
 interface Invoice {
   id: number;
@@ -402,7 +403,7 @@ export default function BillingPage() {
 
       {/* New Invoice Modal */}
       {showModal && (
-        <div
+        <Modal onClose={() => setShowModal(false)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}
         >
@@ -530,7 +531,7 @@ export default function BillingPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );
