@@ -1,82 +1,120 @@
 import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
-import { Eye, Keyboard, Volume2, MousePointerClick } from "lucide-react";
+import "./accessibility.css";
 
-const pillars = [
-  { icon: Keyboard,          title: "Full Keyboard Navigation",    desc: "Every workflow — from charting a MAR round to raising an incident — can be operated without a mouse, with a visible focus indicator throughout.", color: "#0d9488" },
-  { icon: Volume2,           title: "Screen Reader Support",       desc: "Dialogs, live notifications, and icon-only controls carry the ARIA roles and labels assistive technology needs to announce them correctly.",   color: "#0d9488" },
-  { icon: Eye,               title: "Colour & Contrast",           desc: "Text and interface colours are chosen to meet WCAG 2.1 AA contrast ratios in both our light and dark themes.",                                   color: "#0d9488" },
-  { icon: MousePointerClick, title: "Predictable, Skippable Layout", desc: "A skip-to-content link on every page lets keyboard and screen reader users bypass repeated navigation.",                                       color: "#0d9488" },
+/*
+ * Keep this statement true. Re-run the checks in "How we tested" before changing the
+ * status, and move a problem out of the list only once the fix is on main.
+ */
+const CONTACT = "hello@curacareplatform.co.uk";
+const TESTED_ON = "22 December 2026";
+
+const works = [
+  "A visible outline shows which control has keyboard focus",
+  "A “Skip to main content” link on every page",
+  "Saved and error messages are announced to screen readers",
+  "Confirmation prompts and medication safety warnings are proper dialogs: they take focus and close with Escape",
+];
+
+const problems = [
+  {
+    title: "Most pop-up forms in the dashboard",
+    text: "Forms such as Report incident open over the page without moving keyboard focus into them, aren't announced as dialogs, and don't close with Escape. Keyboard users have to tab past the page behind to reach the form.",
+    wcag: "2.4.3 Focus order; 4.1.2 Name, role, value",
+  },
+  {
+    title: "Unlabelled filters and buttons",
+    text: "Some filter menus and date fields (for example on Residents, MAR and Incidents) and some icon-only buttons (the previous and next day buttons on MAR, and the show-password button at login) have no name a screen reader can read out.",
+    wcag: "1.3.1 Info and relationships; 4.1.2 Name, role, value",
+  },
+  {
+    title: "Low-contrast text",
+    text: "Some small labels on the homepage, the keyboard shortcut hint in the dashboard search, and some text on the login page don't have enough contrast with their background.",
+    wcag: "1.4.3 Contrast (minimum)",
+  },
+  {
+    title: "Links shown only by colour",
+    text: "A few links inside paragraphs are told apart from the text around them by colour alone.",
+    wcag: "1.4.1 Use of colour",
+  },
+];
+
+const notTested = [
+  "Screen readers (VoiceOver, NVDA, JAWS)",
+  "Phones and tablets",
+  "The dark theme",
+  "The family portal",
+  "Charts and reports",
+  "Dashboard screens other than the four listed",
 ];
 
 export default function AccessibilityPage() {
   return (
     <SiteShell>
-
       <PageHero
         eyebrow="Accessibility"
-        title={<>Accessibility Statement</>}
-        meta={<>Last updated: August 2026 &nbsp;·&nbsp; Applies to the Cura web application and marketing site</>}
+        title={<>Accessibility statement</>}
+        meta={<>Last updated {TESTED_ON} · Covers the Cura website, the staff dashboard and the family portal</>}
       />
 
-      <section className="pt-2 pb-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="mb-12">
-            
+      <section className="pb-20">
+        <div className="lx-wrap max-w-[820px] a11y-prose">
+          <div className="relative z-[1] rounded-3xl p-7 md:p-9" style={{ background: "var(--navy)", color: "#fff" }}>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.12em]" style={{ color: "rgba(255,255,255,.65)" }}>Where we are</p>
+            <p className="text-[22px] md:text-[26px] leading-snug mt-3">
+              Cura partly meets the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. Some parts of the staff dashboard are hard to use with a keyboard or a screen reader.
+            </p>
+            <p className="text-[16px] mt-4" style={{ color: "rgba(255,255,255,.78)" }}>
+              Care staff, residents and families use Cura, often in a hurry and on shared devices. Everyone who needs it should be able to use it, so we list every problem we know about below.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
-            {pillars.map(({ icon: Icon, title, desc, color }) => (
-              <div key={title} className="lp-card rounded-2xl p-5">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ background: `${color}12`, border: `1px solid ${color}25` }}>
-                  <Icon size={18} style={{ color }} />
-                </div>
-                <h3 className="font-semibold text-sm mb-1" style={{ color: "var(--text-primary)" }}>{title}</h3>
-                <p className="text-sm" style={{ color: "var(--text-muted)" }}>{desc}</p>
-              </div>
+          <h2>What works today</h2>
+          <ul className="a11y-ticks">
+            {works.map((w) => <li key={w}>{w}</li>)}
+          </ul>
+
+          <h2>Known problems</h2>
+          <p>These parts of Cura don&apos;t yet meet WCAG 2.2 AA:</p>
+          <ol className="a11y-problems">
+            {problems.map((p) => (
+              <li key={p.title}>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <p className="a11y-wcag">WCAG {p.wcag}</p>
+              </li>
             ))}
-          </div>
+          </ol>
 
-          <div className="space-y-10 leading-relaxed" style={{ color: "var(--text-muted)" }}>
+          <h2>How we tested</h2>
+          <p>
+            On {TESTED_ON} we ran automated checks with axe-core 4.13 (WCAG 2.0 and 2.1, levels A and AA) on the homepage, about, accessibility and login pages, and on four dashboard screens: Home, Residents, MAR and Incidents. We also tried the Report incident form with a keyboard only.
+          </p>
+          <p>
+            Automated tools find only some problems, and nobody independent has audited Cura yet. We haven&apos;t yet tested:
+          </p>
+          <ul className="a11y-dashes">
+            {notTested.map((n) => <li key={n}>{n}</li>)}
+          </ul>
 
-            <section>
-              <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>1. Our commitment</h2>
-              <p>Cura is used by care staff, family members, and residents of all abilities, often under time pressure or on shared devices. We want everyone who needs to use it to be able to — this is a compliance requirement for the NHS and local-authority customers we serve, and a product priority in its own right.</p>
-              <p className="mt-3">We target conformance with the <strong style={{ color: "var(--text-secondary)" }}>Web Content Accessibility Guidelines (WCAG) 2.1, Level AA</strong>, the standard referenced by the UK Public Sector Bodies Accessibility Regulations 2018 and NHS Digital Technology Assessment Criteria (DTAC).</p>
-            </section>
+          <h2>What we&apos;re doing about it</h2>
+          <p>
+            We&apos;re fixing the pop-up forms and the missing labels first, because they affect everyday care tasks. Contrast comes next, then testing with screen readers. We&apos;ll update this page as each fix goes live.
+          </p>
 
-            <section>
-              <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>2. Conformance status</h2>
-              <p>Cura is <strong style={{ color: "var(--text-secondary)" }}>partially conformant</strong> with WCAG 2.1 AA. Partially conformant means some parts of the content do not yet fully conform to the standard. We publish this status honestly rather than claiming full conformance we haven&apos;t independently audited, and we are working through the gaps below on an ongoing basis.</p>
-              <p className="mt-3">Improvements already in place across the platform include: a skip-to-content link on every page, visible keyboard focus indicators on all interactive controls, accessible names on icon-only buttons, live-region announcements for toast notifications, and keyboard-dismissible, properly-labelled dialogs.</p>
-            </section>
+          <h2>Tell us about a problem</h2>
+          <p>
+            If you can&apos;t use part of Cura, or you need information in another format, email{" "}
+            <a href={`mailto:${CONTACT}?subject=${encodeURIComponent("Accessibility problem")}`}>{CONTACT}</a>.
+            Tell us the page you were on and what happened. We treat accessibility problems as bugs.
+          </p>
 
-            <section>
-              <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>3. Known limitations</h2>
-              <p>We are aware of the following gaps and are addressing them incrementally rather than waiting for a single &quot;big bang&quot; release:</p>
-              <ul className="list-disc pl-6 mt-3 space-y-2">
-                <li>Some older modal dialogs in less-frequently-used dashboard screens do not yet trap focus within the dialog while open.</li>
-                <li>A small number of data tables and charts (e.g. in analytics views) do not yet have full screen-reader-friendly text alternatives.</li>
-                <li>Colour-contrast has not yet been independently audited page-by-page across every theme and state.</li>
-              </ul>
-              <p className="mt-3">None of these are blockers to completing core care tasks with a keyboard or screen reader, but we don&apos;t consider the job finished until they&apos;re closed out.</p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>4. Feedback and contact</h2>
-              <p>If you find an accessibility barrier while using Cura, please tell us — we treat these reports as bugs, not feature requests. Contact <a href="mailto:accessibility@curacareplatform.co.uk" style={{ color: "#0d9488" }}>accessibility@curacareplatform.co.uk</a> and we&apos;ll aim to respond within 5 working days with either a fix or a timeline.</p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>5. Technical information</h2>
-              <p>This statement covers the Cura marketing site and the authenticated dashboard, family portal, and partner API documentation. It does not cover PDF or scanned documents uploaded by care homes themselves, which are outside our control.</p>
-              <p className="mt-3">Cura is built with semantic HTML, ARIA roles where native semantics are insufficient, and is tested manually with keyboard-only navigation and screen readers (VoiceOver, NVDA) as part of our release process.</p>
-            </section>
-
-          </div>
+          <h2>What this statement covers</h2>
+          <p>
+            The Cura website, the staff dashboard and the family portal. It doesn&apos;t cover documents and photos that care homes upload themselves.
+          </p>
         </div>
       </section>
-
-      </SiteShell>
+    </SiteShell>
   );
 }
