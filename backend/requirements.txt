@@ -7,6 +7,8 @@ django-filter==26.2
 psycopg2-binary==2.9.13
 celery==5.7.0
 redis==8.2.1
+# kombu's Redis transport imports packaging but kombu 5.7 doesn't declare it; without this Celery won't start.
+packaging==26.4
 anthropic==2.24.0
 httpx==0.29.0
 Pillow==13.0.0
@@ -15,3 +17,6 @@ whitenoise==6.12.0
 drf-spectacular==0.30.0
 django-extensions==4.1
 sentry-sdk==2.78.0
+pyotp==2.12.5
+qrcode==8.3.1
+boto3==1.45.6

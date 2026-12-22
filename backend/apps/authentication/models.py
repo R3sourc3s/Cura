@@ -45,3 +45,26 @@ class FamilyContact(models.Model):
 
     def __str__(self):
         return f"{self.user.get_full_name()} → {self.resident}"
+
+
+class MFADevice(models.Model):
+    """An authenticator-app (TOTP) secret for one user. Two-step login is on once `confirmed_at` is set."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="mfa_device")
+    secret = models.CharField(max_length=64)
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    # Highest 30-second time step already accepted, so a code can't be replayed.
+    last_used_step = models.BigIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"MFA device for {self.user} ({'on' if self.confirmed_at else 'pending'})"
+
+
+class MFARecoveryCode(models.Model):
+    """A single-use recovery code, stored only as a SHA-256 hash."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="mfa_recovery_codes")
+    code_hash = models.CharField(max_length=64, db_index=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)

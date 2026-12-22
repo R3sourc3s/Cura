@@ -92,6 +92,18 @@ export const auth = {
     request<User>(`/auth/users/${id}/`, { method: "PATCH", body: JSON.stringify(data) }),
   deleteUser: (id: number) =>
     request<void>(`/auth/users/${id}/`, { method: "DELETE" }),
+  mfaStatus: () =>
+    request<{ enabled: boolean; required: boolean; recovery_codes_remaining: number }>("/auth/mfa/"),
+  mfaSetup: () =>
+    request<{ secret: string; otpauth_url: string; qr_svg: string }>("/auth/mfa/setup/", { method: "POST", body: "{}" }),
+  mfaConfirm: (code: string) =>
+    request<{ recovery_codes: string[] }>("/auth/mfa/confirm/", { method: "POST", body: JSON.stringify({ code }) }),
+  mfaRegenerateCodes: (code: string) =>
+    request<{ recovery_codes: string[] }>("/auth/mfa/recovery-codes/", { method: "POST", body: JSON.stringify({ code }) }),
+  mfaDisable: (password: string, code: string) =>
+    request<{ detail: string }>("/auth/mfa/disable/", { method: "POST", body: JSON.stringify({ password, code }) }),
+  mfaReset: (userId: number) =>
+    request<{ detail: string }>(`/auth/users/${userId}/mfa/reset/`, { method: "POST", body: "{}" }),
   changePassword: (currentPassword: string, newPassword: string) =>
     request<{ detail: string }>("/auth/change-password/", {
       method: "POST",

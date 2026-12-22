@@ -74,7 +74,7 @@ class UserListView(generics.ListAPIView):
         return [require("staff.view")]
 
     def get_queryset(self):
-        return User.objects.filter(care_home=self.request.user.care_home).order_by("first_name")
+        return User.objects.filter(care_home=self.request.user.care_home).select_related("mfa_device").order_by("first_name")
 
 
 class AdminCreateUserView(generics.CreateAPIView):

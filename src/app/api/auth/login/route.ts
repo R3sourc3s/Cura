@@ -1,8 +1,6 @@
 import { API_URL } from "@/lib/config";
+import { setSessionCookies } from "@/lib/session-cookies";
 import { NextResponse } from "next/server";
-
-
-const secure = process.env.NODE_ENV === "production";
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -18,18 +16,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ detail: "Unable to reach the server. Please try again or contact support." }, { status: 502 });
   }
 
-  if (!upstream.ok) {
-    const error = await upstream.json().catch(() => ({ detail: "Login failed" }));
-    return NextResponse.json(error, { status: upstream.status });
+  const data = await upstream.json().catch(() => ({ detail: "Login failed" }));
+  if (!upstream.ok) return NextResponse.json(data, { status: upstream.status });
+
+  // Password accepted but a second step is needed: no session yet.
+  if (data.mfa_required || data.mfa_setup_required) {
+    return NextResponse.json({
+      mfa_required: Boolean(data.mfa_required),
+      mfa_setup_required: Boolean(data.mfa_setup_required),
+      mfa_token: data.mfa_token,
+    });
   }
 
-  const { access, refresh } = await upstream.json();
   const response = NextResponse.json({ ok: true });
-  response.cookies.set("emp_access", access, {
-    httpOnly: true, secure, sameSite: "strict", maxAge: 60 * 60, path: "/",
-  });
-  response.cookies.set("emp_refresh", refresh, {
-    httpOnly: true, secure, sameSite: "strict", maxAge: 60 * 60 * 24 * 7, path: "/",
-  });
+  setSessionCookies(response, data);
   return response;
 }

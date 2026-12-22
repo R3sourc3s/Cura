@@ -2,10 +2,15 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, ArrowLeft } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { login } from "@/lib/auth";
+import {
+  login, verifyMfa, startMfaSetupDuringLogin, confirmMfaSetupDuringLogin, type MfaSetup,
+} from "@/lib/auth";
 import ThemeToggle from "@/components/ThemeToggle";
+import { CodeInput, QrSetup, RecoveryCodes } from "@/components/auth/TwoStep";
+
+type Step = "password" | "code" | "setup" | "recovery-codes";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -13,20 +18,91 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState<Step>("password");
+  const [mfaToken, setMfaToken] = useState("");
+  const [code, setCode] = useState("");
+  const [useRecovery, setUseRecovery] = useState(false);
+  const [setup, setSetup] = useState<MfaSetup | null>(null);
+  const [recoveryCodes, setRecoveryCodes] = useState<string[]>([]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const run = async (fn: () => Promise<void>) => {
     setError("");
     setLoading(true);
     try {
-      await login(form.username, form.password);
-      router.push("/dashboard");
+      await fn();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
+      setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setLoading(false);
     }
   };
+
+  const restart = () => {
+    setStep("password"); setMfaToken(""); setCode(""); setSetup(null); setUseRecovery(false);
+    setForm((f) => ({ ...f, password: "" }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    run(async () => {
+      const result = await login(form.username, form.password);
+      if (result.status === "ok") { router.push("/dashboard"); return; }
+      setMfaToken(result.mfaToken);
+      setCode("");
+      if (result.status === "mfa") { setStep("code"); return; }
+      setSetup(await startMfaSetupDuringLogin(result.mfaToken));
+      setStep("setup");
+    });
+  };
+
+  const handleVerify = (e: React.FormEvent) => {
+    e.preventDefault();
+    run(async () => {
+      try {
+        await verifyMfa(mfaToken, code);
+      } catch (err) {
+        setCode("");
+        if (err instanceof Error && err.message.includes("expired")) restart();
+        throw err;
+      }
+      router.push("/dashboard");
+    });
+  };
+
+  const handleConfirmSetup = (e: React.FormEvent) => {
+    e.preventDefault();
+    run(async () => {
+      try {
+        setRecoveryCodes(await confirmMfaSetupDuringLogin(mfaToken, code));
+      } catch (err) {
+        setCode("");
+        if (err instanceof Error && err.message.includes("expired")) restart();
+        throw err;
+      }
+      setStep("recovery-codes");
+    });
+  };
+
+  const errorBox = error && (
+    <div role="alert" className="text-sm rounded-lg p-3" style={{ color: "#b91c1c", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
+      {error}
+    </div>
+  );
+
+  const primaryButton = (label: string, busyLabel: string) => (
+    <button type="submit" disabled={loading}
+      className="w-full py-3 px-4 rounded-full font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+      style={{ background: "var(--btn-primary-bg)", color: "var(--btn-primary-fg)" }}>
+      {loading ? busyLabel : label}
+    </button>
+  );
+
+  const backLink = (
+    <button type="button" onClick={() => { restart(); setError(""); }}
+      className="text-sm w-full text-center" style={{ color: "var(--text-muted)" }}>
+      Use a different account
+    </button>
+  );
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6" style={{ background: "var(--bg-secondary)" }}>
@@ -53,6 +129,43 @@ export default function LoginPage() {
 
         {/* Card */}
         <div className="rounded-2xl p-10" style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "0 4px 24px rgba(15,23,42,0.08)" }}>
+          {step === "code" && (
+            <form onSubmit={handleVerify} className="space-y-5">
+              <TwoStepHeading title="Enter your code"
+                text={useRecovery
+                  ? "Type one of the recovery codes you saved when you set up two-step login."
+                  : "Open your authenticator app and enter the 6-digit code for Cura."} />
+              <CodeInput key={String(useRecovery)} value={code} onChange={setCode} allowRecovery={useRecovery} />
+              {errorBox}
+              {primaryButton("Verify", "Checking…")}
+              <button type="button" onClick={() => { setUseRecovery(!useRecovery); setCode(""); setError(""); }}
+                className="text-sm w-full text-center" style={{ color: "#0d9488" }}>
+                {useRecovery ? "Use my authenticator app instead" : "Lost your phone? Use a recovery code"}
+              </button>
+              {backLink}
+            </form>
+          )}
+
+          {step === "setup" && setup && (
+            <form onSubmit={handleConfirmSetup} className="space-y-5">
+              <TwoStepHeading title="Set up two-step login"
+                text="Your role needs a second step when you sign in, to keep residents' records safe. It takes about a minute." />
+              <QrSetup setup={setup} />
+              <CodeInput value={code} onChange={setCode} autoFocus={false} />
+              {errorBox}
+              {primaryButton("Turn on two-step login", "Checking…")}
+              {backLink}
+            </form>
+          )}
+
+          {step === "recovery-codes" && (
+            <div className="space-y-5">
+              <TwoStepHeading title="Save your recovery codes" text="Two-step login is on." />
+              <RecoveryCodes codes={recoveryCodes} onDone={() => router.push("/dashboard")} doneLabel="Go to Cura" />
+            </div>
+          )}
+
+          {step === "password" && (<>
           <h1 className="lp-serif text-2xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>Welcome back</h1>
           <p className="text-sm mb-8" style={{ color: "var(--text-muted)" }}>Sign in to your Cura account</p>
 
@@ -99,11 +212,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {error && (
-              <div className="text-sm rounded-lg p-3" style={{ color: "#b91c1c", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
-                {error}
-              </div>
-            )}
+            {errorBox}
 
             <button type="submit" disabled={loading}
               className="w-full py-3 px-4 rounded-full font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
@@ -120,8 +229,21 @@ export default function LoginPage() {
               Contact your administrator
             </a>
           </p>
+          </>)}
         </div>
       </div>
+    </div>
+  );
+}
+
+function TwoStepHeading({ title, text }: { title: string; text: string }) {
+  return (
+    <div>
+      <div className="w-10 h-10 rounded-full flex items-center justify-center mb-4" style={{ background: "rgba(13,148,136,0.12)" }}>
+        <ShieldCheck size={20} style={{ color: "#0d9488" }} />
+      </div>
+      <h1 className="lp-serif text-2xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>{title}</h1>
+      <p className="text-sm" style={{ color: "var(--text-muted)" }}>{text}</p>
     </div>
   );
 }
