@@ -6,6 +6,7 @@ import { useUser } from "@/context/UserContext";
 import { useToast } from "@/components/Toast";
 import type { HandoverNote, Resident } from "@/types";
 import { ClipboardList, Plus, X, Save, CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
+import Modal from "@/components/ui/Modal";
 
 const SHIFT_CONFIG = {
   day:     { color: "var(--c-amber)", bg: "rgba(250,204,21,0.12)",  label: "Day",     icon: "☀️" },
@@ -75,7 +76,7 @@ function CreateNoteModal({ residents, date, onClose, onCreated }: {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
       <div className="w-full max-w-lg rounded-2xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
@@ -156,7 +157,7 @@ function CreateNoteModal({ residents, date, onClose, onCreated }: {
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 

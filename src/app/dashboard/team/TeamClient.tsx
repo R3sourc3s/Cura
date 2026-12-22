@@ -11,6 +11,7 @@ import {
   Users, Plus, X, Save, Search, Shield, Edit2, Trash2,
   CheckCircle, XCircle, Mail, Phone, ShieldCheck,
 } from "lucide-react";
+import Modal from "@/components/ui/Modal";
 
 const ROLES: { value: User["role"]; label: string; color: string; bg: string }[] = [
   { value: "admin",   label: "Admin",        color: "var(--c-red)", bg: "rgba(239,68,68,0.12)"   },
@@ -104,7 +105,7 @@ function UserModal({ user, onClose, onSaved }: {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(8px)" }}>
       <div className="w-full max-w-lg rounded-2xl flex flex-col max-h-[90vh]"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
@@ -203,7 +204,7 @@ function UserModal({ user, onClose, onSaved }: {
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -276,7 +277,7 @@ function DeleteConfirmModal({ user, onClose, onDeleted }: {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(8px)" }}>
       <div className="w-full max-w-sm rounded-2xl p-6 space-y-5"
         style={{ background: "var(--bg-elevated)", border: "1px solid rgba(239,68,68,0.2)" }}>
@@ -307,7 +308,7 @@ function DeleteConfirmModal({ user, onClose, onDeleted }: {
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 

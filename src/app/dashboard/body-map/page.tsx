@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { Stethoscope, Plus, X, CheckCircle, Trash2 } from "lucide-react";
+import Modal from "@/components/ui/Modal";
 
 const BodyScene = dynamic(() => import("@/components/body-map/BodyScene"), { ssr: false });
 
@@ -475,7 +476,7 @@ export default function BodyMapPage() {
 
       {/* Add wound modal */}
       {showAddWound && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
+        <Modal onClose={() => { setShowAddWound(false); setPendingClick(null); setFormError(null); }} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Wound — {[...BODY_SIDES, ...HEAD_SIDES].find(s=>s.id===side)?.label ?? side}{side.startsWith("head-") ? " (Head)" : ""}</h3>
@@ -506,12 +507,12 @@ export default function BodyMapPage() {
               <button onClick={handleCreateWound} disabled={saving||!woundForm.first_observed||!woundForm.description.trim()} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Add Wound"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Add assessment modal */}
       {showAddAssessment && selectedWound && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
+        <Modal onClose={() => setShowAddAssessment(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">New Assessment</h3>
@@ -540,11 +541,11 @@ export default function BodyMapPage() {
               <button onClick={handleCreateAssessment} disabled={saving||!assessForm.assessment_date} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save Assessment"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
       {/* Delete wound modal */}
       {deleteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.75)", backdropFilter:"blur(8px)" }}>
+        <Modal onClose={() => setDeleteModal(null)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.75)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(248,113,113,0.25)" }}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -599,7 +600,7 @@ export default function BodyMapPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

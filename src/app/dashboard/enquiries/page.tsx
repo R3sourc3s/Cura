@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/components/Toast";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 
 interface Enquiry {
   id: number;
@@ -395,7 +396,7 @@ export default function EnquiriesPage() {
 
       {/* Add Enquiry Modal */}
       {showModal && (
-        <div
+        <Modal onClose={() => setShowModal(false)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}
         >
@@ -590,7 +591,7 @@ export default function EnquiriesPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );
