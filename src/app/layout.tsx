@@ -29,6 +29,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body className="min-h-full">
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

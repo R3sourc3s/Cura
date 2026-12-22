@@ -1,0 +1,27 @@
+/* Accessibility statement. Plain, readable document styles; no motion. */
+.lx .a11y-prose { color: var(--ink-2); font-size: 17px; line-height: 1.65; }
+.lx .a11y-prose h2 { color: var(--navy); font-size: 28px; line-height: 1.15; margin: 52px 0 14px; }
+.lx .a11y-prose h3 { color: var(--navy); font-size: 18px; font-weight: 600; font-family: inherit; }
+.lx .a11y-prose p + p { margin-top: 12px; }
+.lx .a11y-prose a { color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.lx .a11y-prose a:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+
+.lx .a11y-ticks, .lx .a11y-dashes { display: grid; gap: 10px; margin-top: 12px; }
+.lx .a11y-ticks li, .lx .a11y-dashes li { position: relative; padding-left: 28px; }
+.lx .a11y-ticks li::before {
+  content: ""; position: absolute; left: 2px; top: 7px; width: 12px; height: 7px;
+  border-left: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(-45deg);
+}
+.lx .a11y-dashes li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 12px; height: 2px; background: var(--ink-3); }
+
+.lx .a11y-problems { display: grid; gap: 14px; margin-top: 16px; counter-reset: p; }
+.lx .a11y-problems > li {
+  counter-increment: p; position: relative; padding: 22px 24px 22px 64px; border-radius: 20px;
+  background: var(--paper); border: 1px solid var(--line);
+}
+.lx .a11y-problems > li::before {
+  content: counter(p); position: absolute; left: 22px; top: 22px; width: 28px; height: 28px; border-radius: 999px;
+  display: grid; place-items: center; font-size: 14px; font-weight: 600; background: var(--cream); color: var(--navy);
+}
+.lx .a11y-problems p { margin-top: 6px; font-size: 16px; }
+.lx .a11y-problems .a11y-wcag { font-size: 13px; color: var(--ink-3); margin-top: 10px; }

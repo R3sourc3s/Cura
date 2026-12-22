@@ -29,7 +29,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6" style={{ background: "var(--bg-secondary)" }}>
+    <main id="main-content" tabIndex={-1} className="outline-none min-h-screen flex items-center justify-center p-6" style={{ background: "var(--bg-secondary)" }}>
       <div className="w-full max-w-md">
         {/* Logo + back home */}
         <div className="flex items-center justify-between mb-10">
@@ -122,6 +122,6 @@ export default function LoginPage() {
           </p>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
