@@ -10,6 +10,7 @@ import {
   ChevronDown, ChevronUp, AlertTriangle, CheckCircle, Clock, Sparkles, ListChecks,
 } from "lucide-react";
 import AccreditationsPanel from "./AccreditationsPanel";
+import Modal from "@/components/ui/Modal";
 
 const DOMAIN_META: Record<string, { label: string; desc: string; color: string }> = {
   safe:       { label: "Safe",       desc: "People are protected from abuse and avoidable harm", color: "var(--c-red)" },
@@ -120,7 +121,7 @@ function NewAuditModal({ onClose, onCreated }: { onClose: () => void; onCreated:
   const ratingCfg = RATING_CONFIG[rating];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
       <div className="w-full max-w-md rounded-2xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
@@ -199,7 +200,7 @@ function NewAuditModal({ onClose, onCreated }: { onClose: () => void; onCreated:
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -234,7 +235,7 @@ function AddActionModal({ auditId, onClose, onAdded }: { auditId: number; onClos
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
       <div className="w-full max-w-sm rounded-2xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
@@ -288,7 +289,7 @@ function AddActionModal({ auditId, onClose, onAdded }: { auditId: number; onClos
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -350,9 +351,9 @@ function GapReportModal({ report, suggestedActions, audits, onApply, onClose }: 
 }) {
   const lines = report.split("\n");
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(8px)" }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="gap-report-title" className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl overflow-hidden"
+      <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl overflow-hidden"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
         <div className="flex items-center justify-between px-6 py-4 flex-shrink-0"
           style={{ borderBottom: "1px solid var(--border)" }}>
@@ -418,7 +419,7 @@ function GapReportModal({ report, suggestedActions, audits, onApply, onClose }: 
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 

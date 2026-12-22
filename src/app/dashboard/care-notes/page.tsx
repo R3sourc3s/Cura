@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { BookOpen, Plus, X, Search, Filter, ChevronDown } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
 import { useToast } from "@/components/Toast";
+import Modal from "@/components/ui/Modal";
 
 interface CareNote {
   id: number; resident: number; resident_name?: string;
@@ -197,7 +198,7 @@ export default function CareNotesPage() {
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
+        <Modal onClose={() => setShowModal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-lg" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Care Note</h3>
@@ -220,7 +221,7 @@ export default function CareNotesPage() {
               <button onClick={handleSave} disabled={saving || !form.resident || !form.content} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Save Note"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

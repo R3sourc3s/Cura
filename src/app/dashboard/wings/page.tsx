@@ -5,6 +5,7 @@ import { LayoutGrid, Plus, X, Users, AlertTriangle, UserCheck2 } from "lucide-re
 import { useToast } from "@/components/Toast";
 import EmptyState from "@/components/ui/EmptyState";
 import type { Wing } from "@/types";
+import Modal from "@/components/ui/Modal";
 
 interface WingOccupancy {
   id: number;
@@ -190,7 +191,7 @@ export default function WingsPage() {
       )}
 
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
+        <Modal onClose={() => setShowModal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(139, 123, 224,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Wing</h3>
@@ -222,7 +223,7 @@ export default function WingsPage() {
               <button onClick={handleCreate} disabled={saving || !form.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Save"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       <div className="flex items-center gap-2 text-xs" style={{ color: "var(--text-muted)" }}>

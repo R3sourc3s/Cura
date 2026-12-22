@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { GraduationCap, Plus, X, AlertTriangle, CheckCircle, Clock } from "lucide-react";
 import { useToast } from "@/components/Toast";
+import Modal from "@/components/ui/Modal";
 
 interface TrainingRecord {
   id: number; staff_member: number; staff_member_name?: string;
@@ -140,7 +141,7 @@ export default function TrainingPage() {
       )}
 
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
+        <Modal onClose={()=>setShowCreate(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Training Record</h3><button onClick={()=>setShowCreate(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
@@ -166,7 +167,7 @@ export default function TrainingPage() {
               <button onClick={handleCreate} disabled={saving||!form.staff_member||!form.course_name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

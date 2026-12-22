@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { CalendarOff, Plus, X, Filter, ChevronDown, Check, Ban } from "lucide-react";
 import { useToast } from "@/components/Toast";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 
 interface LeaveType {
   id: number;
@@ -433,7 +434,7 @@ export default function LeavePage() {
 
       {/* Request Leave Modal */}
       {showRequestModal && (
-        <div
+        <Modal onClose={() => setShowRequestModal(false)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}
         >
@@ -526,12 +527,12 @@ export default function LeavePage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Add Leave Type Modal */}
       {showTypeModal && (
-        <div
+        <Modal onClose={() => setShowTypeModal(false)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}
         >
@@ -600,12 +601,12 @@ export default function LeavePage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Review (Approve / Decline) Modal */}
       {reviewTarget && (
-        <div
+        <Modal onClose={() => setReviewTarget(null)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}
         >
@@ -658,7 +659,7 @@ export default function LeavePage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

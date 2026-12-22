@@ -6,6 +6,7 @@ import { useToast } from "@/components/Toast";
 import EmptyState from "@/components/ui/EmptyState";
 import FaceWitnessCapture from "@/components/pharmacy/FaceWitnessCapture";
 import type { PurchaseOrder } from "@/types";
+import Modal from "@/components/ui/Modal";
 
 interface MedicationStock {
   id: number;
@@ -707,7 +708,7 @@ export default function PharmacyPage() {
 
       {/* Add Stock Modal */}
       {showStockModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        <Modal onClose={() => setShowStockModal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md"
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
@@ -769,12 +770,12 @@ export default function PharmacyPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Add CD Entry Modal */}
       {showCdModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        <Modal onClose={() => setShowCdModal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md overflow-y-auto max-h-screen"
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
@@ -865,12 +866,12 @@ export default function PharmacyPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Add Supplier Modal */}
       {showSupplierModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        <Modal onClose={() => setShowSupplierModal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md"
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
@@ -925,7 +926,7 @@ export default function PharmacyPage() {
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

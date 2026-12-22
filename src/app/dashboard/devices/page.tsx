@@ -7,6 +7,7 @@ import { useUser } from "@/context/UserContext";
 import EmptyState from "@/components/ui/EmptyState";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import type { Device, DeviceType } from "@/types";
+import Modal from "@/components/ui/Modal";
 
 interface ResidentOption { id: number; full_name: string; }
 
@@ -215,8 +216,8 @@ export default function DevicesPage() {
       )}
 
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
-          <div role="dialog" aria-modal="true" aria-labelledby="device-modal-title" className="rounded-2xl p-6 w-full max-w-sm" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(139, 123, 224,0.25)" }}>
+        <Modal onClose={() => setShowModal(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
+          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(139, 123, 224,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 id="device-modal-title" className="text-base font-bold text-white">Register Device</h3>
               <button onClick={() => setShowModal(false)} aria-label="Close" style={{ color: "var(--text-muted)" }}><X size={18} /></button>
@@ -254,7 +255,7 @@ export default function DevicesPage() {
               <button onClick={handleCreate} disabled={saving || !form.name || !form.external_id} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Register"}</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       <ConfirmDialog

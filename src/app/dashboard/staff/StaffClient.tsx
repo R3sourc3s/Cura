@@ -9,6 +9,7 @@ import {
   UserCheck, Calendar, Clock, CheckCircle, XCircle,
   Plus, X, Save, GraduationCap, ChevronDown, ChevronUp, BookOpen,
 } from "lucide-react";
+import Modal from "@/components/ui/Modal";
 
 const SHIFT_CONFIG = {
   day:     { color: "var(--c-amber)", bg: "rgba(250,204,21,0.12)", label: "Day" },
@@ -92,7 +93,7 @@ function AddShiftModal({ users, onClose, onAdded }: { users: User[]; onClose: ()
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
       <div className="w-full max-w-md rounded-2xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
@@ -173,7 +174,7 @@ function AddShiftModal({ users, onClose, onAdded }: { users: User[]; onClose: ()
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -203,7 +204,7 @@ function LeaveModal({ onClose, onAdded }: { onClose: () => void; onAdded: (l: Le
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
       <div className="w-full max-w-md rounded-2xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
@@ -254,7 +255,7 @@ function LeaveModal({ onClose, onAdded }: { onClose: () => void; onAdded: (l: Le
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -294,7 +295,7 @@ function AddTrainingModal({ users, onClose, onAdded }: { users: User[]; onClose:
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
       <div className="w-full max-w-md rounded-2xl flex flex-col overflow-hidden"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
@@ -365,7 +366,7 @@ function AddTrainingModal({ users, onClose, onAdded }: { users: User[]; onClose:
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
