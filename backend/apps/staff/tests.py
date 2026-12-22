@@ -41,3 +41,47 @@ class UserManagementPermissionTests(TenantIsolationTestCase):
         usernames = {u["username"] for u in resp.data["results"]}
         self.assertIn("carer_a", usernames)
         self.assertNotIn("carer_b", usernames)
+
+
+import os
+import re
+from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
+
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import TestCase, override_settings
+
+from apps.authentication.models import User
+
+
+class SeedCommandSafetyTests(TestCase):
+    """The seed creates demo accounts, so it must never run on production by accident."""
+
+    @override_settings(DEBUG=False)
+    def test_refuses_when_debug_is_off(self):
+        with self.assertRaisesMessage(CommandError, "Refusing to seed"):
+            call_command("seed", stdout=StringIO())
+        self.assertFalse(User.objects.filter(username="admin").exists())
+
+    @override_settings(DEBUG=False)
+    def test_production_flag_still_needs_a_strong_password(self):
+        with patch.dict(os.environ, {"SEED_PASSWORD": "short"}):
+            with self.assertRaisesMessage(CommandError, "SEED_PASSWORD"):
+                call_command("seed", "--allow-production", stdout=StringIO())
+
+    @override_settings(DEBUG=True)
+    def test_generated_password_is_used_and_shown_once(self):
+        out = StringIO()
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("SEED_PASSWORD", None)
+            call_command("seed", stdout=out)
+        shown = re.search(r"not shown again\): (\S+)", out.getvalue()).group(1)
+        self.assertGreaterEqual(len(shown), 12)
+        self.assertTrue(User.objects.get(username="admin").check_password(shown))
+        self.assertFalse(User.objects.filter(username="faithwaithera").exists())
+
+    def test_no_password_literals_in_source(self):
+        src = (Path(__file__).parent / "management/commands/seed.py").read_text()
+        self.assertNotRegex(src, r'set_password\(\s*["\']')

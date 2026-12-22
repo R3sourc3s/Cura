@@ -1,23 +1,52 @@
 """
 Seed the database with realistic demo data for Cura.
 Run: python manage.py seed
+
+Demo data only: it refuses to run when DEBUG is off (production) unless
+--allow-production is given together with SEED_PASSWORD. Account passwords are
+never written in this file, because the repository is public. They come from
+SEED_PASSWORD, or a random one is generated and printed once.
 """
+import os
 import random
+import secrets
 from datetime import date, timedelta, datetime
 from django.core.management import call_command
-from django.core.management.base import BaseCommand
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
 
 class Command(BaseCommand):
     help = "Seed the database with demo care home data"
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--allow-production", action="store_true",
+            help="Run even when DEBUG is off. Requires SEED_PASSWORD to be set.",
+        )
+
     def handle(self, *args, **options):
+        env_password = os.environ.get("SEED_PASSWORD", "")
+        if not settings.DEBUG:
+            if not options["allow_production"]:
+                raise CommandError(
+                    "Refusing to seed demo accounts with DEBUG off (this looks like production). "
+                    "Use --allow-production with SEED_PASSWORD set if you really mean it."
+                )
+            if len(env_password) < 12:
+                raise CommandError("SEED_PASSWORD must be set to at least 12 characters to seed with DEBUG off.")
+        self.password = env_password or secrets.token_urlsafe(12)
+
         self.stdout.write("Seeding database...")
         self._seed()
         self.stdout.write("Seeding operational modules...")
         call_command("seed_extras", stdout=self.stdout._out)
         self.stdout.write(self.style.SUCCESS("Done."))
+        if not env_password:
+            self.stdout.write(
+                "Password for any demo accounts created in this run (not shown again): " + self.password
+            )
 
     def _seed(self):
         from apps.staff.models import CareHome, Shift, LeaveRequest, Training
@@ -64,7 +93,7 @@ class Command(BaseCommand):
                 ),
             )
             if created:
-                u.set_password("demo1234")
+                u.set_password(self.password)
                 u.save()
             staff_users.append(u)
 
@@ -81,37 +110,13 @@ class Command(BaseCommand):
             ),
         )
         if created:
-            admin.set_password("admin1234")
+            admin.set_password(self.password)
             admin.save()
         else:
             admin.care_home = home
             admin.role = "admin"
             admin.is_superuser = True
             admin.save(update_fields=["care_home", "role", "is_superuser"])
-
-        # ── Additional admin account ─────────────────────────────────────────────
-        faith, created = User.objects.get_or_create(
-            username="faithwaithera",
-            defaults=dict(
-                first_name="Faith",
-                last_name="Waithera",
-                email="faithwaithera018@gmail.com",
-                role="admin",
-                care_home=home,
-                is_staff=True,
-                is_superuser=True,
-            ),
-        )
-        if created:
-            faith.set_password("Faith!Cura2026$Xy7")
-            faith.save()
-        else:
-            faith.email = "faithwaithera018@gmail.com"
-            faith.role = "admin"
-            faith.care_home = home
-            faith.is_staff = True
-            faith.is_superuser = True
-            faith.save(update_fields=["email", "role", "care_home", "is_staff", "is_superuser"])
 
         # ── Residents ──────────────────────────────────────────────────────────
         residents_data = [
@@ -195,7 +200,7 @@ class Command(BaseCommand):
                 ),
             )
             if created:
-                fam_user.set_password("family1234")
+                fam_user.set_password(self.password)
                 fam_user.save()
 
             FamilyContact.objects.get_or_create(
