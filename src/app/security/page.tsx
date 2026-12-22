@@ -1,77 +1,76 @@
 import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
 import {
-  ShieldCheck, Globe, Lock, Users, Award, Target,
+  ShieldCheck, Globe, Lock, Users, Target,
   FileSearch, Eye, AlertCircle, ArrowRight, CheckCircle,
 } from "lucide-react";
 
 const pillars = [
   {
-    icon: Award,
-    title: "ISO 27001 Certified",
-    color: "#0d9488",
-    desc: "Our information security management system is independently certified to ISO 27001, the internationally recognised gold standard. Annual surveillance audits ensure continuous compliance.",
-  },
-  {
-    icon: Globe,
-    title: "UK Data Residency",
-    color: "#0d9488",
-    desc: "All resident data is stored and processed exclusively within UK data centres. We never transfer personal data outside of England and Wales without explicit consent and legal basis.",
-  },
-  {
     icon: Lock,
-    title: "End-to-End Encryption",
+    title: "Encrypted in transit",
     color: "#0d9488",
-    desc: "Data is encrypted at rest using AES-256 and in transit using TLS 1.3. Encryption keys are managed via HSM hardware and rotated automatically every 90 days.",
+    desc: "Every connection to Cura uses HTTPS, with HSTS so browsers refuse to connect over plain HTTP. Session and CSRF cookies are marked secure and HTTP-only.",
   },
   {
     icon: Users,
-    title: "Role-Based Access Control",
+    title: "Role-based access",
     color: "#0d9488",
-    desc: "Granular permissions ensure staff only see what they need. 46 distinct roles, from care assistant to registered manager, each with a tailored permission set. Full SSO support including NHS Identity.",
+    desc: "Six roles (admin, care manager, nurse, carer, HR and family), each limited to what that job needs. Families see only their own relative, through a separate portal.",
   },
   {
     icon: ShieldCheck,
-    title: "SOC 2 Type II",
+    title: "Protected sign-in",
     color: "#0d9488",
-    desc: "Independent SOC 2 Type II audits verify our security, availability, processing integrity, confidentiality, and privacy controls over rolling 12-month periods.",
+    desc: "Short-lived access tokens, refresh tokens that rotate and are revoked after use, rate limits on login and password reset, and checks that block common and weak passwords.",
+  },
+  {
+    icon: FileSearch,
+    title: "Change history",
+    color: "#0d9488",
+    desc: "Every create, edit and delete on care records, medication records, incidents and staff records is logged with who made it, when, and which fields changed.",
   },
   {
     icon: Target,
-    title: "Penetration Tested Annually",
+    title: "Medication safety checks",
     color: "#0d9488",
-    desc: "CREST-accredited penetration testers conduct adversarial testing every year. All critical and high findings are remediated within 30 days. Summaries available to enterprise customers on request.",
+    desc: "Doses are checked against recorded allergies, doses already given and PRN limits before they are recorded. Overrides need a reason, which is saved and sent to managers.",
+  },
+  {
+    icon: Globe,
+    title: "Clear about where data goes",
+    color: "#0d9488",
+    desc: "Our data processing agreement lists every sub-processor, including OpenAI and Anthropic, the AI providers behind Cura’s AI features, and where each one processes data.",
   },
 ];
 
-const complianceBadges = [
+const roadmap = [
+  {
+    label: "Cyber Essentials",
+    sublabel: "In progress",
+    color: "#0d9488",
+    desc: "The UK government-backed baseline for protection against common cyber attacks. We will publish our certificate number here once it is issued.",
+  },
   {
     label: "NHS DSP Toolkit",
-    sublabel: "Standards Met",
+    sublabel: "In progress",
     color: "#0d9488",
-    desc: "Cura meets all mandatory requirements of the NHS Data Security and Protection Toolkit, including mandatory training, data flow mapping, and business continuity planning.",
+    desc: "The NHS Data Security and Protection Toolkit assessment, required for connecting to NHS services such as GP Connect.",
   },
   {
-    label: "Cyber Essentials+",
-    sublabel: "Certified",
+    label: "Clinical safety (DCB0129)",
+    sublabel: "In progress",
     color: "#0d9488",
-    desc: "Government-backed Cyber Essentials Plus certification, including independent technical testing of firewalls, secure configuration, access control, and malware protection.",
-  },
-  {
-    label: "GDPR Article 32",
-    sublabel: "Compliant",
-    color: "#0d9488",
-    desc: "Full implementation of Article 32 technical and organisational security measures. Your DPO will find our GDPR documentation pack ready on the first day of your trial.",
+    desc: "A clinical safety case and hazard log for the medication features, signed off by a qualified Clinical Safety Officer.",
   },
 ];
 
 const auditItems = [
-  "Every login attempt — successful or failed — with IP and device fingerprint",
-  "All data access events: who viewed, edited, or exported which records and when",
-  "Medication administration including witness confirmation and exception notes",
-  "Care plan changes, approvals and version history retained for 7 years",
-  "Staff permission changes with approver identity and justification",
-  "AI decisions, risk score changes, and any automated actions taken",
+  "Care plans, care notes and risk assessments: who changed what, and when",
+  "Medication administration records, including override reasons",
+  "Incidents and safeguarding records",
+  "Staff records and permission changes",
+  "The before and after value of every changed field",
 ];
 
 export default function SecurityPage() {
@@ -79,9 +78,9 @@ export default function SecurityPage() {
     <SiteShell>
 
       <PageHero
-        eyebrow="Enterprise-grade security"
-        title={<>Bank-grade security for the <em className="italic" style={{ color: "var(--teal)" }}>UK&apos;s most sensitive data</em></>}
-        lead={<>Resident health records, medication histories, financial data. This is among the most sensitive personal information in existence. We protect it with the same rigour as a Tier 1 financial institution — and we can prove it.</>}
+        eyebrow="Security"
+        title={<>How we protect <em className="italic" style={{ color: "var(--teal)" }}>your residents&apos; data</em></>}
+        lead={<>Health records and medication histories are among the most sensitive personal information there is. This page sets out what Cura does today, and which certifications we are still working towards.</>}
       />
 
       
@@ -90,10 +89,10 @@ export default function SecurityPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-14">
             <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>
-              Security Architecture
+              What Cura does today
             </p>
             <h2 className="lp-serif text-4xl lg:text-5xl font-bold" style={{ color: "var(--text-primary)" }}>
-              Six pillars of protection
+              Built in from the start
             </h2>
           </div>
 
@@ -116,18 +115,18 @@ export default function SecurityPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>
-              UK Compliance
+              Certifications
             </p>
             <h2 className="lp-serif text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
-              Certified where it matters
+              What we are working towards
             </h2>
             <p className="max-w-lg mx-auto" style={{ color: "var(--text-muted)" }}>
-              The frameworks that UK regulators, commissioners, and CQC inspectors look for — all covered.
+              Cura is a new company and does not yet hold these. We will say so plainly until each one is issued, and you can ask us for progress at any time.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {complianceBadges.map(({ label, sublabel, color, desc }, i) => (
+            {roadmap.map(({ label, sublabel, color, desc }, i) => (
               <div key={i} className="lp-card rounded-3xl p-8 text-center">
                 <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm mb-5"
                   style={{ background: `${color}12`, border: `1px solid ${color}30`, color }}>
@@ -151,16 +150,16 @@ export default function SecurityPage() {
                 Audit Trail
               </p>
               <h2 className="lp-serif text-4xl font-bold mb-5" style={{ color: "var(--text-primary)" }}>
-                Every action.<br />Immutably logged.
+                Every change,<br />on the record.
               </h2>
               <p className="leading-relaxed mb-6" style={{ color: "var(--text-muted)" }}>
-                Cura&apos;s tamper-proof audit log records every interaction with the platform.
-                When a CQC inspector asks who changed a care plan at 2am, you have the answer
-                in seconds — with a full chain of evidence exportable in one click.
+                Cura keeps a history of changes to the records inspectors ask about.
+                When a CQC inspector asks who changed a care plan at 2am, a manager can
+                look it up in seconds.
               </p>
               <p className="leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                Logs are replicated to isolated storage and retained for seven years, exceeding
-                NHS and CQC guidance on records retention.
+                Cura does not yet log logins or record views. Both are on our roadmap,
+                and we will update this page when they ship.
               </p>
             </div>
             <div className="lp-card rounded-3xl p-7">
@@ -204,12 +203,12 @@ export default function SecurityPage() {
                 researchers who report potential vulnerabilities. If you believe you&apos;ve found a
                 security issue in Cura, please email{" "}
                 <a href="mailto:security@cura.com" style={{ color: "#0d9488" }}>security@cura.com</a>{" "}
-                using our PGP key (available on request).
+               .
               </p>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                We commit to acknowledging your report within 24 hours, keeping you informed of
-                progress, crediting you in our security advisories (if desired), and never taking
-                legal action against researchers who act in good faith under this policy.
+                We aim to acknowledge reports within two working days, keep you informed of
+                progress, and will not take legal action against researchers who act in good
+                faith under this policy.
               </p>
             </div>
           </div>
@@ -226,13 +225,12 @@ export default function SecurityPage() {
             <div>
               <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>Privacy by Design</h3>
               <p className="leading-relaxed mb-4" style={{ color: "var(--text-muted)" }}>
-                Privacy is not an afterthought at Cura — it&apos;s embedded into our architecture.
-                We conduct Data Protection Impact Assessments for every new feature. Resident data
-                is pseudonymised in non-production environments. Staff access is scoped to the
-                minimum necessary for their role, reviewed quarterly.
+                We collect only what care needs, and each role sees only what that job needs.
+                Our team never uses real resident data for development or testing. You can ask
+                us to delete your home&apos;s data when you leave.
               </p>
               <div className="flex flex-wrap gap-3">
-                {["Data minimisation","Purpose limitation","Storage limitation","Accuracy controls","Right to erasure","Portability exports"].map((item) => (
+                {["Data minimisation","Purpose limitation","Role-based access","Right to erasure"].map((item) => (
                   <span key={item} className="text-xs px-3 py-1.5 rounded-full"
                     style={{ border: "1px solid rgba(13, 148, 136,0.25)", background: "rgba(13, 148, 136,0.07)", color: "#0d9488" }}>
                     {item}
@@ -248,17 +246,17 @@ export default function SecurityPage() {
         <div className="max-w-4xl mx-auto px-6">
           <div className="relative rounded-3xl overflow-hidden p-12 text-center" style={{ background: "#0d9488" }}>
             <h2 className="lp-serif text-3xl lg:text-4xl font-extrabold text-white mb-4">
-              Request our Security Pack
+              Ask for our security pack
             </h2>
             <p className="mb-8 max-w-lg mx-auto" style={{ color: "rgba(255,255,255,0.8)" }}>
-              ISO 27001 certificate, penetration test summary, GDPR documentation, and our
-              data processing agreement — all available to prospective customers under NDA.
+              Our data processing agreement, sub-processor list and security answers for
+              your due diligence. Ask and we will send them.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="mailto:security@cura.com"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold transition-all"
                 style={{ background: "#ffffff", color: "#0d9488" }}>
-                Request Security Pack <ArrowRight size={16} />
+                Ask for the security pack <ArrowRight size={16} />
               </a>
               <a href="/integrations"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all"

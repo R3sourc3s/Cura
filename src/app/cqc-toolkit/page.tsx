@@ -3,7 +3,6 @@ import PageHero from "@/components/site/PageHero";
 import {
   ShieldCheck,
   FileDown,
-  Star,
   ArrowRight,
   CheckCircle2,
   ClipboardList,
@@ -305,7 +304,7 @@ export default function CQCToolkitPage() {
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-[var(--navy)] mb-3">Free Toolkit Downloads</h2>
           <p className="text-[var(--ink-2)]">
-            Practical resources used by over 800 care homes across the UK.
+            Practical resources for care home managers.
           </p>
         </div>
 
@@ -333,49 +332,19 @@ export default function CQCToolkitPage() {
                 </span>
                 <span className="text-xs text-[var(--ink-3)]">{pages}</span>
               </div>
-              <button
+              <a
+                href={`mailto:hello@curacareplatform.co.uk?subject=${encodeURIComponent(`Toolkit request: ${title}`)}`}
                 className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium text-[var(--navy)] transition-all hover:opacity-90"
                 style={{ background: `${color}33`, border: `1px solid ${color}44` }}
               >
                 <FileDown size={14} style={{ color }} />
-                <span style={{ color }}>Download Free</span>
-              </button>
+                <span style={{ color }}>Request a free copy</span>
+              </a>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Testimonial */}
-      <section className="pb-24 max-w-4xl mx-auto px-6">
-        <div
-          className="glass rounded-3xl p-10 text-center relative overflow-hidden"
-          style={{ border: "1px solid rgba(109, 79, 209,0.2)" }}
-        >
-          <div className="relative">
-            <div className="flex items-center justify-center gap-0.5 mb-6">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={18} className="text-yellow-400" fill="#b7791f" />
-              ))}
-            </div>
-            <blockquote className="text-xl md:text-2xl font-medium text-[var(--navy)] mb-6 leading-relaxed">
-              &ldquo;We went from Requires Improvement to Good in 6 months with Cura. The compliance
-              dashboard made it so easy to see exactly where we needed to focus.&rdquo;
-            </blockquote>
-            <div className="flex items-center justify-center gap-3">
-              <div
-                className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm"
-                style={{ background: "var(--navy)" }}
-              >
-                SM
-              </div>
-              <div className="text-left">
-                <p className="text-[var(--navy)] font-semibold text-sm">Sandra M.</p>
-                <p className="text-[var(--ink-2)] text-xs">Home Manager, Sheffield</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </SiteShell>
   );
 }

@@ -1,11 +1,11 @@
-const items = ["CQC-aligned", "GDPR compliant", "Cyber Essentials Plus", "ISO 27001", "NHS compatible", "Hosted in the UK"];
+const items = ["Built around CQC’s five key questions", "UK GDPR data processing agreement", "Full change history", "Medication safety checks", "Monthly contract, cancel any time"];
 
 export default function TrustBand() {
   return (
     <section style={{ background: "var(--cream-2)" }} className="py-10">
       <div className="lx-wrap flex flex-col items-center gap-4 text-center">
         <p className="lx-serif text-[20px] shrink-0" style={{ color: "var(--navy)" }}>
-          Built to the standards you&rsquo;re inspected on
+          Built for the way you&rsquo;re inspected
         </p>
         <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3">
           {items.map((i) => (

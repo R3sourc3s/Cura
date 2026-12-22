@@ -7,7 +7,7 @@ export default function Testimonial() {
     <section className="pb-20 md:pb-28">
       <div className="lx-wrap">
         <Reveal>
-          <figure className="grid md:grid-cols-[minmax(0,380px)_1fr] gap-10 md:gap-16 items-center max-w-[1040px] mx-auto">
+          <div className="grid md:grid-cols-[minmax(0,380px)_1fr] gap-10 md:gap-16 items-center max-w-[1040px] mx-auto">
             <div className="relative h-[340px] md:h-[460px] mx-6 md:mx-0">
               <div className="absolute -inset-3 lx-arch" style={{ background: "var(--sun)" }} aria-hidden="true" />
               <div className="relative lx-arch h-full">
@@ -15,22 +15,25 @@ export default function Testimonial() {
               </div>
             </div>
             <div>
-              <span className="lx-serif block text-[96px] leading-[0.6] h-[48px]" style={{ color: "var(--teal)" }} aria-hidden="true">&ldquo;</span>
-              <blockquote className="lx-serif text-[28px] md:text-[38px] leading-[1.2]" style={{ color: "var(--navy)" }}>
-                Before Cura, I was spending the first two hours of every shift chasing paperwork.
-                Now I can actually be <em className="italic" style={{ color: "var(--teal)" }}>present</em> with residents from the moment I arrive.
-              </blockquote>
-              <figcaption className="flex items-center gap-4 mt-10">
-                <span className="w-12 h-12 rounded-full flex items-center justify-center text-[14px] font-bold" style={{ background: "var(--mint)", color: "var(--teal)" }}>
-                  SO
-                </span>
-                <span>
-                  <span className="block text-[16px] font-semibold" style={{ color: "var(--navy)" }}>Sandra Okafor</span>
-                  <span className="block text-[14px]" style={{ color: "var(--ink-3)" }}>Senior Carer, Elmbridge Care Home, Surrey</span>
-                </span>
-              </figcaption>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-5" style={{ color: "var(--coral)" }}>
+                Founding Homes · 10 places
+              </p>
+              <h2 className="lx-serif text-[32px] md:text-[44px] leading-[1.1]" style={{ color: "var(--navy)" }}>
+                Help shape Cura, and <em className="italic" style={{ color: "var(--teal)" }}>pay less</em> for it.
+              </h2>
+              <p className="text-[17px] leading-[1.65] mt-6 max-w-[52ch]" style={{ color: "var(--ink-2)" }}>
+                Cura is new, and we&rsquo;re looking for ten care homes to build it with us. You get three
+                months free on Professional, we move your records and train your team on site, then you
+                pay half price for your first year.
+              </p>
+              <p className="text-[17px] leading-[1.65] mt-4 max-w-[52ch]" style={{ color: "var(--ink-2)" }}>
+                In return we ask for honest feedback and, if you&rsquo;re happy, a short case study.
+              </p>
+              <a href="mailto:hello@curacareplatform.co.uk?subject=Founding%20Homes" className="lx-btn lx-btn-navy mt-8 inline-flex">
+                Ask about a place
+              </a>
             </div>
-          </figure>
+          </div>
         </Reveal>
       </div>
     </section>

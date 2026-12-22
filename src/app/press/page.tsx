@@ -2,11 +2,9 @@
 
 import { motion } from "framer-motion";
 import {
-  ExternalLink,
   Download,
   Image as ImageIcon,
   FileText,
-  Users,
   Mail,
   Calendar,
   Building2,
@@ -15,63 +13,26 @@ import {
 import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
 
-const pressCoverage = [
-  {
-    outlet: "The Guardian",
-    headline: "Digital revolution in UK care homes",
-    summary:
-      "How a new generation of care management platforms is tackling the sector&apos;s chronic paper-based inefficiency — and what it means for residents and staff.",
-    date: "January 2025",
-    color: "#0d9488",
-    category: "Feature",
-  },
-  {
-    outlet: "Health Service Journal",
-    headline: "The startup solving the care sector&apos;s data crisis",
-    summary:
-      "Cura&apos;s AI-powered platform is giving care homes real-time visibility over resident outcomes for the first time. HSJ looks at why the timing couldn&apos;t be better.",
-    date: "February 2025",
-    color: "#6d4fd1",
-    category: "Interview",
-  },
-  {
-    outlet: "Digital Health",
-    headline: "Cura raises £5M to expand AI care platform",
-    summary:
-      "London-based care technology company Cura has closed a £5M Series A round led by Octopus Ventures, with participation from Northzone and several NHS innovation funds.",
-    date: "March 2025",
-    color: "#0d9488",
-    category: "News",
-  },
-];
-
 const mediaAssets = [
   {
     icon: ImageIcon,
     title: "Logo Pack",
     description: "SVG, PNG, and dark/light variants of the Cura wordmark and icon.",
-    fileType: "ZIP — 2.4 MB",
+    fileType: "On request",
     color: "#6d4fd1",
   },
   {
     icon: FileText,
     title: "Brand Guidelines",
     description: "Colours, typography, voice, and usage rules for all Cura brand assets.",
-    fileType: "PDF — 4.1 MB",
+    fileType: "On request",
     color: "#0d9488",
-  },
-  {
-    icon: Users,
-    title: "Founder Photos",
-    description: "High-resolution headshots of James Owusu (CEO) and Priya Sharma (CTO).",
-    fileType: "ZIP — 18 MB",
-    color: "#0f766e",
   },
   {
     icon: FileText,
     title: "Product Screenshots",
     description: "Dashboard, care plans, eMAR, and compliance view screenshots at 2x resolution.",
-    fileType: "ZIP — 32 MB",
+    fileType: "On request",
     color: "#0d9488",
   },
 ];
@@ -79,8 +40,7 @@ const mediaAssets = [
 const companyFacts = [
   { label: "Founded", value: "2022", icon: Calendar, color: "#6d4fd1" },
   { label: "HQ", value: "London, UK", icon: Building2, color: "#0d9488" },
-  { label: "Team size", value: "60+ employees", icon: Users, color: "#0f766e" },
-  { label: "Customers", value: "500+ care homes", icon: Building2, color: "#0d9488" },
+  { label: "Stage", value: "Early access", icon: Building2, color: "#0d9488" },
 ];
 
 const fadeUp = {
@@ -98,80 +58,10 @@ export default function PressPage() {
 
       <PageHero
         eyebrow="Press & media"
-        title={<>Cura in <em className="italic" style={{ color: "var(--teal)" }}>the media</em></>}
-        lead={<>Press coverage, media assets, company facts, and contact details for journalists and media professionals.</>}
+        title={<>Press and <em className="italic" style={{ color: "var(--teal)" }}>media</em></>}
+        lead={<>Company facts, media assets and contact details for journalists.</>}
         align="center"
       />
-
-      {/* Press Coverage */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <h2 className="text-3xl font-bold text-[var(--navy)] mb-3">
-              Recent coverage
-            </h2>
-            <p className="text-[var(--ink-2)]">
-              Selected press mentions from leading health and technology
-              publications.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {pressCoverage.map((item, i) => (
-              <motion.div
-                key={item.outlet}
-                custom={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                className="glass glass-hover rounded-2xl p-7 flex flex-col"
-                style={{ border: "1px solid var(--line)" }}
-              >
-                <div className="flex items-center justify-between mb-5">
-                  <div>
-                    <div className="text-[var(--navy)] font-extrabold text-lg">
-                      {item.outlet}
-                    </div>
-                    <div className="text-[var(--ink-3)] text-xs mt-0.5">
-                      {item.date}
-                    </div>
-                  </div>
-                  <span
-                    className="text-xs font-semibold px-2.5 py-1 rounded-full"
-                    style={{
-                      background: `${item.color}22`,
-                      color: item.color,
-                      border: `1px solid ${item.color}44`,
-                    }}
-                  >
-                    {item.category}
-                  </span>
-                </div>
-                <h3 className="font-bold text-[var(--navy)] text-xl leading-snug mb-3">
-                  &ldquo;{item.headline}&rdquo;
-                </h3>
-                <p className="text-[var(--ink-2)] text-sm leading-relaxed flex-1 mb-5"
-                  dangerouslySetInnerHTML={{ __html: item.summary }}
-                />
-                <a
-                  href="/press"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
-                  style={{ color: item.color }}
-                >
-                  Read article
-                  <ExternalLink size={13} />
-                </a>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Company Facts */}
       <section className="py-20" style={{ borderTop: "1px solid var(--line)" }}>
@@ -224,12 +114,11 @@ export default function PressPage() {
                   Company description (for use in press)
                 </div>
                 <p className="text-[var(--ink-2)] text-sm leading-relaxed">
-                  Cura is the UK&apos;s leading care home management platform,
-                  combining digital care records, AI-powered care planning,
-                  medication management, and compliance tools in a single
-                  integrated system. Founded in 2022 and headquartered in
-                  London, Cura serves over 500 care homes across England and
-                  Wales.
+                  Cura is care home management software for UK providers,
+                  combining digital care records, medication management with
+                  safety checks, rotas, and CQC compliance tools in a single
+                  system. Founded in 2022 and based in London, Cura is
+                  currently onboarding its first care homes.
                 </p>
               </div>
             </motion.div>
