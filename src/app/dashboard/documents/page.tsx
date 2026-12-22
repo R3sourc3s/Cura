@@ -240,7 +240,7 @@ export default function DocumentsPage() {
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold text-white leading-snug truncate">{doc.title}</div>
                   <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                    <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: "var(--border)", color: "var(--text-muted)" }}>{CAT_LABEL[doc.category] ?? doc.category}</span>
+                    <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: "rgba(var(--fg-rgb), 0.06)", color: "var(--text-secondary)" }}>{CAT_LABEL[doc.category] ?? doc.category}</span>
                     {doc.version && <span className="text-xs" style={{ color: "var(--text-muted)" }}>v{doc.version}</span>}
                     {doc.is_expired && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: "rgba(239,68,68,0.12)", color: "var(--c-red)" }}>Expired</span>}
                   </div>
@@ -288,7 +288,7 @@ export default function DocumentsPage() {
                     </span>
                   )}
                   {doc.staff_member_name && (
-                    <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(45, 212, 191,0.1)", color: "var(--c-teal2)" }}>
+                    <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-teal2)" }}>
                       <User size={11} /> {doc.staff_member_name}
                     </span>
                   )}
@@ -391,7 +391,7 @@ export default function DocumentsPage() {
             {error && <p className="mt-3 text-xs px-3 py-2 rounded-lg" style={{ background: "rgba(225,29,72,0.1)", color: "var(--c-red)" }}>{error}</p>}
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--border)",color:"var(--text-secondary)",border:"1px solid var(--border-strong)"}}>Cancel</button>
-              <button onClick={handleSaveClick} disabled={saving||!form.title.trim()||(!editDoc&&files.length===0)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#10b981)"}}>{saving?(editDoc?"Saving…":`Uploading…`):(editDoc?"Save Changes":(files.length>1?`Upload ${files.length} files`:"Upload"))}</button>
+              <button onClick={handleSaveClick} disabled={saving||!form.title.trim()||(!editDoc&&files.length===0)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?(editDoc?"Saving…":`Uploading…`):(editDoc?"Save Changes":(files.length>1?`Upload ${files.length} files`:"Upload"))}</button>
             </div>
           </div>
         </div>

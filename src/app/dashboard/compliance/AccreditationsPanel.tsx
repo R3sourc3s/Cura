@@ -7,11 +7,11 @@ import { useUser } from "@/context/UserContext";
 import type { Accreditation } from "@/types";
 
 const STATUS_CFG: Record<Accreditation["status"], { label: string; color: string; bg: string; icon: typeof CheckCircle2 }> = {
-  certified:      { label: "Certified",      color: "var(--c-green)", bg: "rgba(52,211,153,0.12)", icon: CheckCircle2 },
-  in_progress:    { label: "In Progress",    color: "var(--c-teal2)", bg: "rgba(45,212,191,0.12)", icon: Clock },
+  certified:      { label: "Certified",      color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)", icon: CheckCircle2 },
+  in_progress:    { label: "In Progress",    color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)", icon: Clock },
   expiring_soon:  { label: "Expiring Soon",  color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)", icon: AlertTriangle },
   expired:        { label: "Expired",        color: "var(--c-red)", bg: "rgba(239,68,68,0.12)", icon: AlertTriangle },
-  not_applicable: { label: "N/A",            color: "#9ca3af", bg: "rgba(156,163,175,0.12)", icon: MinusCircle },
+  not_applicable: { label: "N/A",            color: "var(--text-muted)", bg: "rgba(138, 141, 166,0.12)", icon: MinusCircle },
 };
 
 const CATEGORY_LABELS: Record<Accreditation["category"], string> = {
@@ -81,7 +81,7 @@ export default function AccreditationsPanel() {
     <div className="rounded-2xl overflow-hidden" style={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)" }}>
       <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid var(--border)" }}>
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(45,212,191,0.12)" }}>
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(92, 201, 181,0.12)" }}>
             <Award size={14} style={{ color: "var(--c-teal2)" }} />
           </div>
           <div>
@@ -139,7 +139,7 @@ export default function AccreditationsPanel() {
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
-          <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(45,212,191,0.25)" }}>
+          <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Accreditation</h3>
               <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
@@ -183,7 +183,7 @@ export default function AccreditationsPanel() {
               </div>
             </div>
             <div className="flex gap-3 mt-5">
-              <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
+              <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
               <button onClick={handleSave} disabled={saving || !form.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Save"}</button>
             </div>
           </div>

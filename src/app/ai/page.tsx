@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import {
   AlertCircle, Brain, FileText, Search, ArrowRight, Database, Sparkles, TrendingUp, ShieldCheck,
 } from "lucide-react";
@@ -11,7 +11,7 @@ const capabilities = [
   {
     icon: AlertCircle,
     title: "AI Risk Scoring",
-    color: "#10b981",
+    color: "#0d9488",
     desc: "Cura's predictive engine analyses vitals, care notes, medication changes and incident history to calculate a real-time risk score for every resident. Fall risks, pressure sore deterioration, and behavioural changes are flagged hours — not days — before they escalate. Your team gets a prioritised morning brief, not a wall of data.",
   },
   {
@@ -29,7 +29,7 @@ const capabilities = [
   {
     icon: Search,
     title: "Natural Language Search",
-    color: "#10b981",
+    color: "#0d9488",
     desc: "Ask Cura anything in plain English. \"Which residents haven't had their pain assessed this week?\" or \"Show me all falls involving residents on anticoagulants in the last 90 days.\" No filters, no SQL, no training required. The AI understands clinical context and surfaces the exact records your team needs.",
   },
 ];
@@ -57,25 +57,18 @@ const steps = [
 
 export default function AIPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-24">
+      <PageHero
+        eyebrow="Cura AI Platform"
+        title={<>AI that thinks like <em className="italic" style={{ color: "var(--teal)" }}>a senior carer</em></>}
+        lead={<>Not generic AI bolted onto a care system. Cura AI is trained on UK care home workflows, CQC frameworks, and real clinical patterns — so every insight it surfaces is relevant, contextual, and actionable.</>}
+      />
+
+      <section className="pt-2 pb-24">
         <div className="max-w-5xl mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8"
-              style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "#0d9488" }}>
-              <Sparkles size={14} /> Cura AI Platform
-            </div>
-            <h1 className="lp-serif text-5xl lg:text-6xl font-extrabold mb-6 leading-tight" style={{ color: "var(--text-primary)" }}>
-              AI that thinks like<br />
-              <span style={{ color: "#0d9488" }}>a senior carer</span>
-            </h1>
-            <p className="text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              Not generic AI bolted onto a care system. Cura AI is trained on UK care home workflows,
-              CQC frameworks, and real clinical patterns — so every insight it surfaces is relevant,
-              contextual, and actionable.
-            </p>
+            
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
@@ -125,7 +118,7 @@ export default function AIPage() {
       <section className="py-24">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#10b981" }}>How It Works</p>
+            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>How It Works</p>
             <h2 className="lp-serif text-4xl lg:text-5xl font-bold" style={{ color: "var(--text-primary)" }}>
               From data to decisions in seconds
             </h2>
@@ -176,29 +169,6 @@ export default function AIPage() {
           </motion.div>
         </div>
       </section>
-
-      <section className="py-24">
-        <div className="max-w-4xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-            className="relative rounded-3xl overflow-hidden p-12 lg:p-16 text-center" style={{ background: "#0d9488" }}>
-            <h2 className="lp-serif text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">
-              See Cura AI live in<br />
-              <span style={{ color: "#5eead4" }}>your own care home</span>
-            </h2>
-            <p className="text-lg mb-8 max-w-lg mx-auto" style={{ color: "rgba(255,255,255,0.8)" }}>
-              Book a personalised demo and we&apos;ll show you exactly how Cura AI applies to
-              your residents, your team structure, and your CQC requirements.
-            </p>
-            <a href="mailto:info@cura.com"
-              className="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full font-bold text-lg transition-all"
-              style={{ background: "#ffffff", color: "#0d9488" }}>
-              Book a Free Demo <ArrowRight size={18} />
-            </a>
-          </motion.div>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
+    </SiteShell>
   );
 }

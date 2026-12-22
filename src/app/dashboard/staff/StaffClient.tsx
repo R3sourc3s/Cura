@@ -13,18 +13,18 @@ import {
 const SHIFT_CONFIG = {
   day:     { color: "var(--c-amber)", bg: "rgba(250,204,21,0.12)", label: "Day" },
   evening: { color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)",  label: "Evening" },
-  night:   { color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)",  label: "Night" },
+  night:   { color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)",  label: "Night" },
 } as const;
 
 const LEAVE_STATUS = {
   pending:  { color: "var(--c-amber)", bg: "rgba(250,204,21,0.12)"  },
-  approved: { color: "var(--c-green)", bg: "rgba(52,211,153,0.12)"  },
+  approved: { color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)"  },
   rejected: { color: "var(--c-red)", bg: "rgba(239,68,68,0.12)"   },
 } as const;
 
 const TRAINING_STATUS = {
   pending:   { color: "var(--c-amber)", bg: "rgba(250,204,21,0.12)",   label: "Pending" },
-  completed: { color: "var(--c-green)", bg: "rgba(52,211,153,0.12)",   label: "Completed" },
+  completed: { color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)",   label: "Completed" },
   expired:   { color: "var(--c-red)", bg: "rgba(239,68,68,0.12)",    label: "Expired" },
 } as const;
 
@@ -35,7 +35,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
   return (
     <div>
       <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-red-400 ml-0.5">*</span>}
+        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
       </label>
       {children}
     </div>
@@ -100,7 +100,7 @@ function AddShiftModal({ users, onClose, onAdded }: { users: User[]; onClose: ()
           style={{ borderBottom: "1px solid var(--border)" }}>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg, var(--c-green), #059669)" }}>
+              style={{ background: "linear-gradient(135deg, var(--c-green), #0f766e)" }}>
               <Clock size={14} className="text-white" />
             </div>
             <h2 className="text-base font-bold text-white">Add Shift</h2>
@@ -113,8 +113,8 @@ function AddShiftModal({ users, onClose, onAdded }: { users: User[]; onClose: ()
 
         <form ref={formRef} onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           {error && (
-            <div className="px-4 py-3 rounded-xl text-sm text-red-300"
-              style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
+            <div className="px-4 py-3 rounded-xl text-sm text-[var(--c-red)]"
+              style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>
               {error}
             </div>
           )}
@@ -216,7 +216,7 @@ function LeaveModal({ onClose, onAdded }: { onClose: () => void; onAdded: (l: Le
           </button>
         </div>
         <form ref={formRef} onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-[var(--c-red)]">{error}</p>}
           <Field label="Leave Type" required>
             <select className={inputCls} style={inputStyle} value={form.leave_type}
               onChange={(e) => setForm((f) => ({ ...f, leave_type: e.target.value as LeaveRequest["leave_type"] }))}>
@@ -314,8 +314,8 @@ function AddTrainingModal({ users, onClose, onAdded }: { users: User[]; onClose:
         </div>
         <form ref={formRef} onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           {error && (
-            <div className="px-4 py-3 rounded-xl text-sm text-red-300"
-              style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
+            <div className="px-4 py-3 rounded-xl text-sm text-[var(--c-red)]"
+              style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>
               {error}
             </div>
           )}
@@ -480,7 +480,7 @@ export default function StaffClient({ initialShifts, initialLeave, initialTraini
                         style={{ borderBottom: "1px solid var(--border)" }}>
                         {/* Avatar */}
                         <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-                          style={{ background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.color}30` }}>
+                          style={{ background: cfg.bg, color: cfg.color, border: `1px solid color-mix(in srgb, ${cfg.color} 19%, transparent)` }}>
                           {initials(s.staff_member_name || "?")}
                         </div>
                         {/* Name + role */}
@@ -489,7 +489,7 @@ export default function StaffClient({ initialShifts, initialLeave, initialTraini
                             <span className="text-sm font-medium text-white truncate">{name}</span>
                             {s.is_agency && (
                               <span className="text-xs px-1.5 py-0.5 rounded flex-shrink-0"
-                                style={{ background: "var(--border)", color: "var(--text-muted)" }}>Agency</span>
+                                style={{ background: "rgba(var(--fg-rgb), 0.06)", color: "var(--text-secondary)" }}>Agency</span>
                             )}
                           </div>
                           {role && <div className="text-xs capitalize" style={{ color: "var(--text-muted)" }}>{role}</div>}
@@ -553,7 +553,7 @@ export default function StaffClient({ initialShifts, initialLeave, initialTraini
                       <div className="flex gap-1.5 flex-shrink-0">
                         <button onClick={() => updateLeave(req.id, "approved")} disabled={updating === req.id} aria-label="Approve leave request"
                           className="w-7 h-7 rounded-lg flex items-center justify-center disabled:opacity-50"
-                          style={{ background: "rgba(52,211,153,0.15)", border: "1px solid rgba(52,211,153,0.25)" }}>
+                          style={{ background: "rgba(92, 201, 181,0.15)", border: "1px solid rgba(92, 201, 181,0.25)" }}>
                           <CheckCircle size={13} style={{ color: "var(--c-green)" }} />
                         </button>
                         <button onClick={() => updateLeave(req.id, "rejected")} disabled={updating === req.id} aria-label="Reject leave request"
@@ -597,11 +597,11 @@ export default function StaffClient({ initialShifts, initialLeave, initialTraini
             </div>
             {showTraining && (
               training.length === 0 ? (
-                <p className="px-5 py-8 text-sm text-center" style={{ color: "var(--text-muted)", background: "var(--bg-primary)" }}>
+                <p className="px-5 py-8 text-sm text-center" style={{ color: "var(--text-muted)", background: "var(--bg-card)" }}>
                   No training records.
                 </p>
               ) : (
-                <div style={{ background: "var(--bg-primary)" }}>
+                <div style={{ background: "var(--bg-card)" }}>
                   {training.map((t) => {
                     const cfg = TRAINING_STATUS[t.status] ?? TRAINING_STATUS.pending;
                     const isExpired = t.expiry_date && new Date(t.expiry_date) < new Date();

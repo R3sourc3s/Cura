@@ -43,7 +43,7 @@ function Empty({ icon: Icon, text }: { icon: React.ElementType; text: string }) 
 function StatusPill({ status }: { status: string }) {
   const s = (status || "").toLowerCase();
   const cfg = s.includes("valid") || s.includes("approv") || s.includes("complet")
-    ? { c: "var(--c-green)", bg: "rgba(52,211,153,0.12)" }
+    ? { c: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)" }
     : s.includes("expir") || s.includes("reject") || s.includes("overdue")
     ? { c: "var(--c-red)", bg: "rgba(239,68,68,0.12)" }
     : { c: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" };

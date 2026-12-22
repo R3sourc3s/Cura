@@ -95,7 +95,7 @@ export default function VisitorsPage() {
     <div className="space-y-5 max-w-5xl mx-auto">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(52,211,153,0.12)", border: "1px solid rgba(52,211,153,0.2)" }}>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(92, 201, 181,0.12)", border: "1px solid rgba(92, 201, 181,0.2)" }}>
             <Users size={16} style={{ color: "var(--c-green)" }} />
           </div>
           <div>
@@ -124,7 +124,7 @@ export default function VisitorsPage() {
 
       {/* Currently in */}
       {currentlyIn.length > 0 && (
-        <div className="rounded-2xl p-4" style={{ background: "rgba(52,211,153,0.05)", border: "1px solid rgba(52,211,153,0.15)" }}>
+        <div className="rounded-2xl p-4" style={{ background: "rgba(92, 201, 181,0.05)", border: "1px solid rgba(92, 201, 181,0.15)" }}>
           <p className="text-xs font-semibold uppercase tracking-wider mb-3 flex items-center gap-2" style={{ color: "var(--c-green)" }}>
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" /> Currently Signed In
           </p>
@@ -191,7 +191,7 @@ export default function VisitorsPage() {
                 <td className="px-4 py-3 text-xs">
                   {v.signed_out
                     ? <span style={{ color: "var(--text-secondary)" }}>{new Date(v.signed_out).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</span>
-                    : <span className="px-2 py-0.5 rounded-full text-xs font-medium" style={{ background: "rgba(52,211,153,0.12)", color: "var(--c-green)" }}>Still in</span>}
+                    : <span className="px-2 py-0.5 rounded-full text-xs font-medium" style={{ background: "rgba(92, 201, 181,0.12)", color: "var(--c-green)" }}>Still in</span>}
                 </td>
                 <td className="px-4 py-3 text-xs" style={{ color: "var(--text-secondary)" }}>{v.purpose || "—"}</td>
                 <td className="px-4 py-3">

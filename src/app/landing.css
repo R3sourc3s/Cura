@@ -1,0 +1,165 @@
+/* ── Landing page ─────────────────────────────────────────────────
+   Warm cream canvas, deep navy anchor, Cura teal, and a small set of
+   solid "care" colours used as full colour blocks (never gradients).
+   Scoped under .lx so the dashboard and other pages are untouched. */
+
+.lx {
+  --cream:   #f8f4ec;
+  --cream-2: #f1ebdf;
+  --paper:   #ffffff;
+  --navy:    #15193f;
+  --navy-2:  #232a5c;
+  --ink:     #15193f;
+  --ink-2:   #4b4f6b;
+  --ink-3:   #7c7f95;
+  --line:    #e6dfd1;
+
+  --teal:    #0f766e;
+  --teal-2:  #0d9488;
+  --mint:    #cdeee6;
+  --coral:   #f2694b;
+  --sun:     #f6b740;
+  --lilac:   #c8b8f5;
+  --sage:    #2f7d4f;
+
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lx-serif {
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.lx-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 768px) { .lx-wrap { padding: 0 32px; } }
+
+/* Pill eyebrow above section headings */
+.lx-pill {
+  display: inline-flex; align-items: center;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Buttons */
+.lx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 24px; border-radius: 999px;
+  font-size: 15px; font-weight: 600;
+  transition: background .15s ease, color .15s ease, transform .15s ease;
+}
+.lx-btn:hover { transform: translateY(-1px); }
+.lx-btn-navy  { background: var(--navy); color: #fff; }
+.lx-btn-navy:hover { background: var(--teal); }
+.lx-btn-teal  { background: var(--teal); color: #fff; }
+.lx-btn-teal:hover { background: var(--navy); }
+.lx-btn-ghost { border: 1.5px solid var(--navy); color: var(--navy); }
+.lx-btn-ghost:hover { background: var(--navy); color: #fff; }
+.lx-btn-white { background: #fff; color: var(--navy); }
+.lx-btn-white:hover { background: var(--sun); }
+
+.lx-link { color: var(--ink-2); font-size: 15px; transition: color .15s ease; }
+.lx-link:hover { color: var(--teal); }
+
+/* Floating product chips over hero photos */
+.lx-chip {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(21,25,63,.06), 0 12px 32px -8px rgba(21,25,63,.18);
+}
+
+/* Arch-shaped photo frame */
+.lx-arch { border-radius: 999px 999px 24px 24px; overflow: hidden; }
+
+/* Curved section edges */
+.lx-curve-bottom { border-bottom-left-radius: 50% 64px; border-bottom-right-radius: 50% 64px; }
+.lx-curve-top    { border-top-left-radius: 50% 64px;    border-top-right-radius: 50% 64px; }
+
+.lx-card { background: var(--paper); border-radius: 24px; }
+.lx-photo { object-fit: cover; width: 100%; height: 100%; }
+
+/* Gentle drift for hero chips */
+@keyframes lx-drift-a { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes lx-drift-b { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+.lx-drift-a { animation: lx-drift-a 6s ease-in-out infinite; }
+.lx-drift-b { animation: lx-drift-b 7s ease-in-out 0.8s infinite; }
+
+/* Signature arch, reused beyond the hero */
+.lx-arch-soft { border-radius: 200px 200px 20px 20px; overflow: hidden; }
+
+/* Auto-advance progress bar in the platform panel */
+@keyframes lx-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lx-progress { transform-origin: left; animation: lx-progress linear forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-drift-a, .lx-drift-b, .lx-progress { animation: none; }
+}
+
+/* ── Bridge for the older marketing pages ─────────────────────────
+   Those pages use the app-wide theme variables and .lp-* classes.
+   Inside .lx we point them at this palette (always light), so every
+   page picks up the new look without rewriting each one. */
+.lx {
+  --bg-primary:    var(--cream);
+  --bg-secondary:  var(--cream);
+  --bg-elevated:   #ffffff;
+  --bg-card:       #ffffff;
+  --bg-card-hover: #ffffff;
+  --input-bg:      #ffffff;
+  --border:        var(--line);
+  --border-strong: #d8cfbd;
+  --text-primary:   var(--navy);
+  --text-secondary: var(--ink-2);
+  --text-muted:     var(--ink-2);
+  --c-teal:  var(--teal);
+  --c-teal2: var(--teal-2);
+  --shadow-sm: 0 1px 2px rgba(21,25,63,.04);
+  --shadow-md: 0 10px 30px -18px rgba(21,25,63,.25);
+  --shadow-lg: 0 30px 60px -30px rgba(21,25,63,.35);
+  color-scheme: light;
+}
+
+.lx .lp-serif {
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.lx .lp-card {
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(21,25,63,.04);
+}
+.lx .lp-card:hover {
+  border-color: var(--line);
+  box-shadow: 0 18px 40px -24px rgba(21,25,63,.3);
+  transform: translateY(-2px);
+}
+.lx .lp-btn-primary { background: var(--navy); border-radius: 999px; }
+.lx .lp-btn-primary:hover { background: var(--teal); box-shadow: none; }
+.lx .lp-btn-secondary { border-color: var(--navy); color: var(--navy); border-radius: 999px; }
+
+/* Long-form text on legal and policy pages */
+.lx-prose h2 { font-family: var(--font-lora), Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.2; color: var(--navy); }
+.lx-prose a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Helpers from the older dark pages, recast for the light palette */
+.lx .glass { background: #fff; border: 1px solid transparent; box-shadow: 0 1px 2px rgba(21,25,63,.04); }
+.lx .glass-hover:hover { border-color: var(--line); box-shadow: 0 18px 40px -24px rgba(21,25,63,.3); }
+.lx .gradient-text, .lx .gradient-text-green { background: none; -webkit-text-fill-color: currentColor; color: var(--teal); font-style: italic; }
+.lx .glow-button { box-shadow: none; }
+.lx .glow-button:hover { box-shadow: none; }
+.lx .dot-grid { background-image: none; }
+
+/* Page headers fade up with CSS only, so the heading renders even before JavaScript loads */
+@keyframes lx-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.lx-rise { animation: lx-rise .8s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) { .lx-rise { animation: none; } }
+
+/* Section headings across the marketing site use the editorial serif */
+.lx h2 { font-family: var(--font-lora), Georgia, serif; font-weight: 400; letter-spacing: -0.015em; }

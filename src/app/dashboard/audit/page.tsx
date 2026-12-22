@@ -16,8 +16,8 @@ interface AuditEntry {
 }
 
 const ACTION_CFG = {
-  create: { label: "Created", color: "var(--c-green)", bg: "rgba(52,211,153,0.12)", icon: Plus },
-  update: { label: "Updated", color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)",  icon: Edit2 },
+  create: { label: "Created", color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)", icon: Plus },
+  update: { label: "Updated", color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)",  icon: Edit2 },
   delete: { label: "Deleted", color: "var(--c-red)", bg: "rgba(239,68,68,0.12)",   icon: Trash2 },
 } as const;
 
@@ -105,7 +105,7 @@ export default function AuditPage() {
             <option value="update">Updated</option>
             <option value="delete">Deleted</option>
           </select>
-          <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+          <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
         </div>
 
         <div className="relative">
@@ -116,7 +116,7 @@ export default function AuditPage() {
             <option value="">All Models</option>
             {MODELS.map(m => <option key={m} value={m}>{MODEL_LABELS[m]}</option>)}
           </select>
-          <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+          <ChevronDown size={12} className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
         </div>
       </div>
 
@@ -127,7 +127,7 @@ export default function AuditPage() {
           background: "rgba(var(--fg-rgb),0.03)", borderBottom: "1px solid rgba(var(--fg-rgb),0.06)",
         }}>
           {["Record", "Action", "Model", "Changed by", "When"].map(h => (
-            <div key={h} className="text-xs font-semibold uppercase tracking-wider px-4 py-3" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>{h}</div>
+            <div key={h} className="text-xs font-semibold uppercase tracking-wider px-4 py-3" style={{ color: "var(--text-muted)" }}>{h}</div>
           ))}
         </div>
 
@@ -136,7 +136,7 @@ export default function AuditPage() {
             <div className="w-6 h-6 rounded-full border-2 border-teal-500 border-t-transparent animate-spin" />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-12" style={{ background: "var(--bg-card)", color: "rgba(var(--fg-rgb),0.3)", fontSize: 14 }}>
+          <div className="text-center py-12" style={{ background: "var(--bg-card)", color: "var(--text-muted)", fontSize: 14 }}>
             No audit records found
           </div>
         ) : (
@@ -156,7 +156,7 @@ export default function AuditPage() {
                     onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
                     <div className="px-4 py-3">
                       <div className="text-sm text-white font-medium truncate">{entry.object_repr}</div>
-                      <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>#{entry.object_id}</div>
+                      <div className="text-xs" style={{ color: "var(--text-muted)" }}>#{entry.object_id}</div>
                     </div>
                     <div className="px-4 py-3">
                       <span className="inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-full font-medium"
@@ -164,15 +164,15 @@ export default function AuditPage() {
                         <Icon size={10} />{cfg.label}
                       </span>
                     </div>
-                    <div className="px-4 py-3 text-xs" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>
+                    <div className="px-4 py-3 text-xs" style={{ color: "var(--text-muted)" }}>
                       {MODEL_LABELS[entry.model_name] ?? entry.model_name}
                     </div>
-                    <div className="px-4 py-3 text-xs" style={{ color: "rgba(var(--fg-rgb),0.6)" }}>
+                    <div className="px-4 py-3 text-xs" style={{ color: "var(--text-secondary)" }}>
                       {entry.user_name || "System"}
                     </div>
-                    <div className="px-4 py-3 text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                    <div className="px-4 py-3 text-xs" style={{ color: "var(--text-muted)" }}>
                       {new Date(entry.timestamp).toLocaleDateString("en-GB")}{" "}
-                      <span style={{ color: "rgba(var(--fg-rgb),0.25)" }}>
+                      <span style={{ color: "var(--text-muted)" }}>
                         {new Date(entry.timestamp).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
                       </span>
                     </div>
@@ -180,7 +180,7 @@ export default function AuditPage() {
                   {isOpen && hasChanges && (
                     <div className="px-4 pb-3" style={{ background: "rgba(var(--fg-rgb),0.01)" }}>
                       <pre className="text-xs rounded-xl px-3 py-2.5 overflow-x-auto"
-                        style={{ background: "rgba(0,0,0,0.3)", color: "rgba(var(--fg-rgb),0.5)", fontFamily: "monospace" }}>
+                        style={{ background: "rgba(0,0,0,0.3)", color: "var(--text-muted)", fontFamily: "monospace" }}>
                         {JSON.stringify(entry.changes, null, 2)}
                       </pre>
                     </div>
@@ -192,7 +192,7 @@ export default function AuditPage() {
         )}
       </div>
 
-      <p className="text-xs text-center" style={{ color: "rgba(var(--fg-rgb),0.2)" }}>
+      <p className="text-xs text-center" style={{ color: "var(--text-muted)" }}>
         Showing {filtered.length} of {entries.length} records
       </p>
     </div>

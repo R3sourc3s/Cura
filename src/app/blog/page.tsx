@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Search, ArrowRight, Calendar, Tag } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 
 type Category =
   | "All"
@@ -18,13 +18,13 @@ type Category =
 
 const categoryColors: Record<Category, { bg: string; text: string; border: string }> = {
   All:              { bg: "rgba(13, 148, 136,0.1)",   text: "#0d9488",  border: "rgba(13, 148, 136,0.25)" },
-  Compliance:       { bg: "rgba(16, 185, 129,0.1)",  text: "#10b981",  border: "rgba(16, 185, 129,0.3)" },
+  Compliance:       { bg: "rgba(13, 148, 136,0.1)",  text: "#0d9488",  border: "rgba(13, 148, 136,0.3)" },
   "AI & Technology":{ bg: "rgba(13, 148, 136,0.1)",   text: "#0d9488",  border: "rgba(13, 148, 136,0.25)" },
   Industry:         { bg: "rgba(100,116,139,0.1)", text: "var(--text-muted)",  border: "rgba(100,116,139,0.3)" },
   "HR & Staffing":  { bg: "rgba(13, 148, 136,0.1)",   text: "#0d9488",  border: "rgba(13, 148, 136,0.25)" },
-  "Care Quality":   { bg: "rgba(16, 185, 129,0.1)",  text: "#10b981",  border: "rgba(16, 185, 129,0.3)" },
+  "Care Quality":   { bg: "rgba(13, 148, 136,0.1)",  text: "#0d9488",  border: "rgba(13, 148, 136,0.3)" },
   Safeguarding:     { bg: "rgba(100,116,139,0.1)", text: "var(--text-muted)",  border: "rgba(100,116,139,0.3)" },
-  Business:         { bg: "rgba(16, 185, 129,0.1)",  text: "#10b981",  border: "rgba(16, 185, 129,0.3)" },
+  Business:         { bg: "rgba(13, 148, 136,0.1)",  text: "#0d9488",  border: "rgba(13, 148, 136,0.3)" },
 };
 
 const posts = [
@@ -136,24 +136,20 @@ export default function BlogPage() {
   const showFeatured = filteredPosts.some((p) => p.featured) && activeCategory === "All" && searchQuery === "";
 
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="relative pt-32 pb-16 overflow-hidden">
+      <PageHero
+        eyebrow="Insights &amp; Resources"
+        title={<>The <em className="italic" style={{ color: "var(--teal)" }}>Cura Blog</em></>}
+        lead={<>Practical guides, industry insights, and expert advice for care home managers and operators across the UK.</>}
+        align="center"
+      />
+
+      <section className="relative pt-2 pb-16 overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
             className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 text-sm font-medium"
-              style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.3)", color: "#0d9488" }}>
-              <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#0d9488" }} />
-              Insights &amp; Resources
-            </div>
-            <h1 className="lp-serif text-5xl lg:text-6xl font-extrabold mb-4" style={{ color: "var(--text-primary)" }}>
-              The <span style={{ color: "#0d9488" }}>Cura Blog</span>
-            </h1>
-            <p className="text-xl max-w-xl mx-auto" style={{ color: "var(--text-muted)" }}>
-              Practical guides, industry insights, and expert advice for care home managers and operators across the UK.
-            </p>
+            
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
@@ -279,7 +275,6 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

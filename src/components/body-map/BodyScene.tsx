@@ -36,11 +36,11 @@ const BODY_IMAGES: Record<string, string> = {
 };
 
 function gradeColor(grade: string): string {
-  if (grade === "1") return "#34d399";
+  if (grade === "1") return "#5cc9b5";
   if (grade === "2") return "#fbbf24";
   if (grade === "3") return "#fb923c";
   if (grade === "4" || grade === "unstageable") return "#f87171";
-  return "#a78bfa";
+  return "#8b7be0";
 }
 
 interface ImgBounds { left: number; top: number; width: number; height: number; }
@@ -259,7 +259,7 @@ export default function BodyScene({
               border: `2px solid ${isSelected ? (isLight ? "var(--text-primary)" : "#fff") : (isLight ? "rgba(15,23,42,0.55)" : "rgba(255,255,255,0.55)")}`,
               opacity: w.is_active ? 1 : 0.4,
               boxShadow: isSelected
-                ? `0 0 0 5px ${color}38, 0 0 14px ${color}90`
+                ? `0 0 0 5px color-mix(in srgb, ${color} 22%, transparent), 0 0 14px color-mix(in srgb, ${color} 56%, transparent)`
                 : "0 1px 5px rgba(0,0,0,0.55)",
               cursor: "pointer", zIndex: 10, transition: "all 0.15s",
             }}

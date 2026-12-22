@@ -37,8 +37,8 @@ export default function GroupOversightPage() {
   return (
     <div className="space-y-5 max-w-6xl mx-auto">
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(129,140,248,0.12)", border: "1px solid rgba(129,140,248,0.2)" }}>
-          <Building2 size={16} style={{ color: "#818cf8" }} />
+        <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(139, 123, 224,0.12)", border: "1px solid rgba(139, 123, 224,0.2)" }}>
+          <Building2 size={16} style={{ color: "var(--c-violet)" }} />
         </div>
         <div>
           <h1 className="text-lg font-bold text-white">Group Oversight</h1>
@@ -48,7 +48,7 @@ export default function GroupOversightPage() {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: "Care Homes", value: totals.care_home_count, icon: Building2, color: "#818cf8" },
+          { label: "Care Homes", value: totals.care_home_count, icon: Building2, color: "var(--c-violet)" },
           { label: "Residents", value: totals.resident_count, icon: Users, color: "var(--c-teal)" },
           { label: "Beds", value: totals.bed_count, icon: Bed, color: "var(--c-green)" },
           { label: "Incidents (30d)", value: totals.incidents_last_30_days, icon: AlertTriangle, color: totals.incidents_last_30_days > 0 ? "var(--c-red)" : "var(--text-muted)" },
@@ -104,7 +104,7 @@ export default function GroupOversightPage() {
         </table>
       </div>
 
-      <p className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>
+      <p className="text-xs" style={{ color: "var(--text-muted)" }}>
         Last updated {new Date(data.generated_at).toLocaleString("en-GB")}
       </p>
     </div>

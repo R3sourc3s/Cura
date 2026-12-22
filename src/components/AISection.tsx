@@ -29,7 +29,7 @@ export default function AISection() {
           {/* Left */}
           <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-6"
-              style={{ background: "rgba(16, 185, 129,0.12)", color: "#8a6a1c", border: "1px solid rgba(16, 185, 129,0.3)" }}>
+              style={{ background: "rgba(13, 148, 136,0.12)", color: "#8a6a1c", border: "1px solid rgba(13, 148, 136,0.3)" }}>
               <Bot size={12} /> Built-in intelligence
             </div>
             <h2 className="lp-serif text-3xl lg:text-4xl font-bold mb-6" style={{ color: "var(--text-primary)" }}>
@@ -52,11 +52,11 @@ export default function AISection() {
             {/* Chat preview */}
             <div className="lp-card rounded-2xl p-5 mb-2">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "rgba(16, 185, 129,0.12)" }}>
-                  <Bot size={14} style={{ color: "#10b981" }} />
+                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "rgba(13, 148, 136,0.12)" }}>
+                  <Bot size={14} style={{ color: "var(--c-teal)" }} />
                 </div>
                 <span className="text-sm font-medium" style={{ color: "var(--text-primary)" }}>Cura Assistant</span>
-                <span className="ml-auto text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(13, 148, 136,0.1)", color: "#0d9488" }}>Live</span>
+                <span className="ml-auto text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(13, 148, 136,0.1)", color: "var(--c-teal)" }}>Live</span>
               </div>
               <div className="space-y-3">
                 <div className="flex justify-end">
@@ -83,7 +83,7 @@ export default function AISection() {
                 className="lp-card rounded-xl p-4 flex items-start gap-4"
               >
                 <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(13, 148, 136,0.1)" }}>
-                  <c.icon size={16} style={{ color: "#0d9488" }} />
+                  <c.icon size={16} style={{ color: "var(--c-teal)" }} />
                 </div>
                 <div>
                   <h4 className="text-sm font-semibold mb-1" style={{ color: "var(--text-primary)" }}>{c.title}</h4>

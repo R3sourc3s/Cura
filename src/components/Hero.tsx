@@ -20,7 +20,7 @@ export default function Hero() {
             style={{
               background: "rgba(13, 148, 136,0.08)",
               border: "1px solid rgba(13, 148, 136,0.25)",
-              color: "#0d9488",
+              color: "var(--c-teal)",
             }}
           >
             Made for UK care homes
@@ -35,7 +35,7 @@ export default function Hero() {
           >
             Your care home,
             <br />
-            <span style={{ color: "#0d9488" }}>running exactly</span>
+            <span style={{ color: "var(--c-teal)" }}>running exactly</span>
             <br />
             as it should.
           </motion.h1>
@@ -113,10 +113,10 @@ export default function Hero() {
             </div>
             <div className="grid grid-cols-2 gap-2 flex-1">
               {[
-                { label: "Residents", value: "127", color: "#0d9488" },
-                { label: "Meds on time", value: "100%", color: "#0d9488" },
-                { label: "Staff on shift", value: "48", color: "#10b981" },
-                { label: "Tasks done", value: "92%", color: "#10b981" },
+                { label: "Residents", value: "127", color: "var(--c-teal)" },
+                { label: "Meds on time", value: "100%", color: "var(--c-teal)" },
+                { label: "Staff on shift", value: "48", color: "var(--c-teal)" },
+                { label: "Tasks done", value: "92%", color: "var(--c-teal)" },
               ].map((s) => (
                 <div key={s.label} className="rounded-xl p-2.5" style={{ background: "var(--bg-secondary)" }}>
                   <div className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>{s.label}</div>

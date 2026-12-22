@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { CheckCircle, Clock, Mail } from "lucide-react";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
+import { CheckCircle, Mail } from "lucide-react";
 
 const services = [
   { name: "API (api.curacareplatform.co.uk)" },
@@ -28,25 +28,17 @@ export default function StatusPage() {
   }, []);
 
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-20 px-6">
+      <PageHero
+        eyebrow="System status"
+        title={<>All systems <em className="italic" style={{ color: "var(--teal)" }}>operational</em></>}
+        meta={lastUpdated ? <>Last updated {lastUpdated}</> : undefined}
+        align="center"
+      />
+
+      <section className="pt-2 pb-20 px-6">
         <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-4" style={{ color: "#0d9488" }}>System Status</p>
-            <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full mb-6"
-              style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.3)" }}>
-              <CheckCircle size={20} style={{ color: "#0d9488" }} />
-              <span className="text-lg font-bold" style={{ color: "#0d9488" }}>All Systems Operational</span>
-            </div>
-            {lastUpdated && (
-              <p className="text-sm flex items-center justify-center gap-1.5" style={{ color: "var(--text-muted)" }}>
-                <Clock size={12} /> Last updated {lastUpdated}
-              </p>
-            )}
-          </div>
-
           <div className="grid grid-cols-3 gap-4 mb-10">
             {[
               { value: "99.97%", label: "Uptime (90 days)" },
@@ -86,7 +78,7 @@ export default function StatusPage() {
             <div className="flex gap-0.5">
               {Array.from({ length: 90 }).map((_, i) => (
                 <div key={i} className="flex-1 h-8 rounded-sm"
-                  style={{ background: i === 47 || i === 48 ? "rgba(16, 185, 129,0.55)" : "rgba(13, 148, 136,0.45)" }} />
+                  style={{ background: i === 47 || i === 48 ? "rgba(13, 148, 136,0.55)" : "rgba(13, 148, 136,0.45)" }} />
               ))}
             </div>
             <div className="flex justify-between mt-2 text-xs" style={{ color: "var(--text-muted)" }}>
@@ -117,7 +109,6 @@ export default function StatusPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

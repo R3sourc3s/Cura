@@ -14,18 +14,18 @@ interface Appointment {
 interface Resident { id: number; full_name: string; }
 
 const TYPE_CFG: Record<string, { label:string; color:string; bg:string }> = {
-  gp:         { label:"GP",          color:"var(--c-green)", bg:"rgba(52,211,153,0.12)" },
+  gp:         { label:"GP",          color:"var(--c-green)", bg:"rgba(92, 201, 181,0.12)" },
   hospital:   { label:"Hospital",    color:"var(--c-red)", bg:"rgba(239,68,68,0.12)" },
   specialist: { label:"Specialist",  color:"var(--c-teal)", bg:"rgba(13, 148, 136,0.12)" },
-  dentist:    { label:"Dentist",     color:"var(--c-teal2)", bg:"rgba(45, 212, 191,0.12)" },
-  optician:   { label:"Optician",    color:"var(--c-teal2)", bg:"rgba(45,212,191,0.1)" },
+  dentist:    { label:"Dentist",     color:"var(--c-teal2)", bg:"rgba(92, 201, 181,0.12)" },
+  optician:   { label:"Optician",    color:"var(--c-teal2)", bg:"rgba(92, 201, 181,0.1)" },
   physio:     { label:"Physio",      color:"var(--c-orange)", bg:"rgba(251,146,60,0.12)" },
-  other:      { label:"Other",       color:"#9ca3af", bg:"rgba(107,114,128,0.1)" },
+  other:      { label:"Other",       color:"var(--text-muted)", bg:"rgba(110, 113, 137,0.1)" },
 };
 const STATUS_CFG: Record<string, { label:string; color:string; bg:string }> = {
-  scheduled:  { label:"Scheduled",  color:"var(--c-teal2)", bg:"rgba(45, 212, 191,0.12)" },
-  completed:  { label:"Completed",  color:"var(--c-green)", bg:"rgba(52,211,153,0.12)" },
-  cancelled:  { label:"Cancelled",  color:"#9ca3af", bg:"rgba(107,114,128,0.1)" },
+  scheduled:  { label:"Scheduled",  color:"var(--c-teal2)", bg:"rgba(92, 201, 181,0.12)" },
+  completed:  { label:"Completed",  color:"var(--c-green)", bg:"rgba(92, 201, 181,0.12)" },
+  cancelled:  { label:"Cancelled",  color:"var(--text-muted)", bg:"rgba(110, 113, 137,0.1)" },
   dna:        { label:"DNA",        color:"var(--c-red)", bg:"rgba(239,68,68,0.12)" },
 };
 
@@ -100,7 +100,7 @@ export default function AppointmentsPage() {
     <div className="space-y-5 max-w-5xl mx-auto">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(45, 212, 191,0.12)", border: "1px solid rgba(45, 212, 191,0.2)" }}>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(92, 201, 181,0.12)", border: "1px solid rgba(92, 201, 181,0.2)" }}>
             <Calendar size={16} style={{ color: "var(--c-teal2)" }} />
           </div>
           <div><h1 className="text-lg font-bold text-white">Appointments</h1><p className="text-xs" style={{ color: "var(--text-muted)" }}>GP, hospital & specialist visits</p></div>
@@ -193,7 +193,7 @@ export default function AppointmentsPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving||!form.resident||!form.provider_name||!form.scheduled_at} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#10b981)"}}>{saving?"Saving…":"Save"}</button>
+              <button onClick={handleCreate} disabled={saving||!form.resident||!form.provider_name||!form.scheduled_at} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save"}</button>
             </div>
           </div>
         </div>
@@ -218,7 +218,7 @@ export default function AppointmentsPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setEditAppt(null)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleUpdate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#10b981)"}}>{saving?"Saving…":"Update"}</button>
+              <button onClick={handleUpdate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Update"}</button>
             </div>
           </div>
         </div>

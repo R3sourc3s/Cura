@@ -78,8 +78,8 @@ export default function WingsPage() {
     <div className="space-y-5 max-w-6xl mx-auto">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(129,140,248,0.12)", border: "1px solid rgba(129,140,248,0.2)" }}>
-            <LayoutGrid size={16} style={{ color: "#818cf8" }} />
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(139, 123, 224,0.12)", border: "1px solid rgba(139, 123, 224,0.2)" }}>
+            <LayoutGrid size={16} style={{ color: "var(--c-violet)" }} />
           </div>
           <div>
             <h1 className="text-lg font-bold text-white">Wings & Occupancy</h1>
@@ -102,7 +102,7 @@ export default function WingsPage() {
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: "Wings", value: data.wings.length, color: "#818cf8" },
+              { label: "Wings", value: data.wings.length, color: "var(--c-violet)" },
               { label: "Total Occupied", value: data.wings.reduce((a, w) => a + w.occupied, 0), color: "var(--c-teal)" },
               { label: "High Risk Residents", value: data.wings.reduce((a, w) => a + w.high_risk_count, 0), color: "var(--c-red)" },
               { label: "Staff On Shift Now", value: data.staff_on_shift_now.length, color: "var(--c-green)" },
@@ -146,7 +146,7 @@ export default function WingsPage() {
                     <span style={{ color: "var(--text-primary)", fontWeight: 600 }}>{wing.occupied} / {wing.bed_count} beds{wing.occupancy_pct != null ? ` (${wing.occupancy_pct}%)` : ""}</span>
                   </div>
                   <div className="w-full h-2 rounded-full" style={{ background: "var(--bg-card-hover)" }}>
-                    <div className="h-2 rounded-full" style={{ width: `${Math.min(wing.occupancy_pct ?? 0, 100)}%`, background: (wing.occupancy_pct ?? 0) > 95 ? "var(--c-red)" : "#818cf8" }} />
+                    <div className="h-2 rounded-full" style={{ width: `${Math.min(wing.occupancy_pct ?? 0, 100)}%`, background: (wing.occupancy_pct ?? 0) > 95 ? "var(--c-red)" : "#8b7be0" }} />
                   </div>
                 </div>
 
@@ -179,7 +179,7 @@ export default function WingsPage() {
               </div>
               <div className="flex flex-wrap gap-2">
                 {data.staff_on_shift_now.map(s => (
-                  <span key={s.id} className="text-xs px-2.5 py-1 rounded-full" style={{ background: "rgba(52,211,153,0.1)", color: "var(--c-green)" }}>
+                  <span key={s.id} className="text-xs px-2.5 py-1 rounded-full" style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-green)" }}>
                     {s.name} · {s.shift_type}
                   </span>
                 ))}
@@ -191,7 +191,7 @@ export default function WingsPage() {
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
-          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(129,140,248,0.25)" }}>
+          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(139, 123, 224,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Wing</h3>
               <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
@@ -218,7 +218,7 @@ export default function WingsPage() {
               </div>
             </div>
             <div className="flex gap-3 mt-5">
-              <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
+              <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
               <button onClick={handleCreate} disabled={saving || !form.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Save"}</button>
             </div>
           </div>

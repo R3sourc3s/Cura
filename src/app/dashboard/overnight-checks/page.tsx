@@ -12,10 +12,10 @@ interface Resident { id: number; full_name: string; }
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
   asleep:      { label:"Asleep",           color:"var(--c-teal)", bg:"rgba(13, 148, 136,0.12)" },
-  awake:       { label:"Awake",            color:"var(--c-teal2)", bg:"rgba(45, 212, 191,0.12)" },
+  awake:       { label:"Awake",            color:"var(--c-teal2)", bg:"rgba(92, 201, 181,0.12)" },
   unsettled:   { label:"Unsettled",        color:"var(--c-amber)", bg:"rgba(251,191,36,0.12)" },
-  repositioned:{ label:"Repositioned",     color:"var(--c-green)", bg:"rgba(52,211,153,0.12)" },
-  toileted:    { label:"Toileted",         color:"var(--c-teal2)", bg:"rgba(45,212,191,0.1)" },
+  repositioned:{ label:"Repositioned",     color:"var(--c-green)", bg:"rgba(92, 201, 181,0.12)" },
+  toileted:    { label:"Toileted",         color:"var(--c-teal2)", bg:"rgba(92, 201, 181,0.1)" },
   unwell:      { label:"Unwell – Escalated",color:"var(--c-red)",bg:"rgba(239,68,68,0.12)" },
 };
 
@@ -77,7 +77,7 @@ export default function OvernightChecksPage() {
         </div>
         <div className="flex items-center gap-3">
           <input type="date" value={date} onChange={e => setDate(e.target.value)} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
-          <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#10b981)" }}><Plus size={14} /> Log Check</button>
+          <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}><Plus size={14} /> Log Check</button>
         </div>
       </div>
 
@@ -103,7 +103,7 @@ export default function OvernightChecksPage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>
+        <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>
       ) : checks.length === 0 ? (
         <div className="text-center py-16 rounded-2xl" style={{ background:"rgba(var(--fg-rgb),0.02)", border:"1px solid var(--border)" }}>
           <Moon size={28} className="mx-auto mb-2" style={{ color:"var(--text-muted)" }} />
@@ -152,7 +152,7 @@ export default function OvernightChecksPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving||!form.resident} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#10b981)"}}>{saving?"Saving…":"Log"}</button>
+              <button onClick={handleCreate} disabled={saving||!form.resident} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Log"}</button>
             </div>
           </div>
         </div>

@@ -58,7 +58,7 @@ export default function Compliance() {
                 className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4"
                 style={{ background: "rgba(13, 148, 136,0.1)" }}
               >
-                <badge.icon size={22} style={{ color: "#0d9488" }} />
+                <badge.icon size={22} style={{ color: "var(--c-teal)" }} />
               </div>
               <div className="font-semibold mb-2 text-sm" style={{ color: "var(--text-primary)" }}>{badge.title}</div>
               <div className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>{badge.description}</div>
@@ -84,7 +84,7 @@ export default function Compliance() {
             <div className="flex-1 max-w-lg w-full">
               <div className="flex items-center justify-between text-xs mb-2" style={{ color: "var(--text-muted)" }}>
                 <span>System status — last 90 days</span>
-                <span className="font-semibold" style={{ color: "#0d9488" }}>All systems operational</span>
+                <span className="font-semibold" style={{ color: "var(--c-teal)" }}>All systems operational</span>
               </div>
               <div className="flex gap-0.5">
                 {Array.from({ length: 90 }).map((_, i) => (
@@ -93,7 +93,7 @@ export default function Compliance() {
                     className="flex-1 h-7 rounded-sm"
                     style={{
                       background: i === 23 || i === 61
-                        ? "rgba(16, 185, 129,0.45)"
+                        ? "rgba(13, 148, 136,0.45)"
                         : "rgba(13, 148, 136,0.45)",
                     }}
                   />

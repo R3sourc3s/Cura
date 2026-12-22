@@ -170,7 +170,7 @@ export default function FaceWitnessCapture({ candidates, onVerified }: Props) {
         value={witnessId}
         onChange={(e) => { setWitnessId(e.target.value ? Number(e.target.value) : ""); setStage("idle"); setErrorMsg(""); }}
         className="w-full text-sm px-3 py-2 rounded-xl outline-none"
-        style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}
+        style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "var(--text-primary)" }}
       >
         <option value="">Select witnessing staff member…</option>
         {candidates.map(c => <option key={c.id} value={c.id}>{c.full_name}</option>)}
@@ -185,20 +185,20 @@ export default function FaceWitnessCapture({ candidates, onVerified }: Props) {
               <Camera size={13} /> Verify with camera
             </button>
           ) : (
-            <p className="flex-1 text-xs px-2 py-2" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+            <p className="flex-1 text-xs px-2 py-2" style={{ color: "var(--text-muted)" }}>
               No profile photo on file for facial verification.
             </p>
           )}
           <button type="button" onClick={manualConfirm}
             className="px-3 py-2 text-xs font-semibold rounded-lg"
-            style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.6)" }}>
+            style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)" }}>
             Manual sign-off
           </button>
         </div>
       )}
 
       {stage === "loading-model" && (
-        <div className="flex items-center gap-2 text-xs py-2" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>
+        <div className="flex items-center gap-2 text-xs py-2" style={{ color: "var(--text-muted)" }}>
           <Loader2 size={13} className="animate-spin" /> Loading face verification model…
         </div>
       )}
@@ -215,7 +215,7 @@ export default function FaceWitnessCapture({ candidates, onVerified }: Props) {
       )}
 
       {stage === "comparing" && (
-        <div className="flex items-center gap-2 text-xs py-2" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>
+        <div className="flex items-center gap-2 text-xs py-2" style={{ color: "var(--text-muted)" }}>
           <Loader2 size={13} className="animate-spin" /> Comparing faces…
         </div>
       )}
@@ -235,7 +235,7 @@ export default function FaceWitnessCapture({ candidates, onVerified }: Props) {
             <button type="button" onClick={startVerification} className="flex-1 py-2 text-xs font-semibold rounded-lg"
               style={{ background: "rgba(13,148,136,0.15)", color: "var(--c-teal2)" }}>Try again</button>
             <button type="button" onClick={manualConfirm} className="flex-1 py-2 text-xs font-semibold rounded-lg"
-              style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.6)" }}>Override — manual sign-off</button>
+              style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)" }}>Override — manual sign-off</button>
           </div>
         </div>
       )}
@@ -244,7 +244,7 @@ export default function FaceWitnessCapture({ candidates, onVerified }: Props) {
         <div className="space-y-2">
           <p className="text-xs px-1" style={{ color: "var(--c-amber)" }}>{errorMsg}</p>
           <button type="button" onClick={manualConfirm} className="w-full py-2 text-xs font-semibold rounded-lg"
-            style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.6)" }}>Manual sign-off</button>
+            style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)" }}>Manual sign-off</button>
         </div>
       )}
     </div>

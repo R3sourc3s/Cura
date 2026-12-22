@@ -16,7 +16,7 @@ interface Resident { id: number; full_name: string; }
 
 const SHIFT_CFG = {
   day:     { label: "Day",     color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" },
-  evening: { label: "Evening", color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)" },
+  evening: { label: "Evening", color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
   night:   { label: "Night",   color: "var(--c-teal)", bg: "rgba(13, 148, 136,0.12)" },
 } as const;
 
@@ -143,23 +143,23 @@ export default function CareNotesPage() {
           { value: filterCat, set: setFilterCat, opts: [["","All Categories"], ...CATEGORIES.map(c => [c, CATEGORY_LABEL[c]])] },
         ].map((f, i) => (
           <div key={i} className="relative">
-            <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+            <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
             <select value={f.value} onChange={e => f.set(e.target.value)}
               className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-              style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}>
+              style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
               {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
-            <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+            <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
           </div>
         ))}
         <input type="date" value={filterDate} onChange={e => setFilterDate(e.target.value)}
           className="text-sm px-3 py-2 rounded-xl outline-none"
-          style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }} />
+          style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }} />
       </div>
 
       {/* Notes */}
       {loading ? (
-        <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>
+        <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>
       ) : filtered.length === 0 ? (
         <EmptyState icon={BookOpen} title="No care notes found" description="Record a new care note to get started." action={{ label: "Add Note", onClick: () => setShowModal(true) }} />
       ) : (
@@ -167,26 +167,26 @@ export default function CareNotesPage() {
           {filtered.map(note => {
             const shift = SHIFT_CFG[note.shift as keyof typeof SHIFT_CFG] ?? SHIFT_CFG.day;
             return (
-              <div key={note.id} className="rounded-2xl p-4" style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+              <div key={note.id} className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-1.5">
                       <span className="text-sm font-semibold text-white">{note.resident_name ?? `Resident #${note.resident}`}</span>
                       <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ background: shift.bg, color: shift.color }}>{shift.label}</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(var(--fg-rgb),0.05)", color: "rgba(var(--fg-rgb),0.45)" }}>{CATEGORY_LABEL[note.category] ?? note.category}</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(var(--fg-rgb),0.05)", color: "var(--text-muted)" }}>{CATEGORY_LABEL[note.category] ?? note.category}</span>
                       {note.mood && MOOD_DOT[note.mood] && (
-                        <span className="flex items-center gap-1 text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                        <span className="flex items-center gap-1 text-xs" style={{ color: "var(--text-muted)" }}>
                           <span className="w-2 h-2 rounded-full" style={{ background: MOOD_DOT[note.mood] }} />
                           {note.mood}
                         </span>
                       )}
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color: "rgba(var(--fg-rgb),0.65)" }}>{note.content}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{note.content}</p>
                   </div>
                   <div className="text-right flex-shrink-0">
-                    <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>{new Date(note.recorded_at).toLocaleDateString("en-GB")}</div>
-                    <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.25)" }}>{new Date(note.recorded_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</div>
-                    {note.author_name && <div className="text-xs mt-1" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>{note.author_name}</div>}
+                    <div className="text-xs" style={{ color: "var(--text-muted)" }}>{new Date(note.recorded_at).toLocaleDateString("en-GB")}</div>
+                    <div className="text-xs" style={{ color: "var(--text-muted)" }}>{new Date(note.recorded_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</div>
+                    {note.author_name && <div className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>{note.author_name}</div>}
                   </div>
                 </div>
               </div>
@@ -201,22 +201,22 @@ export default function CareNotesPage() {
           <div className="rounded-2xl p-6 w-full max-w-lg" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Care Note</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}><X size={18} /></button>
+              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
-                { label: "Resident *", el: <select value={form.resident} onChange={e => setForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}><option value="">Select resident…</option>{residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
-                { label: "Shift *", el: <select value={form.shift} onChange={e => setForm(f => ({ ...f, shift: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}>{["day","evening","night"].map(s => <option key={s} value={s}>{s.charAt(0).toUpperCase()+s.slice(1)}</option>)}</select> },
-                { label: "Category", el: <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}>{CATEGORIES.map(c => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}</select> },
-                { label: "Mood", el: <select value={form.mood} onChange={e => setForm(f => ({ ...f, mood: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}><option value="">Not recorded</option>{["good","okay","low","agitated","distressed"].map(m => <option key={m} value={m}>{m.charAt(0).toUpperCase()+m.slice(1)}</option>)}</select> },
-                { label: "Date & Time *", el: <input type="datetime-local" value={form.recorded_at} onChange={e => setForm(f => ({ ...f, recorded_at: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }} /> },
-                { label: "Note *", el: <textarea rows={4} placeholder="Describe the care provided…" value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }} /> },
+                { label: "Resident *", el: <select value={form.resident} onChange={e => setForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}><option value="">Select resident…</option>{residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
+                { label: "Shift *", el: <select value={form.shift} onChange={e => setForm(f => ({ ...f, shift: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>{["day","evening","night"].map(s => <option key={s} value={s}>{s.charAt(0).toUpperCase()+s.slice(1)}</option>)}</select> },
+                { label: "Category", el: <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>{CATEGORIES.map(c => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}</select> },
+                { label: "Mood", el: <select value={form.mood} onChange={e => setForm(f => ({ ...f, mood: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}><option value="">Not recorded</option>{["good","okay","low","agitated","distressed"].map(m => <option key={m} value={m}>{m.charAt(0).toUpperCase()+m.slice(1)}</option>)}</select> },
+                { label: "Date & Time *", el: <input type="datetime-local" value={form.recorded_at} onChange={e => setForm(f => ({ ...f, recorded_at: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }} /> },
+                { label: "Note *", el: <textarea rows={4} placeholder="Describe the care provided…" value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }} /> },
               ].map(({ label, el }) => (
-                <div key={label}><label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>{label}</label>{el}</div>
+                <div key={label}><label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>{label}</label>{el}</div>
               ))}
             </div>
             <div className="flex gap-3 mt-5">
-              <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
+              <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
               <button onClick={handleSave} disabled={saving || !form.resident || !form.content} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Save Note"}</button>
             </div>
           </div>

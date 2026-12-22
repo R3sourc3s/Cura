@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Pill, Heart, UserCheck, Calendar, ClipboardList, ShieldCheck, CheckCircle, ArrowRight } from "lucide-react";
 
 const GREEN = "#0d9488";
-const GOLD = "#10b981";
+const GOLD = "#0d9488";
 
 const features = [
   {
@@ -101,8 +101,8 @@ const features = [
 ];
 
 const statusConfig: Record<string, { bg: string; color: string; label: string }> = {
-  done:     { bg: "rgba(13, 148, 136,0.1)",    color: "#0d9488", label: "Done" },
-  pending:  { bg: "rgba(16, 185, 129,0.12)", color: "#8a6a1c", label: "Pending" },
+  done:     { bg: "rgba(13, 148, 136,0.1)",    color: "var(--c-teal)", label: "Done" },
+  pending:  { bg: "rgba(13, 148, 136,0.12)", color: "#8a6a1c", label: "Pending" },
   upcoming: { bg: "rgba(100,116,139,0.1)", color: "var(--text-muted)", label: "Upcoming" },
 };
 
@@ -132,7 +132,7 @@ export default function Features() {
                 background: active === i ? f.color : "var(--bg-card)",
                 border: `1px solid ${active === i ? f.color : "var(--border)"}`,
                 color: active === i ? "#ffffff" : "var(--text-muted)",
-                boxShadow: active === i ? `0 2px 10px ${f.color}40` : "none",
+                boxShadow: active === i ? `0 2px 10px color-mix(in srgb, ${f.color} 25%, transparent)` : "none",
               }}
             >
               <f.icon size={13} />{f.title}
@@ -150,7 +150,7 @@ export default function Features() {
             className="grid lg:grid-cols-2 gap-10 items-center"
           >
             <div>
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style={{ background: `${feature.color}15`, border: `1px solid ${feature.color}30` }}>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style={{ background: `color-mix(in srgb, ${feature.color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${feature.color} 19%, transparent)` }}>
                 <feature.icon size={22} style={{ color: feature.color }} />
               </div>
               <p className="text-sm font-semibold mb-1" style={{ color: feature.color }}>{feature.subtitle}</p>
@@ -169,9 +169,9 @@ export default function Features() {
               </a>
             </div>
 
-            <div className="lp-card rounded-2xl overflow-hidden" style={{ borderColor: `${feature.color}30` }}>
-              <div className="px-6 py-4 flex items-center gap-3" style={{ background: `${feature.color}0d`, borderBottom: `1px solid ${feature.color}20` }}>
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${feature.color}20` }}>
+            <div className="lp-card rounded-2xl overflow-hidden" style={{ borderColor: `color-mix(in srgb, ${feature.color} 19%, transparent)` }}>
+              <div className="px-6 py-4 flex items-center gap-3" style={{ background: `color-mix(in srgb, ${feature.color} 5%, transparent)`, borderBottom: `1px solid color-mix(in srgb, ${feature.color} 13%, transparent)` }}>
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `color-mix(in srgb, ${feature.color} 13%, transparent)` }}>
                   <feature.icon size={14} style={{ color: feature.color }} />
                 </div>
                 <span className="font-semibold text-sm" style={{ color: "var(--text-primary)" }}>{feature.preview.header}</span>
@@ -190,7 +190,7 @@ export default function Features() {
                     >
                       <div className="flex items-center gap-3">
                         {row.time && (
-                          <span className="text-xs font-mono px-2 py-0.5 rounded-md" style={{ background: `${feature.color}15`, color: feature.color }}>
+                          <span className="text-xs font-mono px-2 py-0.5 rounded-md" style={{ background: `color-mix(in srgb, ${feature.color} 8%, transparent)`, color: feature.color }}>
                             {row.time}
                           </span>
                         )}

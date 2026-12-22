@@ -1,8 +1,7 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import {
   Search,
-  BookOpen,
   Code2,
   Plug,
   Database,
@@ -41,35 +40,35 @@ const quickStart = [
     label: "Getting Started",
     desc: "Up and running in 5 minutes",
     badge: "5 min",
-    color: "#7c3aed",
+    color: "#6d4fd1",
   },
   {
     icon: Code2,
     label: "API Reference",
     desc: "Full REST & GraphQL API docs",
     badge: "Reference",
-    color: "#14b8a6",
+    color: "#0d9488",
   },
   {
     icon: Plug,
     label: "Integrations Guide",
     desc: "Connect your existing tools",
     badge: "Guide",
-    color: "#10b981",
+    color: "#0d9488",
   },
   {
     icon: Database,
     label: "Data Import",
     desc: "Migrate from your current system",
     badge: "Migration",
-    color: "#f59e0b",
+    color: "#b7791f",
   },
 ];
 
 const categories = [
   {
     title: "Core Platform",
-    color: "#7c3aed",
+    color: "#6d4fd1",
     items: [
       { icon: LayoutDashboard, label: "Dashboard Overview" },
       { icon: Users,           label: "User Management" },
@@ -79,7 +78,7 @@ const categories = [
   },
   {
     title: "Resident Management",
-    color: "#14b8a6",
+    color: "#0d9488",
     items: [
       { icon: UserCircle,    label: "Resident Profiles" },
       { icon: ClipboardList, label: "Care Plans" },
@@ -90,7 +89,7 @@ const categories = [
   },
   {
     title: "Staff & HR",
-    color: "#10b981",
+    color: "#0d9488",
     items: [
       { icon: UserCheck,     label: "Staff Profiles" },
       { icon: Calendar,      label: "Rota Management" },
@@ -100,7 +99,7 @@ const categories = [
   },
   {
     title: "Compliance",
-    color: "#f59e0b",
+    color: "#b7791f",
     items: [
       { icon: ShieldCheck,    label: "CQC Readiness" },
       { icon: FileSearch,     label: "Audit Trail" },
@@ -110,7 +109,7 @@ const categories = [
   },
   {
     title: "Finance",
-    color: "#ec4899",
+    color: "#f2694b",
     items: [
       { icon: CreditCard, label: "Billing & Invoicing" },
       { icon: Landmark,   label: "Funding Sources" },
@@ -119,7 +118,7 @@ const categories = [
   },
   {
     title: "Technical",
-    color: "#06b6d4",
+    color: "#0f766e",
     items: [
       { icon: Terminal,    label: "API Reference" },
       { icon: Webhook,     label: "Webhooks" },
@@ -132,56 +131,39 @@ const categories = [
 
 export default function DocsPage() {
   return (
-    <main id="main-content" style={{ background: "#050914", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
       {/* Hero */}
-      <section className="pt-32 pb-20 relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,58,237,0.18), transparent)",
-          }}
-        />
-        <div className="dot-grid absolute inset-0 opacity-30 pointer-events-none" />
+      <PageHero
+        eyebrow="Documentation"
+        title={<>Cura{" "}<em className="italic" style={{ color: "var(--teal)" }}>Documentation</em></>}
+        lead={<>Everything you need to get the most out of Cura. Guides, API references, and in-depth articles for every feature.</>}
+        align="center"
+      />
+
+      <section className="pt-2 pb-20 relative overflow-hidden">
 
         <div className="max-w-4xl mx-auto px-6 text-center relative">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-purple-300 mb-6"
-            style={{ border: "1px solid rgba(124,58,237,0.35)", background: "rgba(124,58,237,0.1)" }}
-          >
-            <BookOpen size={12} />
-            Documentation
-          </div>
-
-          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-            Cura{" "}
-            <span className="gradient-text">Documentation</span>
-          </h1>
-          <p className="text-gray-400 text-xl mb-10 max-w-2xl mx-auto">
-            Everything you need to get the most out of Cura. Guides, API references, and in-depth
-            articles for every feature.
-          </p>
+          
 
           {/* Search bar */}
           <div className="relative max-w-2xl mx-auto">
             <Search
               size={20}
-              className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+              className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--ink-2)] pointer-events-none"
             />
             <input
               type="text"
               placeholder="Search documentation…"
-              className="w-full pl-14 pr-6 py-4 rounded-2xl text-white placeholder-gray-500 text-lg outline-none focus:ring-2 focus:ring-purple-500/50 transition-all"
+              className="w-full pl-14 pr-6 py-4 rounded-2xl text-[var(--navy)] placeholder:text-[var(--ink-3)] text-lg outline-none focus:ring-2 focus:ring-[var(--teal)]/30 transition-all"
               style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
+                background: "#ffffff",
+                border: "1px solid var(--line)",
               }}
             />
             <kbd
-              className="absolute right-5 top-1/2 -translate-y-1/2 text-xs text-gray-600 px-2 py-1 rounded"
-              style={{ border: "1px solid rgba(255,255,255,0.08)" }}
+              className="absolute right-5 top-1/2 -translate-y-1/2 text-xs text-[var(--ink-3)] px-2 py-1 rounded"
+              style={{ border: "1px solid var(--line)" }}
             >
               ⌘K
             </kbd>
@@ -191,7 +173,7 @@ export default function DocsPage() {
 
       {/* Quick start */}
       <section className="pb-20 max-w-7xl mx-auto px-6">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-6">
+        <h2 className="text-sm font-semibold uppercase tracking-widest text-[var(--ink-2)] mb-6">
           Quick Start
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -200,7 +182,7 @@ export default function DocsPage() {
               key={label}
               href={label === "API Reference" ? "/docs/api" : "/help"}
               className="glass glass-hover rounded-2xl p-6 group cursor-pointer"
-              style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ border: "1px solid var(--line)" }}
             >
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
@@ -209,7 +191,7 @@ export default function DocsPage() {
                 <Icon size={20} style={{ color }} />
               </div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-white font-semibold text-sm">{label}</span>
+                <span className="text-[var(--navy)] font-semibold text-sm">{label}</span>
                 <span
                   className="text-xs px-2 py-0.5 rounded-full"
                   style={{ background: `${color}22`, color }}
@@ -217,7 +199,7 @@ export default function DocsPage() {
                   {badge}
                 </span>
               </div>
-              <p className="text-gray-500 text-xs leading-relaxed">{desc}</p>
+              <p className="text-[var(--ink-2)] text-xs leading-relaxed">{desc}</p>
               <div className="mt-4 flex items-center gap-1 text-xs" style={{ color }}>
                 Read guide <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
               </div>
@@ -228,7 +210,7 @@ export default function DocsPage() {
 
       {/* Categories */}
       <section className="pb-24 max-w-7xl mx-auto px-6">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-6">
+        <h2 className="text-sm font-semibold uppercase tracking-widest text-[var(--ink-2)] mb-6">
           Browse by Category
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -236,21 +218,21 @@ export default function DocsPage() {
             <div
               key={title}
               className="glass rounded-2xl p-6"
-              style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ border: "1px solid var(--line)" }}
             >
               <div className="flex items-center gap-3 mb-5">
                 <div
                   className="w-2 h-2 rounded-full"
                   style={{ background: color, boxShadow: `0 0 8px ${color}` }}
                 />
-                <h3 className="text-white font-semibold">{title}</h3>
+                <h3 className="text-[var(--navy)] font-semibold">{title}</h3>
               </div>
               <ul className="space-y-1">
                 {items.map(({ icon: Icon, label }) => (
                   <li key={label}>
                     <a
                       href={label === "API Reference" || label === "Webhooks" ? "/docs/api" : "/help"}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all group"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[var(--ink-2)] hover:text-[var(--teal)] hover:bg-white/5 transition-all group"
                     >
                       <Icon size={15} style={{ color }} className="shrink-0" />
                       <span className="text-sm">{label}</span>
@@ -272,26 +254,19 @@ export default function DocsPage() {
       <section className="pb-24 max-w-7xl mx-auto px-6">
         <div
           className="glass rounded-3xl p-10 text-center relative overflow-hidden"
-          style={{ border: "1px solid rgba(124,58,237,0.25)" }}
+          style={{ border: "1px solid rgba(109, 79, 209,0.25)" }}
         >
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(ellipse 60% 80% at 50% 100%, rgba(124,58,237,0.1), transparent)",
-            }}
-          />
           <div className="relative">
-            <h3 className="text-2xl font-bold text-white mb-3">
+            <h3 className="text-2xl font-bold text-[var(--navy)] mb-3">
               Can&apos;t find what you&apos;re looking for?
             </h3>
-            <p className="text-gray-400 mb-6 max-w-md mx-auto">
+            <p className="text-[var(--ink-2)] mb-6 max-w-md mx-auto">
               Our support team is on hand to help with any questions not covered in the docs.
             </p>
             <a
               href="/contact"
               className="inline-flex items-center gap-2 px-8 py-3 rounded-full text-white font-semibold glow-button"
-              style={{ background: "linear-gradient(135deg, #7c3aed, #14b8a6)" }}
+              style={{ background: "var(--navy)" }}
             >
               Contact Support
               <ArrowRight size={16} />
@@ -300,7 +275,6 @@ export default function DocsPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

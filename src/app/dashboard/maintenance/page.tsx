@@ -12,8 +12,8 @@ interface MaintenanceIssue {
   resolved_at: string|null; resolution_notes: string; created_at: string; updated_at: string;
 }
 
-const PRIORITY = { urgent: { label:"Urgent", color:"var(--c-red)", bg:"rgba(239,68,68,0.12)" }, high: { label:"High", color:"var(--c-orange)", bg:"rgba(251,146,60,0.12)" }, medium: { label:"Medium", color:"var(--c-amber)", bg:"rgba(250,204,21,0.12)" }, low: { label:"Low", color:"var(--c-green)", bg:"rgba(52,211,153,0.12)" } } as const;
-const STATUS = { open: { label:"Open", color:"var(--c-red)", bg:"rgba(239,68,68,0.12)" }, in_progress: { label:"In Progress", color:"var(--c-teal2)", bg:"rgba(45, 212, 191,0.12)" }, resolved: { label:"Resolved", color:"var(--c-green)", bg:"rgba(52,211,153,0.12)" }, closed: { label:"Closed", color:"#6b7280", bg:"rgba(107,114,128,0.1)" } } as const;
+const PRIORITY = { urgent: { label:"Urgent", color:"var(--c-red)", bg:"rgba(239,68,68,0.12)" }, high: { label:"High", color:"var(--c-orange)", bg:"rgba(251,146,60,0.12)" }, medium: { label:"Medium", color:"var(--c-amber)", bg:"rgba(250,204,21,0.12)" }, low: { label:"Low", color:"var(--c-green)", bg:"rgba(92, 201, 181,0.12)" } } as const;
+const STATUS = { open: { label:"Open", color:"var(--c-red)", bg:"rgba(239,68,68,0.12)" }, in_progress: { label:"In Progress", color:"var(--c-teal2)", bg:"rgba(92, 201, 181,0.12)" }, resolved: { label:"Resolved", color:"var(--c-green)", bg:"rgba(92, 201, 181,0.12)" }, closed: { label:"Closed", color:"var(--text-muted)", bg:"rgba(110, 113, 137,0.1)" } } as const;
 const CATEGORIES = ["electrical","plumbing","heating","equipment","safety","cleaning","other"];
 
 export default function MaintenancePage() {
@@ -96,7 +96,7 @@ export default function MaintenancePage() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[{ label:"Open Issues", value:open, color:"var(--c-red)" }, { label:"Urgent", value:urgent, color:"#ef4444" }, { label:"In Progress", value:inProgress, color:"var(--c-teal2)" }, { label:"Resolved This Week", value:resolvedWeek, color:"var(--c-green)" }].map(({ label, value, color }) => (
+        {[{ label:"Open Issues", value:open, color:"var(--c-red)" }, { label:"Urgent", value:urgent, color:"var(--c-red)" }, { label:"In Progress", value:inProgress, color:"var(--c-teal2)" }, { label:"Resolved This Week", value:resolvedWeek, color:"var(--c-green)" }].map(({ label, value, color }) => (
           <div key={label} className="rounded-2xl p-4 text-center" style={{ background: "var(--bg-card)", border: "1px solid var(--bg-card-hover)" }}>
             <div className="text-2xl font-bold" style={{ color }}>{value}</div>
             <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>{label}</div>

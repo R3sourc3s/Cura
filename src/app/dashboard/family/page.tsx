@@ -56,21 +56,21 @@ const REL_LABEL: Record<string, string> = {
 };
 
 const REL_COLOR: Record<string, { color: string; bg: string }> = {
-  spouse:        { color: "#f472b6", bg: "rgba(244,114,182,0.12)" },
-  child:         { color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)" },
-  sibling:       { color: "var(--c-teal2)", bg: "rgba(45,212,191,0.12)" },
+  spouse:        { color: "var(--c-orange)", bg: "rgba(242, 105, 75,0.12)" },
+  child:         { color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
+  sibling:       { color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
   parent:        { color: "var(--c-teal)", bg: "rgba(167,139,250,0.12)" },
   grandchild:    { color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)" },
   legal_guardian:{ color: "var(--c-red)", bg: "rgba(248,113,113,0.12)" },
-  friend:        { color: "#94a3b8", bg: "rgba(148,163,184,0.12)" },
-  other:         { color: "#94a3b8", bg: "rgba(148,163,184,0.12)" },
+  friend:        { color: "var(--text-muted)", bg: "rgba(148,163,184,0.12)" },
+  other:         { color: "var(--text-muted)", bg: "rgba(148,163,184,0.12)" },
 };
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
   unread:   { label: "Unread",   color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" },
-  read:     { label: "Read",     color: "#94a3b8", bg: "rgba(148,163,184,0.10)" },
-  replied:  { label: "Replied",  color: "var(--c-green)", bg: "rgba(52,211,153,0.12)" },
-  archived: { label: "Archived", color: "#475569", bg: "rgba(71,85,105,0.12)" },
+  read:     { label: "Read",     color: "var(--text-muted)", bg: "rgba(148,163,184,0.10)" },
+  replied:  { label: "Replied",  color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)" },
+  archived: { label: "Archived", color: "var(--text-secondary)", bg: "rgba(71,85,105,0.12)" },
 };
 
 /* ─── Helpers ────────────────────────────────────────────────── */
@@ -78,7 +78,7 @@ function fieldStyle() {
   return {
     background: "rgba(var(--fg-rgb),0.05)",
     border: "1px solid rgba(var(--fg-rgb),0.1)",
-    color: "rgba(var(--fg-rgb),0.8)",
+    color: "var(--text-primary)",
   } as React.CSSProperties;
 }
 
@@ -274,8 +274,8 @@ export default function FamilyPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center"
-            style={{ background: "rgba(244,114,182,0.12)", border: "1px solid rgba(244,114,182,0.2)" }}>
-            <Heart size={16} style={{ color: "#f472b6" }} />
+            style={{ background: "rgba(242, 105, 75,0.12)", border: "1px solid rgba(242, 105, 75,0.2)" }}>
+            <Heart size={16} style={{ color: "var(--c-orange)" }} />
           </div>
           <div>
             <h1 className="text-lg font-bold text-white">Family Portal</h1>
@@ -294,7 +294,7 @@ export default function FamilyPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: "Family Members", value: totalMembers, color: "#f472b6", icon: Users },
+          { label: "Family Members", value: totalMembers, color: "var(--c-orange)", icon: Users },
           { label: "Primary Contacts", value: primaryContacts, color: "var(--c-green)", icon: Star },
           { label: "Unread Messages", value: unreadMessages, color: "var(--c-amber)", icon: MessageSquare },
           { label: "Has Portal Access", value: portalAccess, color: "var(--c-teal2)", icon: Key },
@@ -355,7 +355,7 @@ export default function FamilyPage() {
                       const rel = REL_COLOR[member.relationship] ?? REL_COLOR.other;
                       return (
                         <div key={member.id} className="rounded-2xl p-4"
-                          style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+                          style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                           <div className="flex items-start justify-between gap-2 mb-2">
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
@@ -385,7 +385,7 @@ export default function FamilyPage() {
                                 )}
                                 {member.portal_access && (
                                   <span className="text-xs px-2 py-0.5 rounded-full font-medium"
-                                    style={{ background: "rgba(45, 212, 191,0.12)", color: "var(--c-teal2)" }}>
+                                    style={{ background: "rgba(92, 201, 181,0.12)", color: "var(--c-teal2)" }}>
                                     Portal
                                   </span>
                                 )}
@@ -394,13 +394,13 @@ export default function FamilyPage() {
                           </div>
                           <div className="space-y-1 mt-2">
                             {member.phone && (
-                              <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>
+                              <div className="flex items-center gap-2 text-xs" style={{ color: "var(--text-muted)" }}>
                                 <Phone size={11} style={{ flexShrink: 0 }} />
                                 <span className="truncate">{member.phone}</span>
                               </div>
                             )}
                             {member.email && (
-                              <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>
+                              <div className="flex items-center gap-2 text-xs" style={{ color: "var(--text-muted)" }}>
                                 <Mail size={11} style={{ flexShrink: 0 }} />
                                 <span className="truncate">{member.email}</span>
                               </div>
@@ -408,7 +408,7 @@ export default function FamilyPage() {
                           </div>
                           {member.notes && (
                             <p className="text-xs mt-2 leading-relaxed"
-                              style={{ color: "rgba(var(--fg-rgb),0.35)" }}>
+                              style={{ color: "var(--text-muted)" }}>
                               {member.notes}
                             </p>
                           )}
@@ -447,21 +447,21 @@ export default function FamilyPage() {
             ].map((f, i) => (
               <div key={i} className="relative">
                 <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2"
-                  style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+                  style={{ color: "var(--text-muted)" }} />
                 <select value={f.value} onChange={e => f.set(e.target.value)}
                   className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-                  style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}>
+                  style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                   {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
                 <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-                  style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+                  style={{ color: "var(--text-muted)" }} />
               </div>
             ))}
           </div>
 
           {loadingMessages ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+              <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
             </div>
           ) : filteredMessages.length === 0 ? (
             <EmptyState icon={MessageSquare} title="No messages found"
@@ -490,7 +490,7 @@ export default function FamilyPage() {
                           {/* direction badge */}
                           <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium"
                             style={isInbound
-                              ? { background: "rgba(45, 212, 191,0.12)", color: "var(--c-teal2)" }
+                              ? { background: "rgba(92, 201, 181,0.12)", color: "var(--c-teal2)" }
                               : { background: "rgba(167,139,250,0.12)", color: "var(--c-teal)" }}>
                             {isInbound
                               ? <ArrowDownLeft size={10} />
@@ -504,27 +504,27 @@ export default function FamilyPage() {
                           </span>
                         </div>
                         <p className="text-sm font-semibold text-white truncate">{msg.subject}</p>
-                        <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "rgba(var(--fg-rgb),0.45)" }}>
+                        <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "var(--text-muted)" }}>
                           {msg.body}
                         </p>
                         <div className="flex items-center gap-3 mt-1.5 flex-wrap">
-                          <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                          <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                             {msg.resident_name ?? `Resident #${msg.resident}`}
                           </span>
                           {msg.family_member_name && (
-                            <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>
+                            <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                               {msg.family_member_name}
                             </span>
                           )}
                           {msg.sent_by_name && (
-                            <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>
+                            <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                               {msg.sent_by_name}
                             </span>
                           )}
                         </div>
                       </div>
                       <div className="text-right flex-shrink-0">
-                        <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>{timeAgo(msg.sent_at)}</div>
+                        <div className="text-xs" style={{ color: "var(--text-muted)" }}>{timeAgo(msg.sent_at)}</div>
                       </div>
                     </div>
                   </div>
@@ -544,14 +544,14 @@ export default function FamilyPage() {
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Family Member</h3>
               <button onClick={() => { setShowMemberModal(false); setMemberForm(blankMemberForm); }}
-                style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               {/* Resident */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Resident *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Resident *</label>
                 <select value={memberForm.resident}
                   onChange={e => setMemberForm(f => ({ ...f, resident: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()}>
@@ -562,13 +562,13 @@ export default function FamilyPage() {
               {/* Name row */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>First Name *</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>First Name *</label>
                   <input type="text" placeholder="First name" value={memberForm.first_name}
                     onChange={e => setMemberForm(f => ({ ...f, first_name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
                 </div>
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Last Name *</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Last Name *</label>
                   <input type="text" placeholder="Last name" value={memberForm.last_name}
                     onChange={e => setMemberForm(f => ({ ...f, last_name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
@@ -576,7 +576,7 @@ export default function FamilyPage() {
               </div>
               {/* Relationship */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Relationship</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Relationship</label>
                 <select value={memberForm.relationship}
                   onChange={e => setMemberForm(f => ({ ...f, relationship: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()}>
@@ -586,13 +586,13 @@ export default function FamilyPage() {
               {/* Contact */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Phone</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Phone</label>
                   <input type="tel" placeholder="+44…" value={memberForm.phone}
                     onChange={e => setMemberForm(f => ({ ...f, phone: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
                 </div>
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Email</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Email</label>
                   <input type="email" placeholder="email@example.com" value={memberForm.email}
                     onChange={e => setMemberForm(f => ({ ...f, email: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
@@ -611,13 +611,13 @@ export default function FamilyPage() {
                       checked={memberForm[key as keyof typeof memberForm] as boolean}
                       onChange={e => setMemberForm(f => ({ ...f, [key]: e.target.checked }))}
                       className="rounded accent-purple-500" />
-                    <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.6)" }}>{label}</span>
+                    <span className="text-xs" style={{ color: "var(--text-secondary)" }}>{label}</span>
                   </label>
                 ))}
               </div>
               {/* Notes */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Notes</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Notes</label>
                 <textarea rows={3} placeholder="Any additional notes…" value={memberForm.notes}
                   onChange={e => setMemberForm(f => ({ ...f, notes: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={fieldStyle()} />
@@ -626,7 +626,7 @@ export default function FamilyPage() {
             <div className="flex gap-3 mt-5">
               <button onClick={() => { setShowMemberModal(false); setMemberForm(blankMemberForm); }}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
                 Cancel
               </button>
               <button onClick={handleSaveMember}
@@ -649,14 +649,14 @@ export default function FamilyPage() {
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">New Message to Family</h3>
               <button onClick={() => { setShowMessageModal(false); setMessageForm(blankMessageForm); }}
-                style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               {/* Resident */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Resident *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Resident *</label>
                 <select value={messageForm.resident}
                   onChange={e => setMessageForm(f => ({ ...f, resident: e.target.value, family_member: "" }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()}>
@@ -666,7 +666,7 @@ export default function FamilyPage() {
               </div>
               {/* Family Member (optional) */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Family Member (optional)</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Family Member (optional)</label>
                 <select value={messageForm.family_member}
                   onChange={e => setMessageForm(f => ({ ...f, family_member: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()}
@@ -679,14 +679,14 @@ export default function FamilyPage() {
               </div>
               {/* Subject */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Subject *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Subject *</label>
                 <input type="text" placeholder="Message subject…" value={messageForm.subject}
                   onChange={e => setMessageForm(f => ({ ...f, subject: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={fieldStyle()} />
               </div>
               {/* Body */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Message *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Message *</label>
                 <textarea rows={5} placeholder="Write your message…" value={messageForm.body}
                   onChange={e => setMessageForm(f => ({ ...f, body: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={fieldStyle()} />
@@ -695,7 +695,7 @@ export default function FamilyPage() {
             <div className="flex gap-3 mt-5">
               <button onClick={() => { setShowMessageModal(false); setMessageForm(blankMessageForm); }}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
                 Cancel
               </button>
               <button onClick={handleSaveMessage}

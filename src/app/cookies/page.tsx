@@ -1,5 +1,5 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 
 const cookieTable = [
   { name: "session_id", purpose: "Maintains your authenticated session", duration: "Session", type: "Essential" },
@@ -13,22 +13,25 @@ const cookieTable = [
 
 const typeColor: Record<string, string> = {
   Essential: "#0d9488",
-  Functional: "#10b981",
-  Analytics: "#10b981",
+  Functional: "#0d9488",
+  Analytics: "#0d9488",
   Marketing: "var(--text-muted)",
 };
 
 export default function CookiePolicyPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-20 px-6">
+      <PageHero
+        eyebrow="Legal"
+        title={<>Cookie Policy</>}
+        meta={<>Last updated: May 2025 &nbsp;·&nbsp; Cura Ltd, registered in England &amp; Wales (Company No. 14XXXXXX)</>}
+      />
+
+      <section className="pt-2 pb-20 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="mb-12">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>Legal</p>
-            <h1 className="lp-serif text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>Cookie Policy</h1>
-            <p className="text-sm" style={{ color: "var(--text-muted)" }}>Last updated: May 2025 &nbsp;·&nbsp; Cura Ltd, registered in England &amp; Wales (Company No. 14XXXXXX)</p>
+            
           </div>
 
           <div className="space-y-10 leading-relaxed" style={{ color: "var(--text-muted)" }}>
@@ -62,12 +65,12 @@ export default function CookiePolicyPage() {
                   },
                   {
                     type: "Functional",
-                    color: "#10b981",
+                    color: "#0d9488",
                     desc: "These cookies enable enhanced functionality and personalisation. They remember choices you make (such as your theme preference) to provide a better experience. Disabling these may affect some features.",
                   },
                   {
                     type: "Analytics",
-                    color: "#10b981",
+                    color: "#0d9488",
                     desc: "We use Google Analytics 4 to understand how visitors use our website and platform dashboard. The data collected is aggregated and anonymised. You can opt out of analytics cookies via your browser settings or the Google Analytics Opt-out Add-on.",
                   },
                   {
@@ -148,7 +151,6 @@ export default function CookiePolicyPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

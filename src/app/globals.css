@@ -2,93 +2,90 @@
 
 :root,
 [data-theme="light"] {
-  --background: #f1f5f4;
-  --foreground: #1e293b;
+  /* App light theme: clean neutral canvas, white cards, one teal accent.
+     (The marketing site keeps its own cream palette in landing.css.) */
+  --background: #f4f5f7;
+  --foreground: #17192b;
 
-  /* Backgrounds — softened: dimmer canvas, off-white cards to cut glare */
-  --bg-primary:    #f1f5f4;
-  --bg-secondary:  #e8eeec;
-  --bg-elevated:   #fbfcfc;
-  --bg-card:       #fbfcfc;
-  --bg-card-hover: rgba(13, 148, 136,0.05);
-  --input-bg:      #eef2f1;
+  --bg-primary:    #f4f5f7;
+  --bg-secondary:  #eef0f3;
+  --bg-elevated:   #ffffff;
+  --bg-card:       #ffffff;
+  --bg-card-hover: #fafbfc;
+  --input-bg:      #ffffff;
 
-  /* Borders — soft, low-contrast */
-  --border:        #e3e9e7;
-  --border-strong: #cdd6d3;
+  --border:        #e2e5ea;
+  --border-strong: #cdd2da;
 
-  /* Text — softened from near-black to reduce eye strain */
-  --text-primary:   #1e293b;
-  --text-secondary: #475569;
-  --text-muted:     #6b7684;
+  --text-primary:   #17192b;
+  --text-secondary: #464a59;
+  --text-muted:     #6b7080;
 
-  /* Foreground RGB for rgba(var(--fg-rgb), α) — dark-first UI flips to slate here */
-  --fg-rgb: 15, 23, 42;
+  --fg-rgb: 23, 25, 43;
 
-  /* Semantic accent TEXT/icon colours — darker in light mode for contrast on tinted pills */
   --c-teal:   #0f766e;
-  --c-teal2:  #0d9488;
-  --c-red:    #dc2626;
-  --c-green:  #047857;
-  --c-amber:  #b45309;
+  --c-teal2:  #0f857a;
+  --c-red:    #c42b2b;
+  --c-green:  #15803d;
+  --c-amber:  #a85b06;
   --c-orange: #c2410c;
-  --c-violet: #7c3aed;
+  --c-violet: #5b3fc4;
 
-  /* Shell */
-  --sidebar-bg:    #134e4a;
-  --header-bg:     #fbfcfc;
+  --sidebar-bg:    #ffffff;
+  --header-bg:     #ffffff;
 
-  /* Shadows — gentler in light mode */
-  --shadow-sm:  0 1px 2px rgba(15,23,42,0.05), 0 1px 3px rgba(15,23,42,0.04);
-  --shadow-md:  0 2px 8px rgba(15,23,42,0.06),  0 2px 4px rgba(15,23,42,0.04);
-  --shadow-lg:  0 12px 32px rgba(15,23,42,0.09);
+  --btn-primary-bg:    #0f766e;
+  --btn-primary-hover: #0b5e57;
+  --btn-primary-fg:    #ffffff;
 
-  --scrollbar-track: #f6f8f7;
+  --shadow-sm:  0 1px 2px rgba(16,24,40,0.05), 0 1px 3px rgba(16,24,40,0.04);
+  --shadow-md:  0 4px 12px -2px rgba(16,24,40,0.08), 0 2px 4px -2px rgba(16,24,40,0.05);
+  --shadow-lg:  0 24px 48px -24px rgba(23,25,43,0.28);
+
+  --scrollbar-track: #f4f5f7;
 }
 
 [data-theme="dark"] {
-  --background: #0d1117;
-  --foreground: #e6edf3;
+  /* App dark theme: neutral charcoal, soft off-white text, teal accent */
+  --background: #121315;
+  --foreground: #ededed;
 
-  /* Backgrounds */
-  --bg-primary:    #0d1117;
-  --bg-secondary:  #161b22;
-  --bg-elevated:   #1c2128;
-  --bg-card:       #161b22;
-  --bg-card-hover: rgba(16, 185, 129,0.04);
-  --input-bg:      rgba(255,255,255,0.06);
+  --bg-primary:    #121315;
+  --bg-secondary:  #18191c;
+  --bg-elevated:   #222327;
+  --bg-card:       #1a1b1e;
+  --bg-card-hover: rgba(255, 255, 255, 0.03);
+  --input-bg:      rgba(255,255,255,0.05);
 
-  /* Borders */
-  --border:        #21262d;
-  --border-strong: #30363d;
+  --border:        #2a2b30;
+  --border-strong: #3a3b42;
 
-  /* Text */
-  --text-primary:   #e6edf3;
-  --text-secondary: #8b949e;
-  --text-muted:     #6e7681;
+  --text-primary:   #ededed;
+  --text-secondary: #a9abb3;
+  --text-muted:     #80838d;
 
-  /* Foreground RGB for rgba(var(--fg-rgb), α) — white in dark mode */
-  --fg-rgb: 255, 255, 255;
+  --fg-rgb: 237, 237, 237;
 
-  /* Semantic accent TEXT/icon colours — light tints for dark backgrounds */
-  --c-teal:   #5eead4;
-  --c-teal2:  #2dd4bf;
-  --c-red:    #f87171;
-  --c-green:  #34d399;
-  --c-amber:  #fbbf24;
-  --c-orange: #fb923c;
-  --c-violet: #a78bfa;
+  --c-teal:   #5cc9b5;
+  --c-teal2:  #3fb8a3;
+  --c-red:    #f08a7a;
+  --c-green:  #7cc79a;
+  --c-amber:  #e8b65a;
+  --c-orange: #f0937a;
+  --c-violet: #b8a6f0;
 
-  /* Shell */
-  --sidebar-bg:    #010409;
-  --header-bg:     #0d1117;
+  --sidebar-bg:    #16171a;
+  --header-bg:     #121315;
 
-  /* Shadows */
-  --shadow-sm:  0 1px 4px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
-  --shadow-md:  0 4px 24px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
-  --shadow-lg:  0 20px 60px rgba(0,0,0,0.8);
+  --btn-primary-bg:    #0f766e;
+  --btn-primary-hover: #13897f;
+  --btn-primary-fg:    #ffffff;
 
-  --scrollbar-track: #0d1117;
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md:  0 8px 24px -12px rgba(0,0,0,0.6);
+  --shadow-lg:  0 24px 48px -20px rgba(0,0,0,0.7);
+
+  --scrollbar-track: #121315;
 }
 
 @theme inline {
@@ -107,7 +104,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   overflow-x: hidden;
 }
 
@@ -133,8 +130,8 @@ body {
 }
 
 .glass-hover:hover {
-  box-shadow: 0 0 0 1px rgba(16, 185, 129,0.2), 0 8px 32px rgba(0,0,0,0.4);
-  border-color: rgba(16, 185, 129,0.25);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
   transform: translateY(-2px);
 }
 
@@ -179,7 +176,7 @@ body {
 }
 
 .animated-gradient {
-  background: linear-gradient(-45deg, #0f2e2b, #0d9488, #0c332f, #0f766e, #08201e);
+  background: linear-gradient(-45deg, #15193f, #232a5c, #15193f, #0f766e, #15193f);
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
 }
@@ -219,21 +216,22 @@ body {
    Scoped to the dashboard so marketing pages can keep white text on dark sections.
    Elements marked [data-dark-surface] (e.g. the sidebar) stay dark in both themes, so they're exempt. */
 [data-theme="light"] .dashboard-scope :where(h1, h2, h3, h4, h5, h6).text-white:not([data-dark-surface] *),
-[data-theme="light"] .dashboard-scope :where(div, span, p, td, li).text-white:not([data-dark-surface] *) {
+[data-theme="light"] .dashboard-scope :where(div, span, p, td, th, li, label, strong, b, small, dt, dd, input, select, textarea).text-white:not([data-dark-surface] *),
+[data-theme="light"] .family-scope :where(h1, h2, h3, h4, div, span, p, td, th, li, label, strong, input, select, textarea).text-white {
   color: var(--text-primary) !important;
 }
 
 /* Stat card hover — colour injected via JS is not possible in Server Components */
 .stat-card:hover {
-  border-color: rgba(16, 185, 129,0.3) !important;
-  box-shadow: 0 0 0 1px rgba(16, 185, 129,0.15), 0 8px 32px rgba(0,0,0,0.3) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--shadow-md) !important;
   transform: translateY(-1px);
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar        { width: 6px; }
 ::-webkit-scrollbar-track  { background: var(--scrollbar-track); }
-::-webkit-scrollbar-thumb  { background: rgba(13, 148, 136, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb  { background: rgba(var(--fg-rgb), 0.2); border-radius: 3px; }
 
 /* ── Accessibility: visible keyboard focus (WCAG 2.4.7) ──────────
    Many components apply Tailwind's `outline-none` to interactive elements.
@@ -282,6 +280,8 @@ body {
 /* Serif heading utility */
 .lp-serif {
   font-family: var(--font-lora), Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
 /* Footer links — theme-aware, teal on hover */
@@ -293,11 +293,21 @@ body {
   color: var(--c-teal);
 }
 
-/* Dashboard sidebar — always a dark surface, so colours are fixed rather than themed */
-.sidebar-link { color: rgba(255,255,255,0.68); }
-.sidebar-link .sidebar-link-icon { color: rgba(255,255,255,0.45); }
-.sidebar-link:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.9); }
-.sidebar-link[data-active="true"] { background: rgba(16,185,129,0.14); color: #5eead4; }
-.sidebar-link[data-active="true"] .sidebar-link-icon { color: #2dd4bf; }
-.sidebar-section { color: rgba(255,255,255,0.45); }
-.sidebar-section:hover { color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.04); }
+/* Dashboard sidebar — follows the theme (light panel in light mode, charcoal in dark) */
+.sidebar-link { color: var(--text-secondary); }
+.sidebar-link .sidebar-link-icon { color: var(--text-muted); }
+.sidebar-link:hover { background: rgba(var(--fg-rgb), 0.045); color: var(--text-primary); }
+.sidebar-link[data-active="true"] { background: rgba(13, 148, 136, 0.10); color: var(--c-teal); }
+.sidebar-link[data-active="true"] .sidebar-link-icon { color: var(--c-teal); }
+.sidebar-section { color: var(--text-muted); }
+.sidebar-section:hover { color: var(--text-secondary); background: rgba(var(--fg-rgb), 0.03); }
+
+/* ── App type: page titles use the editorial serif, like the marketing site ── */
+.dashboard-scope main h1,
+.family-scope h1 {
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}

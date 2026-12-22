@@ -103,7 +103,7 @@ export default function Pricing() {
             >
               {p.tag && (
                 <span className="text-xs font-bold px-3 py-1 rounded-full self-start mb-4"
-                  style={{ background: "rgba(16, 185, 129,0.2)", color: "#10b981" }}>
+                  style={{ background: "rgba(13, 148, 136,0.2)", color: "var(--c-teal)" }}>
                   {p.tag}
                 </span>
               )}
@@ -119,7 +119,7 @@ export default function Pricing() {
                 {p.features.map((f, j) => (
                   <li key={j} className="flex items-start gap-3 text-sm"
                     style={{ color: p.highlight ? "rgba(255,255,255,0.85)" : "var(--text-secondary)" }}>
-                    <Check size={14} style={{ color: p.highlight ? "#10b981" : "#0d9488", marginTop: "2px", flexShrink: 0 }} />
+                    <Check size={14} style={{ color: p.highlight ? "var(--c-teal)" : "var(--c-teal)", marginTop: "2px", flexShrink: 0 }} />
                     {f}
                   </li>
                 ))}
@@ -129,7 +129,7 @@ export default function Pricing() {
                 href={p.ctaHref}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold transition-opacity"
                 style={p.highlight
-                  ? { background: "#ffffff", color: "#0d9488" }
+                  ? { background: "#ffffff", color: "var(--c-teal)" }
                   : { background: "#0d9488", color: "#ffffff" }}
               >
                 {p.cta} <ArrowRight size={13} />

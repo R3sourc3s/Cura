@@ -1,5 +1,5 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import {
   ShieldCheck,
   FileDown,
@@ -10,7 +10,6 @@ import {
   Users,
   Heart,
   BarChart3,
-  Award,
   FileText,
   BookOpen,
   MessageSquare,
@@ -32,7 +31,7 @@ const kloes = [
   },
   {
     key: "Effective",
-    color: "#f59e0b",
+    color: "#b7791f",
     icon: BarChart3,
     score: 91,
     desc: "People's care, treatment and support achieves good outcomes and promotes quality of life.",
@@ -45,7 +44,7 @@ const kloes = [
   },
   {
     key: "Caring",
-    color: "#ec4899",
+    color: "#f2694b",
     icon: Heart,
     score: 97,
     desc: "Staff involve and treat people with compassion, kindness and respect.",
@@ -58,7 +57,7 @@ const kloes = [
   },
   {
     key: "Responsive",
-    color: "#14b8a6",
+    color: "#0d9488",
     icon: ClipboardList,
     score: 89,
     desc: "Services meet people's needs and they can access support when needed.",
@@ -71,7 +70,7 @@ const kloes = [
   },
   {
     key: "Well-Led",
-    color: "#7c3aed",
+    color: "#6d4fd1",
     icon: Users,
     score: 93,
     desc: "The leadership, management and governance of the organisation drives improvement.",
@@ -91,7 +90,7 @@ const downloads = [
     desc: "A comprehensive 80-point checklist to run through before every CQC visit.",
     format: "PDF",
     pages: "12 pages",
-    color: "#7c3aed",
+    color: "#6d4fd1",
   },
   {
     icon: FileText,
@@ -99,7 +98,7 @@ const downloads = [
     desc: "Ready-to-fill template for organising your evidence across all five KLOEs.",
     format: "DOCX",
     pages: "24 pages",
-    color: "#14b8a6",
+    color: "#0d9488",
   },
   {
     icon: BookOpen,
@@ -107,7 +106,7 @@ const downloads = [
     desc: "Common CQC inspector questions with guidance on confident, evidence-backed answers.",
     format: "PDF",
     pages: "8 pages",
-    color: "#10b981",
+    color: "#0d9488",
   },
   {
     icon: MessageSquare,
@@ -115,46 +114,27 @@ const downloads = [
     desc: "Simulate a full CQC inspection with scored self-assessment across all domains.",
     format: "PDF",
     pages: "16 pages",
-    color: "#f59e0b",
+    color: "#b7791f",
   },
 ];
 
 export default function CQCToolkitPage() {
   return (
-    <main id="main-content" style={{ background: "#050914", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
       {/* Hero */}
-      <section className="pt-32 pb-20 relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 50% -5%, rgba(124,58,237,0.2), transparent)",
-          }}
-        />
-        <div className="dot-grid absolute inset-0 opacity-25 pointer-events-none" />
+      <PageHero
+        eyebrow="Free Resource"
+        title={<>Your CQC{" "}<em className="italic" style={{ color: "var(--teal)" }}>Inspection Toolkit</em></>}
+        lead={<>Walk into every inspection with confidence.</>}
+        align="center"
+      />
+
+      <section className="pt-2 pb-20 relative overflow-hidden">
 
         <div className="max-w-4xl mx-auto px-6 text-center relative">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-purple-300 mb-6"
-            style={{
-              border: "1px solid rgba(124,58,237,0.35)",
-              background: "rgba(124,58,237,0.1)",
-            }}
-          >
-            <Award size={12} />
-            Free Resource
-          </div>
-
-          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-            Your CQC{" "}
-            <span className="gradient-text">Inspection Toolkit</span>
-          </h1>
-          <p className="text-xl text-gray-400 mb-4 max-w-2xl mx-auto">
-            Walk into every inspection with confidence.
-          </p>
-          <p className="text-gray-500 max-w-xl mx-auto mb-10">
+          
+          <p className="text-[var(--ink-2)] max-w-xl mx-auto mb-10">
             Practical resources, evidence templates, and a real-time compliance dashboard — everything
             a care home manager needs to achieve Outstanding.
           </p>
@@ -163,15 +143,15 @@ export default function CQCToolkitPage() {
             <a
               href="#downloads"
               className="flex items-center gap-2 px-8 py-3.5 rounded-full text-white font-semibold glow-button"
-              style={{ background: "linear-gradient(135deg, #7c3aed, #14b8a6)" }}
+              style={{ background: "var(--navy)" }}
             >
               Download Free Resources
               <FileDown size={16} />
             </a>
             <a
               href="#toolkit"
-              className="flex items-center gap-2 px-8 py-3.5 rounded-full text-gray-300 hover:text-white font-medium transition-colors"
-              style={{ border: "1px solid rgba(255,255,255,0.1)" }}
+              className="flex items-center gap-2 px-8 py-3.5 rounded-full text-[var(--ink-2)] hover:text-[var(--teal)] font-medium transition-colors"
+              style={{ border: "1px solid var(--line)" }}
             >
               See the Dashboard
               <ArrowRight size={16} />
@@ -183,10 +163,10 @@ export default function CQCToolkitPage() {
       {/* 5 KLOEs */}
       <section className="pb-24 max-w-7xl mx-auto px-6" id="toolkit">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-[var(--navy)] mb-4">
             The Five Key Lines of Enquiry
           </h2>
-          <p className="text-gray-400 max-w-xl mx-auto">
+          <p className="text-[var(--ink-2)] max-w-xl mx-auto">
             Cura maps every feature to the CQC framework so you always know where your evidence
             lives.
           </p>
@@ -209,9 +189,9 @@ export default function CQCToolkitPage() {
                     >
                       <Icon size={18} style={{ color }} />
                     </div>
-                    <span className="text-lg font-bold text-white">{key}</span>
+                    <span className="text-lg font-bold text-[var(--navy)]">{key}</span>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed">{desc}</p>
+                  <p className="text-[var(--ink-2)] text-sm leading-relaxed">{desc}</p>
                 </div>
 
                 {/* How Cura helps */}
@@ -224,7 +204,7 @@ export default function CQCToolkitPage() {
                   </p>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
                     {howCura.map((point) => (
-                      <li key={point} className="flex items-start gap-2 text-sm text-gray-400">
+                      <li key={point} className="flex items-start gap-2 text-sm text-[var(--ink-2)]">
                         <CheckCircle2
                           size={14}
                           className="shrink-0 mt-0.5"
@@ -243,11 +223,11 @@ export default function CQCToolkitPage() {
                       {score}
                       <span className="text-lg">%</span>
                     </div>
-                    <div className="text-xs text-gray-500">avg score</div>
+                    <div className="text-xs text-[var(--ink-2)]">avg score</div>
                   </div>
                   <div
                     className="h-1.5 w-20 md:w-full rounded-full overflow-hidden"
-                    style={{ background: "rgba(255,255,255,0.06)" }}
+                    style={{ background: "#ffffff" }}
                   >
                     <div
                       className="h-full rounded-full"
@@ -264,24 +244,24 @@ export default function CQCToolkitPage() {
       {/* Live compliance score preview */}
       <section className="pb-24 max-w-7xl mx-auto px-6">
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold text-white mb-3">Live Compliance Score</h2>
-          <p className="text-gray-400">
+          <h2 className="text-3xl font-bold text-[var(--navy)] mb-3">Live Compliance Score</h2>
+          <p className="text-[var(--ink-2)]">
             Cura surfaces your readiness score in real time — no scrambling the night before inspection.
           </p>
         </div>
 
         <div
           className="glass rounded-3xl p-8 max-w-2xl mx-auto"
-          style={{ border: "1px solid rgba(124,58,237,0.2)" }}
+          style={{ border: "1px solid rgba(109, 79, 209,0.2)" }}
         >
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="text-sm text-gray-500 mb-1">Overall CQC Readiness</p>
+              <p className="text-sm text-[var(--ink-2)] mb-1">Overall CQC Readiness</p>
               <p className="text-4xl font-bold gradient-text">93%</p>
             </div>
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center"
-              style={{ background: "rgba(124,58,237,0.15)" }}
+              style={{ background: "rgba(109, 79, 209,0.15)" }}
             >
               <ShieldCheck size={28} className="text-purple-400" />
             </div>
@@ -290,10 +270,10 @@ export default function CQCToolkitPage() {
           <div className="space-y-3">
             {kloes.map(({ key, color, score }) => (
               <div key={key} className="flex items-center gap-3">
-                <span className="text-sm text-gray-400 w-24 shrink-0">{key}</span>
+                <span className="text-sm text-[var(--ink-2)] w-24 shrink-0">{key}</span>
                 <div
                   className="flex-1 h-2 rounded-full overflow-hidden"
-                  style={{ background: "rgba(255,255,255,0.06)" }}
+                  style={{ background: "#ffffff" }}
                 >
                   <div
                     className="h-full rounded-full transition-all"
@@ -308,8 +288,8 @@ export default function CQCToolkitPage() {
           </div>
 
           <div
-            className="mt-6 pt-6 flex items-center justify-between text-xs text-gray-500"
-            style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+            className="mt-6 pt-6 flex items-center justify-between text-xs text-[var(--ink-2)]"
+            style={{ borderTop: "1px solid var(--line)" }}
           >
             <span>Last audit: 14 May 2025</span>
             <span className="flex items-center gap-1 text-green-400">
@@ -323,8 +303,8 @@ export default function CQCToolkitPage() {
       {/* Downloads */}
       <section className="pb-24 max-w-7xl mx-auto px-6" id="downloads">
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold text-white mb-3">Free Toolkit Downloads</h2>
-          <p className="text-gray-400">
+          <h2 className="text-3xl font-bold text-[var(--navy)] mb-3">Free Toolkit Downloads</h2>
+          <p className="text-[var(--ink-2)]">
             Practical resources used by over 800 care homes across the UK.
           </p>
         </div>
@@ -334,7 +314,7 @@ export default function CQCToolkitPage() {
             <div
               key={title}
               className="glass glass-hover rounded-2xl p-6 flex flex-col"
-              style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ border: "1px solid var(--line)" }}
             >
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
@@ -342,8 +322,8 @@ export default function CQCToolkitPage() {
               >
                 <Icon size={18} style={{ color }} />
               </div>
-              <h3 className="text-white font-semibold text-sm mb-2 leading-snug">{title}</h3>
-              <p className="text-gray-500 text-xs leading-relaxed mb-4 flex-1">{desc}</p>
+              <h3 className="text-[var(--navy)] font-semibold text-sm mb-2 leading-snug">{title}</h3>
+              <p className="text-[var(--ink-2)] text-xs leading-relaxed mb-4 flex-1">{desc}</p>
               <div className="flex items-center justify-between mb-4">
                 <span
                   className="text-xs font-bold px-2 py-0.5 rounded"
@@ -351,10 +331,10 @@ export default function CQCToolkitPage() {
                 >
                   {format}
                 </span>
-                <span className="text-xs text-gray-600">{pages}</span>
+                <span className="text-xs text-[var(--ink-3)]">{pages}</span>
               </div>
               <button
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium text-white transition-all hover:opacity-90"
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium text-[var(--navy)] transition-all hover:opacity-90"
                 style={{ background: `${color}33`, border: `1px solid ${color}44` }}
               >
                 <FileDown size={14} style={{ color }} />
@@ -369,84 +349,33 @@ export default function CQCToolkitPage() {
       <section className="pb-24 max-w-4xl mx-auto px-6">
         <div
           className="glass rounded-3xl p-10 text-center relative overflow-hidden"
-          style={{ border: "1px solid rgba(124,58,237,0.2)" }}
+          style={{ border: "1px solid rgba(109, 79, 209,0.2)" }}
         >
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(ellipse 70% 60% at 50% 0%, rgba(124,58,237,0.1), transparent)",
-            }}
-          />
           <div className="relative">
             <div className="flex items-center justify-center gap-0.5 mb-6">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} size={18} className="text-yellow-400" fill="#facc15" />
+                <Star key={i} size={18} className="text-yellow-400" fill="#b7791f" />
               ))}
             </div>
-            <blockquote className="text-xl md:text-2xl font-medium text-white mb-6 leading-relaxed">
+            <blockquote className="text-xl md:text-2xl font-medium text-[var(--navy)] mb-6 leading-relaxed">
               &ldquo;We went from Requires Improvement to Good in 6 months with Cura. The compliance
               dashboard made it so easy to see exactly where we needed to focus.&rdquo;
             </blockquote>
             <div className="flex items-center justify-center gap-3">
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm"
-                style={{ background: "linear-gradient(135deg, #7c3aed, #14b8a6)" }}
+                style={{ background: "var(--navy)" }}
               >
                 SM
               </div>
               <div className="text-left">
-                <p className="text-white font-semibold text-sm">Sandra M.</p>
-                <p className="text-gray-500 text-xs">Home Manager, Sheffield</p>
+                <p className="text-[var(--navy)] font-semibold text-sm">Sandra M.</p>
+                <p className="text-[var(--ink-2)] text-xs">Home Manager, Sheffield</p>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* CTA */}
-      <section className="pb-24 max-w-7xl mx-auto px-6">
-        <div
-          className="glass rounded-3xl p-10 md:p-14 text-center relative overflow-hidden"
-          style={{ border: "1px solid rgba(124,58,237,0.25)" }}
-        >
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(ellipse 80% 80% at 50% 100%, rgba(124,58,237,0.12), transparent)",
-            }}
-          />
-          <div className="relative">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Ready to achieve Outstanding?
-            </h2>
-            <p className="text-gray-400 max-w-xl mx-auto mb-8">
-              Join over 800 UK care homes using Cura to maintain continuous CQC readiness — not just
-              at inspection time.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="/contact"
-                className="flex items-center gap-2 px-8 py-3.5 rounded-full text-white font-semibold glow-button"
-                style={{ background: "linear-gradient(135deg, #7c3aed, #14b8a6)" }}
-              >
-                Book a Free Demo
-                <ArrowRight size={16} />
-              </a>
-              <a
-                href="/pricing"
-                className="flex items-center gap-2 px-8 py-3.5 rounded-full text-gray-300 hover:text-white font-medium transition-colors"
-                style={{ border: "1px solid rgba(255,255,255,0.1)" }}
-              >
-                View Pricing
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
+    </SiteShell>
   );
 }

@@ -15,8 +15,8 @@ export default async function FamilyDashboardPage() {
   if (residentRes.status === 404) {
     return (
       <div className="text-center py-20">
-        <p className="text-white text-lg font-semibold">No resident linked to your account.</p>
-        <p className="text-sm mt-2" style={{ color: "rgba(255,255,255,0.4)" }}>
+        <p className="text-[var(--text-primary)] text-lg font-semibold">No resident linked to your account.</p>
+        <p className="text-sm mt-2" style={{ color: "var(--text-muted)" }}>
           Please contact the care home to link your account.
         </p>
       </div>

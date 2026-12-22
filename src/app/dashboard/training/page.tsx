@@ -12,10 +12,10 @@ interface TrainingRecord {
 interface StaffMember { id: number; full_name: string; role: string; }
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string; Icon: React.ElementType }> = {
-  valid:         { label:"Valid",          color:"var(--c-green)", bg:"rgba(52,211,153,0.12)",  Icon: CheckCircle },
+  valid:         { label:"Valid",          color:"var(--c-green)", bg:"rgba(92, 201, 181,0.12)",  Icon: CheckCircle },
   expiring_soon: { label:"Expiring Soon",  color:"var(--c-amber)", bg:"rgba(251,191,36,0.12)",  Icon: Clock },
   expired:       { label:"Expired",        color:"var(--c-red)", bg:"rgba(239,68,68,0.12)",   Icon: AlertTriangle },
-  not_completed: { label:"Not Completed",  color:"#6b7280", bg:"rgba(107,114,128,0.12)", Icon: Clock },
+  not_completed: { label:"Not Completed",  color:"var(--text-muted)", bg:"rgba(110, 113, 137,0.12)", Icon: Clock },
 };
 
 const inputStyle = { background:"var(--input-bg)", border:"1px solid var(--border-strong)", color:"var(--text-primary)" };
@@ -74,7 +74,7 @@ export default function TrainingPage() {
           </div>
           <div><h1 className="text-lg font-bold text-white">Staff Training</h1><p className="text-xs" style={{ color:"var(--text-muted)" }}>Mandatory training & certification tracker</p></div>
         </div>
-        <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#10b981)" }}><Plus size={14} /> Add Record</button>
+        <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}><Plus size={14} /> Add Record</button>
       </div>
 
       {/* Alerts */}
@@ -100,7 +100,7 @@ export default function TrainingPage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>
+        <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>
       ) : (
         <div className="rounded-2xl overflow-hidden" style={{ border:"1px solid var(--border)" }}>
           <table className="w-full">
@@ -163,7 +163,7 @@ export default function TrainingPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card)",color:"var(--text-secondary)",border:"1px solid var(--border)"}}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving||!form.staff_member||!form.course_name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#10b981)"}}>{saving?"Saving…":"Save"}</button>
+              <button onClick={handleCreate} disabled={saving||!form.staff_member||!form.course_name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save"}</button>
             </div>
           </div>
         </div>

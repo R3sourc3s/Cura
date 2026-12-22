@@ -50,7 +50,7 @@ export default function Stats() {
               className="lp-card rounded-2xl p-8"
             >
               <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: "rgba(13, 148, 136,0.1)" }}>
-                <p.icon size={22} style={{ color: "#0d9488" }} />
+                <p.icon size={22} style={{ color: "var(--c-teal)" }} />
               </div>
               <h3 className="lp-serif text-lg font-bold mb-3" style={{ color: "var(--text-primary)" }}>{p.heading}</h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{p.body}</p>

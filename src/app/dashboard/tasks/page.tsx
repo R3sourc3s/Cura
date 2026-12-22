@@ -33,17 +33,17 @@ interface Resident {
 }
 
 const PRIORITY_CFG = {
-  low:    { label: "Low",    color: "rgba(var(--fg-rgb),0.5)",  bg: "rgba(var(--fg-rgb),0.07)" },
-  medium: { label: "Medium", color: "var(--c-teal2)",                bg: "rgba(45, 212, 191,0.12)"  },
+  low:    { label: "Low",    color: "var(--text-muted)",  bg: "rgba(var(--fg-rgb),0.07)" },
+  medium: { label: "Medium", color: "var(--c-teal2)",                bg: "rgba(92, 201, 181,0.12)"  },
   high:   { label: "High",   color: "var(--c-orange)",                bg: "rgba(251,146,60,0.12)"  },
   urgent: { label: "Urgent", color: "var(--c-red)",                bg: "rgba(248,113,113,0.15)" },
 } as const;
 
 const STATUS_CFG = {
   pending:     { label: "Pending",     icon: Clock,        color: "var(--c-amber)", bg: "rgba(251,191,36,0.10)"  },
-  in_progress: { label: "In Progress", icon: AlertCircle,  color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.10)"  },
-  completed:   { label: "Completed",   icon: Check,        color: "var(--c-green)", bg: "rgba(52,211,153,0.10)"  },
-  cancelled:   { label: "Cancelled",   icon: Ban,          color: "#6b7280", bg: "rgba(107,114,128,0.10)" },
+  in_progress: { label: "In Progress", icon: AlertCircle,  color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.10)"  },
+  completed:   { label: "Completed",   icon: Check,        color: "var(--c-green)", bg: "rgba(92, 201, 181,0.10)"  },
+  cancelled:   { label: "Cancelled",   icon: Ban,          color: "var(--text-muted)", bg: "rgba(110, 113, 137,0.10)" },
 } as const;
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -58,7 +58,7 @@ const STATUSES = ["pending", "in_progress", "completed", "cancelled"] as const;
 const FIELD_STYLE: React.CSSProperties = {
   background: "rgba(var(--fg-rgb),0.05)",
   border: "1px solid rgba(var(--fg-rgb),0.1)",
-  color: "rgba(var(--fg-rgb),0.85)",
+  color: "var(--text-primary)",
 };
 
 function inputClass() {
@@ -237,13 +237,13 @@ export default function TasksPage() {
               value={task.status}
               onChange={e => updateStatus(task, e.target.value)}
               className="w-full text-xs pl-2 pr-6 py-1.5 rounded-lg outline-none appearance-none disabled:opacity-50"
-              style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}
+              style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}
             >
               {STATUSES.map(s => (
                 <option key={s} value={s}>{STATUS_CFG[s].label}</option>
               ))}
             </select>
-            <ChevronDown size={10} className="absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+            <ChevronDown size={10} className="absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
           </div>
 
           {/* Mark Complete shortcut */}
@@ -252,7 +252,7 @@ export default function TasksPage() {
               disabled={isUpdating}
               onClick={() => markComplete(task)}
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50"
-              style={{ background: "rgba(52,211,153,0.12)", color: "var(--c-green)", border: "1px solid rgba(52,211,153,0.2)" }}
+              style={{ background: "rgba(92, 201, 181,0.12)", color: "var(--c-green)", border: "1px solid rgba(92, 201, 181,0.2)" }}
             >
               <Check size={11} />
               {isUpdating ? "…" : "Done"}
@@ -320,16 +320,16 @@ export default function TasksPage() {
           { value: filterCategory, set: setFilterCategory, opts: [["", "All Categories"], ...CATEGORIES.map(c => [c, CATEGORY_LABEL[c]])] },
         ].map((f, i) => (
           <div key={i} className="relative">
-            <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+            <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
             <select
               value={f.value}
               onChange={e => f.set(e.target.value)}
               className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-              style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}
+              style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}
             >
               {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
-            <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+            <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
           </div>
         ))}
       </div>
@@ -337,7 +337,7 @@ export default function TasksPage() {
       {/* Board */}
       {loading ? (
         <div className="flex justify-center py-16">
-          <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+          <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
         </div>
       ) : filtered.length === 0 ? (
         <EmptyState
@@ -387,7 +387,7 @@ export default function TasksPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Task</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
@@ -395,7 +395,7 @@ export default function TasksPage() {
             <div className="space-y-3">
               {/* Title */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Title *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Title *</label>
                 <input
                   type="text"
                   placeholder="Task title…"
@@ -408,7 +408,7 @@ export default function TasksPage() {
 
               {/* Description */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Description</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Description</label>
                 <textarea
                   rows={3}
                   placeholder="Optional details…"
@@ -422,7 +422,7 @@ export default function TasksPage() {
               {/* Priority + Category */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Priority</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Priority</label>
                   <select
                     value={form.priority}
                     onChange={e => setForm(f => ({ ...f, priority: e.target.value }))}
@@ -433,7 +433,7 @@ export default function TasksPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Category</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Category</label>
                   <select
                     value={form.category}
                     onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
@@ -447,7 +447,7 @@ export default function TasksPage() {
 
               {/* Assigned to (text) */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Assigned To</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Assigned To</label>
                 <input
                   type="text"
                   placeholder="Staff name…"
@@ -460,7 +460,7 @@ export default function TasksPage() {
 
               {/* Resident (optional) */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Resident (optional)</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Resident (optional)</label>
                 <select
                   value={form.resident}
                   onChange={e => setForm(f => ({ ...f, resident: e.target.value }))}
@@ -474,7 +474,7 @@ export default function TasksPage() {
 
               {/* Due date */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Due Date</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Due Date</label>
                 <input
                   type="datetime-local"
                   value={form.due_date}
@@ -486,7 +486,7 @@ export default function TasksPage() {
 
               {/* Notes */}
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Notes</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Notes</label>
                 <textarea
                   rows={2}
                   placeholder="Additional notes…"
@@ -502,7 +502,7 @@ export default function TasksPage() {
               <button
                 onClick={() => setShowModal(false)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
               >
                 Cancel
               </button>

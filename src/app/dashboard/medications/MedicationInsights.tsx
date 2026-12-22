@@ -44,8 +44,8 @@ export default function MedicationInsights() {
     <div className="rounded-2xl overflow-hidden" style={{ background: "var(--bg-card)", border: "1px solid var(--bg-card-hover)" }}>
       <button onClick={() => setExpanded(e => !e)} className="w-full flex items-center justify-between px-5 py-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "rgba(139,92,246,0.12)" }}>
-            <BarChart3 size={13} style={{ color: "#a78bfa" }} />
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "rgba(109, 79, 209,0.12)" }}>
+            <BarChart3 size={13} style={{ color: "var(--c-violet)" }} />
           </div>
           <span className="text-sm font-semibold text-white">Medication Safety Insights</span>
           <span className="text-xs" style={{ color: "var(--text-muted)" }}>last {data.period_days} days</span>
@@ -63,10 +63,10 @@ export default function MedicationInsights() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="rounded-xl p-3" style={{ background: "rgba(139,92,246,0.05)", border: "1px solid rgba(139,92,246,0.15)" }}>
+            <div className="rounded-xl p-3" style={{ background: "rgba(109, 79, 209,0.05)", border: "1px solid rgba(109, 79, 209,0.15)" }}>
               <div className="flex items-center gap-1.5 mb-2">
-                <Brain size={12} style={{ color: "#a78bfa" }} />
-                <span className="text-xs font-semibold" style={{ color: "#a78bfa" }}>Psychotropic Oversight</span>
+                <Brain size={12} style={{ color: "var(--c-violet)" }} />
+                <span className="text-xs font-semibold" style={{ color: "var(--c-violet)" }}>Psychotropic Oversight</span>
               </div>
               <div className="text-xs space-y-1" style={{ color: "var(--text-secondary)" }}>
                 <div>{data.psychotropic.active_medications} active medications</div>
@@ -75,7 +75,7 @@ export default function MedicationInsights() {
               </div>
             </div>
 
-            <div className="rounded-xl p-3" style={{ background: "rgba(52,211,153,0.05)", border: "1px solid rgba(52,211,153,0.15)" }}>
+            <div className="rounded-xl p-3" style={{ background: "rgba(92, 201, 181,0.05)", border: "1px solid rgba(92, 201, 181,0.15)" }}>
               <div className="flex items-center gap-1.5 mb-2">
                 <Pill size={12} style={{ color: "var(--c-green)" }} />
                 <span className="text-xs font-semibold" style={{ color: "var(--c-green)" }}>Top PRN Medications</span>
@@ -94,7 +94,7 @@ export default function MedicationInsights() {
               )}
             </div>
 
-            <div className="rounded-xl p-3" style={{ background: "rgba(45,212,191,0.05)", border: "1px solid rgba(45,212,191,0.15)" }}>
+            <div className="rounded-xl p-3" style={{ background: "rgba(92, 201, 181,0.05)", border: "1px solid rgba(92, 201, 181,0.15)" }}>
               <div className="flex items-center gap-1.5 mb-2">
                 <Bandage size={12} style={{ color: "var(--c-teal2)" }} />
                 <span className="text-xs font-semibold" style={{ color: "var(--c-teal2)" }}>Patch Site Rotation</span>

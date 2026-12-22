@@ -1,5 +1,5 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 
 const sections = [
   { id: "acceptance", title: "1. Acceptance of Terms" },
@@ -21,22 +21,18 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-24">
+      <PageHero
+        eyebrow="Legal"
+        title={<>Terms of Service</>}
+        meta={<>Last updated: May 2025 &nbsp;&middot;&nbsp; Cura Ltd, registered in England &amp; Wales</>}
+      />
+
+      <section className="pt-2 pb-24">
         <div className="max-w-4xl mx-auto px-6">
           <div className="mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6"
-              style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "#0d9488" }}>
-              Legal
-            </div>
-            <h1 className="lp-serif text-4xl lg:text-5xl font-extrabold mb-4 leading-tight" style={{ color: "var(--text-primary)" }}>
-              Terms of Service
-            </h1>
-            <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-              Last updated: May 2025 &nbsp;&middot;&nbsp; Cura Ltd, registered in England &amp; Wales
-            </p>
+            
             <p className="text-sm mt-2" style={{ color: "var(--text-muted)" }}>
               Please read these Terms of Service carefully before accessing or using the Cura platform. By clicking &ldquo;I agree&rdquo;, by signing an Order Form, or by otherwise accessing the Service, you agree to be bound by these Terms.
             </p>
@@ -222,7 +218,6 @@ export default function TermsPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import {
   Search,
-  HelpCircle,
   ChevronRight,
   ArrowRight,
   MessageCircle,
@@ -32,13 +31,13 @@ const popularArticles = [
 ];
 
 const categories = [
-  { icon: BookOpen,   label: "Getting Started",     count: 12, color: "#7c3aed" },
-  { icon: CreditCard, label: "Account & Billing",   count: 8,  color: "#14b8a6" },
-  { icon: UserCircle, label: "Residents",            count: 24, color: "#10b981" },
-  { icon: Pill,       label: "Medications",          count: 16, color: "#f59e0b" },
-  { icon: Users,      label: "Staff Management",     count: 19, color: "#ec4899" },
-  { icon: ShieldCheck,label: "Compliance",           count: 14, color: "#06b6d4" },
-  { icon: Plug,       label: "Integrations",         count: 10, color: "#8b5cf6" },
+  { icon: BookOpen,   label: "Getting Started",     count: 12, color: "#6d4fd1" },
+  { icon: CreditCard, label: "Account & Billing",   count: 8,  color: "#0d9488" },
+  { icon: UserCircle, label: "Residents",            count: 24, color: "#0d9488" },
+  { icon: Pill,       label: "Medications",          count: 16, color: "#b7791f" },
+  { icon: Users,      label: "Staff Management",     count: 19, color: "#f2694b" },
+  { icon: ShieldCheck,label: "Compliance",           count: 14, color: "#0f766e" },
+  { icon: Plug,       label: "Integrations",         count: 10, color: "#6d4fd1" },
   { icon: Wrench,     label: "Technical Issues",     count: 9,  color: "#ef4444" },
 ];
 
@@ -52,55 +51,36 @@ export default function HelpPage() {
     : popularArticles;
 
   return (
-    <main id="main-content" style={{ background: "#050914", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
       {/* Hero */}
-      <section className="pt-32 pb-20 relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 50% -10%, rgba(20, 184, 166,0.15), transparent)",
-          }}
-        />
-        <div className="dot-grid absolute inset-0 opacity-20 pointer-events-none" />
+      <PageHero
+        eyebrow="Help Centre"
+        title={<>How can we{" "}<em className="italic" style={{ color: "var(--teal)" }}>help?</em></>}
+        lead={<>Search our knowledge base or browse by category below.</>}
+        align="center"
+      />
+
+      <section className="pt-2 pb-20 relative overflow-hidden">
 
         <div className="max-w-3xl mx-auto px-6 text-center relative">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-teal-300 mb-6"
-            style={{
-              border: "1px solid rgba(20, 184, 166,0.35)",
-              background: "rgba(20, 184, 166,0.1)",
-            }}
-          >
-            <HelpCircle size={12} />
-            Help Centre
-          </div>
-
-          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-            How can we{" "}
-            <span className="gradient-text">help?</span>
-          </h1>
-          <p className="text-gray-400 text-lg mb-10">
-            Search our knowledge base or browse by category below.
-          </p>
+          
 
           {/* Search */}
           <div className="relative">
             <Search
               size={20}
-              className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+              className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--ink-2)] pointer-events-none"
             />
             <input
               type="text"
               placeholder="Search for articles, guides, and FAQs…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full pl-14 pr-6 py-4 rounded-2xl text-white placeholder-gray-500 text-lg outline-none focus:ring-2 focus:ring-teal-500/50 transition-all"
+              className="w-full pl-14 pr-6 py-4 rounded-2xl text-[var(--navy)] placeholder:text-[var(--ink-3)] text-lg outline-none focus:ring-2 focus:ring-[var(--teal)]/30 transition-all"
               style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
+                background: "#ffffff",
+                border: "1px solid var(--line)",
               }}
             />
           </div>
@@ -109,12 +89,12 @@ export default function HelpPage() {
 
       {/* Popular articles */}
       <section className="pb-20 max-w-4xl mx-auto px-6">
-        <h2 className="text-white font-semibold text-lg mb-6">
+        <h2 className="text-[var(--navy)] font-semibold text-lg mb-6">
           {query.trim() ? `Results for "${query}"` : "Popular Articles"}
         </h2>
 
         {filtered.length === 0 ? (
-          <div className="text-center py-16 text-gray-500">
+          <div className="text-center py-16 text-[var(--ink-2)]">
             No articles match your search. Try different keywords or{" "}
             <a href="/contact" className="text-purple-400 hover:underline">
               contact support
@@ -124,7 +104,7 @@ export default function HelpPage() {
         ) : (
           <div
             className="glass rounded-2xl overflow-hidden"
-            style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+            style={{ border: "1px solid var(--line)" }}
           >
             {filtered.map((article, i) => (
               <a
@@ -134,28 +114,28 @@ export default function HelpPage() {
                 style={{
                   borderBottom:
                     i < filtered.length - 1
-                      ? "1px solid rgba(255,255,255,0.05)"
+                      ? "1px solid var(--line)"
                       : "none",
                 }}
               >
                 <div className="flex items-center gap-4">
                   <div
                     className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                    style={{ background: "rgba(124,58,237,0.15)" }}
+                    style={{ background: "rgba(109, 79, 209,0.15)" }}
                   >
                     <BookOpen size={13} className="text-purple-400" />
                   </div>
-                  <span className="text-gray-300 group-hover:text-white transition-colors text-sm">
+                  <span className="text-[var(--ink-2)] group-hover:text-[var(--teal)] transition-colors text-sm">
                     {article.title}
                   </span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-xs text-gray-600 hidden sm:block">
+                  <span className="text-xs text-[var(--ink-3)] hidden sm:block">
                     {article.reads}
                   </span>
                   <ChevronRight
                     size={16}
-                    className="text-gray-600 group-hover:text-purple-400 transition-colors"
+                    className="text-[var(--ink-3)] group-hover:text-[var(--teal)] transition-colors"
                   />
                 </div>
               </a>
@@ -166,14 +146,14 @@ export default function HelpPage() {
 
       {/* Categories */}
       <section className="pb-20 max-w-7xl mx-auto px-6">
-        <h2 className="text-white font-semibold text-lg mb-6">Browse by Category</h2>
+        <h2 className="text-[var(--navy)] font-semibold text-lg mb-6">Browse by Category</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {categories.map(({ icon: Icon, label, count, color }) => (
             <a
               key={label}
               href="/help"
               className="glass glass-hover rounded-2xl p-5 group cursor-pointer"
-              style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ border: "1px solid var(--line)" }}
             >
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center mb-3"
@@ -181,8 +161,8 @@ export default function HelpPage() {
               >
                 <Icon size={18} style={{ color }} />
               </div>
-              <p className="text-white text-sm font-medium mb-1">{label}</p>
-              <p className="text-gray-500 text-xs">{count} articles</p>
+              <p className="text-[var(--navy)] text-sm font-medium mb-1">{label}</p>
+              <p className="text-[var(--ink-2)] text-xs">{count} articles</p>
             </a>
           ))}
         </div>
@@ -192,23 +172,16 @@ export default function HelpPage() {
       <section className="pb-24 max-w-7xl mx-auto px-6">
         <div
           className="glass rounded-3xl p-10 relative overflow-hidden"
-          style={{ border: "1px solid rgba(20, 184, 166,0.2)" }}
+          style={{ border: "1px solid rgba(13, 148, 136,0.2)" }}
         >
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(ellipse 50% 80% at 0% 50%, rgba(20, 184, 166,0.08), transparent)",
-            }}
-          />
           <div className="relative flex flex-col md:flex-row items-center justify-between gap-8">
             <div>
-              <h3 className="text-2xl font-bold text-white mb-2">Still stuck?</h3>
-              <p className="text-gray-400 max-w-md">
+              <h3 className="text-2xl font-bold text-[var(--navy)] mb-2">Still stuck?</h3>
+              <p className="text-[var(--ink-2)] max-w-md">
                 Our UK-based support team is available to help you through any issue — no chatbots,
                 just real people who know Cura inside out.
               </p>
-              <div className="flex items-center gap-6 mt-4 text-sm text-gray-500">
+              <div className="flex items-center gap-6 mt-4 text-sm text-[var(--ink-2)]">
                 <div className="flex items-center gap-2">
                   <Clock size={14} className="text-green-400" />
                   <span>Mon–Fri&nbsp;&nbsp;8am–8pm</span>
@@ -222,15 +195,15 @@ export default function HelpPage() {
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <button
                 className="flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold glow-button"
-                style={{ background: "linear-gradient(135deg, #7c3aed, #14b8a6)" }}
+                style={{ background: "var(--navy)" }}
               >
                 <MessageCircle size={16} />
                 Chat with Support
               </button>
               <a
                 href="/contact"
-                className="flex items-center gap-2 px-6 py-3 rounded-full text-gray-300 hover:text-white font-medium transition-colors"
-                style={{ border: "1px solid rgba(255,255,255,0.1)" }}
+                className="flex items-center gap-2 px-6 py-3 rounded-full text-[var(--ink-2)] hover:text-[var(--teal)] font-medium transition-colors"
+                style={{ border: "1px solid var(--line)" }}
               >
                 Send a Message
                 <ArrowRight size={16} />
@@ -240,7 +213,6 @@ export default function HelpPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

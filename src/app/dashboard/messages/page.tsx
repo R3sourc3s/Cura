@@ -91,7 +91,7 @@ export default function MessagesPage() {
         {CHANNELS.map(ch => (
           <button key={ch.id} onClick={() => setChannel(ch.id)}
             className="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl text-sm transition-all"
-            style={{ background: channel===ch.id ? `${ch.color}18` : "transparent", color: channel===ch.id ? ch.color : "rgba(var(--fg-rgb),0.5)", border: channel===ch.id ? `1px solid ${ch.color}30` : "1px solid transparent" }}>
+            style={{ background: channel===ch.id ? `color-mix(in srgb, ${ch.color} 9%, transparent)` : "transparent", color: channel===ch.id ? ch.color : "var(--text-muted)", border: channel===ch.id ? `1px solid color-mix(in srgb, ${ch.color} 19%, transparent)` : "1px solid transparent" }}>
             <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: ch.color }} />
             {ch.label}
           </button>
@@ -127,7 +127,7 @@ export default function MessagesPage() {
         {/* Messages */}
         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
           {loading ? (
-            <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>
+            <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>
           ) : messages.length === 0 ? (
             <div className="text-center py-12">
               <MessageSquare size={28} className="mx-auto mb-2" style={{ color:"var(--text-muted)" }} />
@@ -137,7 +137,7 @@ export default function MessagesPage() {
             const roleColor = ROLE_COLOR[m.author_role ?? ""] ?? "var(--c-teal)";
             return (
               <div key={m.id} className="group flex gap-3">
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5" style={{ background:`${roleColor}20`, color:roleColor }}>
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5" style={{ background:`color-mix(in srgb, ${roleColor} 13%, transparent)`, color:roleColor }}>
                   {(m.author_name??"?").slice(0,1).toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -168,7 +168,7 @@ export default function MessagesPage() {
               className="flex-1 text-sm px-3 py-2 rounded-xl outline-none resize-none"
               style={{ background:"var(--input-bg)", border:"1px solid var(--border-strong)", color:"var(--text-primary)" }} />
             <button onClick={handleSend} disabled={sending||!content.trim()} className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 disabled:opacity-40"
-              style={{ background:"linear-gradient(135deg,#0d9488,#10b981)" }}>
+              style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}>
               <Send size={14} className="text-white" />
             </button>
           </div>

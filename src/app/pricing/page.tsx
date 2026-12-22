@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { CheckCircle, XCircle, Zap, ArrowRight, ChevronDown, ChevronUp, Phone } from "lucide-react";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
+import { CheckCircle, XCircle, Zap, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 
 const plans = [
   {
     name: "Free",
     tagline: "For very small homes and pilots",
     monthlyPrice: 0,
-    color: "#818cf8",
+    color: "#6d4fd1",
     popular: false,
     cta: "Start for Free",
     features: [
@@ -67,7 +67,7 @@ const plans = [
     name: "Enterprise",
     tagline: "For groups managing multiple homes",
     monthlyPrice: null,
-    color: "#10b981",
+    color: "#0d9488",
     popular: false,
     cta: "Talk to Sales",
     features: [
@@ -159,20 +159,19 @@ export default function PricingPage() {
   };
 
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-16">
+      <PageHero
+        eyebrow="Pricing"
+        title={<>Transparent. <em className="italic" style={{ color: "var(--teal)" }}>No surprises.</em></>}
+        lead={<>A genuinely free tier for small homes, a 30-day free trial on everything else, and 1-month rolling contracts across the board — no annual lock-in required.</>}
+        align="center"
+      />
+
+      <section className="pt-2 pb-16">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>Pricing</p>
-            <h1 className="lp-serif text-5xl lg:text-6xl font-extrabold mb-5 leading-tight" style={{ color: "var(--text-primary)" }}>
-              Transparent.<br />
-              <span style={{ color: "#0d9488" }}>No surprises.</span>
-            </h1>
-            <p className="text-xl max-w-xl mx-auto" style={{ color: "var(--text-muted)" }}>
-              A genuinely free tier for small homes, a 30-day free trial on everything else, and 1-month rolling contracts across the board — no annual lock-in required.
-            </p>
+            
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
@@ -202,13 +201,13 @@ export default function PricingPage() {
               <motion.div key={plan.name} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
                 className="relative rounded-3xl p-8 flex flex-col"
                 style={{
-                  background: plan.popular ? "#0d9488" : "var(--bg-card)",
+                  background: plan.popular ? "var(--navy)" : "var(--bg-card)",
                   border: plan.popular ? "none" : "1px solid var(--border)",
-                  boxShadow: plan.popular ? "0 8px 32px rgba(13, 148, 136,0.2)" : "0 2px 8px rgba(15,23,42,0.06)",
+                  boxShadow: plan.popular ? "0 30px 60px -30px rgba(21,25,63,.45)" : "0 2px 8px rgba(15,23,42,0.06)",
                 }}>
                 {plan.popular && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold"
-                    style={{ background: "#10b981", color: "#ffffff" }}>
+                    style={{ background: "var(--sun)", color: "var(--navy)" }}>
                     <Zap size={10} /> Most Popular
                   </div>
                 )}
@@ -229,7 +228,7 @@ export default function PricingPage() {
                     )}
                   </div>
                   {annual && plan.monthlyPrice && (
-                    <p className="text-xs mt-1" style={{ color: plan.popular ? "rgba(255,255,255,0.7)" : "#10b981" }}>
+                    <p className="text-xs mt-1" style={{ color: plan.popular ? "rgba(255,255,255,0.7)" : "#0d9488" }}>
                       Billed as £{Math.round(plan.monthlyPrice * 0.8 * 12)}/year
                     </p>
                   )}
@@ -329,34 +328,6 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
-
-      <section className="py-16 pb-24">
-        <div className="max-w-4xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-            className="relative rounded-3xl overflow-hidden p-12 text-center" style={{ background: "#0d9488" }}>
-            <h2 className="lp-serif text-3xl lg:text-4xl font-extrabold text-white mb-4">
-              Not sure which plan is right for you?
-            </h2>
-            <p className="mb-8 max-w-lg mx-auto" style={{ color: "rgba(255,255,255,0.8)" }}>
-              Talk to our team — we&apos;ll help you find the right plan for your home size, CQC requirements, and budget.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="mailto:info@cura.com"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold transition-all"
-                style={{ background: "#ffffff", color: "#0d9488" }}>
-                Start Free Trial <ArrowRight size={16} />
-              </a>
-              <a href="tel:+441234567890"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all"
-                style={{ border: "1.5px solid rgba(255,255,255,0.35)" }}>
-                <Phone size={16} /> Speak to Sales
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
+    </SiteShell>
   );
 }

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard, Users, Pill, ClipboardList,
   UserCheck, ShieldCheck, Bot, LogOut, X, UsersRound,
-  AlertTriangle, BookOpen, ClipboardCheck, Zap,
+  AlertTriangle, BookOpen, ClipboardCheck,
   TrendingUp, NotebookPen, Stethoscope, CalendarDays,
   Smile, DoorOpen, Wrench, FolderOpen, CalendarRange,
   Table2, GraduationCap, Utensils, AlertCircle, Moon, ShieldAlert,
@@ -111,7 +111,7 @@ function NavLink({ item, pathname, onClose }: { item: NavItem; pathname: string;
       data-active={active}>
       <Icon size={15} className="sidebar-link-icon flex-shrink-0" />
       <span className="truncate">{item.label}</span>
-      {active && <div className="ml-auto w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#2dd4bf", boxShadow: "0 0 6px #2dd4bf" }} />}
+      {active && <div className="ml-auto w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "var(--c-teal2)" }} />}
     </Link>
   );
 }
@@ -153,11 +153,10 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
       )}
 
       <aside
-        data-dark-surface
         className="fixed top-0 left-0 h-full w-64 flex flex-col z-40 transition-transform duration-300 ease-in-out"
         style={{
           background: "var(--sidebar-bg)",
-          borderRight: "1px solid rgba(255,255,255,0.08)",
+          borderRight: "1px solid var(--border)",
         }}
         data-open={open}
       >
@@ -172,31 +171,32 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
         `}</style>
 
         {/* Logo */}
-        <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
+        <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: "var(--border)" }}>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(255,255,255,0.15)" }}>
-              <Zap size={14} className="text-white" />
+            <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "#0f766e" }}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2C4.686 2 2 4.686 2 8s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6zm0 2.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm0 7.75A4.5 4.5 0 013.75 10c0-1.5 2.25-2.325 4.25-2.325S12.25 8.5 12.25 10A4.5 4.5 0 018 12.25z" fill="#ffffff" />
+              </svg>
             </div>
             <div>
-              <div className="lp-serif text-sm font-bold leading-none text-white">Cura</div>
-              <div className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.5)" }}>Care Platform</div>
+              <div className="lp-serif text-[20px] leading-none" style={{ color: "var(--text-primary)" }}>Cura</div>
+              <div className="text-[11px] mt-1" style={{ color: "var(--text-muted)" }}>Care Platform</div>
             </div>
           </div>
           <button onClick={onClose} aria-label="Close menu"
             className="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center"
-            style={{ background: "rgba(255,255,255,0.1)" }}>
-            <X size={16} style={{ color: "rgba(255,255,255,0.7)" }} />
+            style={{ background: "var(--bg-secondary)" }}>
+            <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
         </div>
 
         <div className="px-3 pt-3">
           <button onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE))}
             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors"
-            style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.6)" }}>
+            style={{ background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-muted)" }}>
             <Search size={14} />
             <span className="flex-1 text-left">Search…</span>
-            <kbd className="text-[10px] font-sans px-1.5 py-0.5 rounded" style={{ background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.6)" }}>⌘K</kbd>
+            <kbd className="text-[10px] font-sans px-1.5 py-0.5 rounded" style={{ background: "var(--bg-secondary)", color: "var(--text-muted)" }}>⌘K</kbd>
           </button>
         </div>
 
@@ -217,7 +217,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                 <button onClick={() => writeSection(section, !open)} aria-expanded={open} aria-controls={id}
                   className="sidebar-section w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-[11px] font-semibold uppercase tracking-wider transition-colors">
                   <span className="flex-1 text-left">{section}</span>
-                  {!open && hasActive && <span className="w-1.5 h-1.5 rounded-full" style={{ background: "#2dd4bf" }} aria-hidden />}
+                  {!open && hasActive && <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--c-teal2)" }} aria-hidden />}
                   {!open && <span className="text-[10px] font-medium normal-case tracking-normal opacity-70">{items.length}</span>}
                   <ChevronDown size={13} className="transition-transform duration-150" style={{ transform: open ? "none" : "rotate(-90deg)" }} />
                 </button>
@@ -231,12 +231,12 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           })}
         </nav>
 
-        <div className="px-3 pb-4 pt-3 border-t" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
+        <div className="px-3 pb-4 pt-3 border-t" style={{ borderColor: "var(--border)" }}>
           <button onClick={logout}
             className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm w-full transition-all duration-150"
-            style={{ color: "rgba(255,255,255,0.5)" }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(239,68,68,0.15)"; e.currentTarget.style.color = "#fca5a5"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "rgba(255,255,255,0.5)"; }}>
+            style={{ color: "var(--text-muted)" }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(197,48,48,0.08)"; e.currentTarget.style.color = "var(--c-red)"; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "var(--text-muted)"; }}>
             <LogOut size={16} />
             <span>Sign out</span>
           </button>

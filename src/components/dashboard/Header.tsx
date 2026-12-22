@@ -37,16 +37,16 @@ function useDebounce<T>(value: T, delay: number): T {
 }
 
 function NotifIcon({ type }: { type: Notif["notif_type"] }) {
-  if (type === "leave") return <AlertTriangle size={14} className="text-amber-400 flex-shrink-0" />;
-  if (type === "stock") return <Pill size={14} className="text-red-400 flex-shrink-0" />;
-  if (type === "incident") return <Shield size={14} className="text-orange-400 flex-shrink-0" />;
-  if (type === "handover") return <ClipboardList size={14} className="text-purple-400 flex-shrink-0" />;
-  if (type === "medication") return <Pill size={14} className="text-teal-400 flex-shrink-0" />;
-  if (type === "safeguarding") return <ShieldAlert size={14} className="text-red-400 flex-shrink-0" />;
-  if (type === "resident") return <User size={14} className="text-blue-400 flex-shrink-0" />;
-  if (type === "staff") return <UserCog size={14} className="text-amber-400 flex-shrink-0" />;
-  if (type === "billing") return <Receipt size={14} className="text-emerald-400 flex-shrink-0" />;
-  return <Bell size={14} className="text-teal-400 flex-shrink-0" />;
+  if (type === "leave") return <AlertTriangle size={14} className="text-[var(--c-amber)] flex-shrink-0" />;
+  if (type === "stock") return <Pill size={14} className="text-[var(--c-red)] flex-shrink-0" />;
+  if (type === "incident") return <Shield size={14} className="text-[var(--c-orange)] flex-shrink-0" />;
+  if (type === "handover") return <ClipboardList size={14} className="text-[var(--c-violet)] flex-shrink-0" />;
+  if (type === "medication") return <Pill size={14} className="text-[var(--c-teal)] flex-shrink-0" />;
+  if (type === "safeguarding") return <ShieldAlert size={14} className="text-[var(--c-red)] flex-shrink-0" />;
+  if (type === "resident") return <User size={14} className="text-[var(--c-teal)] flex-shrink-0" />;
+  if (type === "staff") return <UserCog size={14} className="text-[var(--c-amber)] flex-shrink-0" />;
+  if (type === "billing") return <Receipt size={14} className="text-[var(--c-teal)] flex-shrink-0" />;
+  return <Bell size={14} className="text-[var(--c-teal)] flex-shrink-0" />;
 }
 
 function SearchInput({ mobile = false, inputRef }: { mobile?: boolean; inputRef?: React.RefObject<HTMLInputElement | null> }) {

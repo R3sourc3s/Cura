@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Lora } from "next/font/google";
+import { siteBody } from "@/components/site/fonts";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 
@@ -23,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full antialiased ${lora.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`h-full antialiased ${lora.variable} ${siteBody.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
