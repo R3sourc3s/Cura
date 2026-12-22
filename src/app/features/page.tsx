@@ -1,73 +1,175 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
-import {
-  Pill, ClipboardList, Users, ShieldCheck, AlertTriangle, FileText, Map,
-  HandHelping, Activity, Calendar, GraduationCap, Clock, Wrench, UserCheck,
-  FolderOpen, Music, Salad, Lock, Package, UserPlus, CalendarOff, CheckSquare,
-  MessageSquare, CreditCard, Stethoscope, Heart, Star,
-} from "lucide-react";
+import "./features.css";
 
-const modules = [
-  { icon: Pill,          title: "Medications / eMAR",   desc: "Full electronic medicines administration record with barcode verification and pharmacy sync." },
-  { icon: ClipboardList, title: "Care Plans",            desc: "Person-centred, risk-aware care plans that update automatically as resident needs change." },
-  { icon: Users,         title: "Staff & HR",            desc: "Employee records, contracts, DBS tracking, appraisals and disciplinary management in one place." },
-  { icon: ShieldCheck,   title: "Compliance",            desc: "Real-time CQC compliance dashboard with automated audit trails and evidence collection." },
-  { icon: AlertTriangle, title: "Incidents",             desc: "Log, investigate and report incidents with root-cause analysis and RIDDOR integration." },
-  { icon: FileText,      title: "Care Notes",            desc: "Quick-entry shift notes, voice-to-text support, and automatic linking to care plans." },
-  { icon: Map,           title: "Body Map",              desc: "Interactive visual body map for wound, pressure area, and skin integrity monitoring." },
-  { icon: HandHelping,   title: "Handover",              desc: "Structured digital handover summaries that ensure nothing falls through the cracks between shifts." },
-  { icon: Activity,      title: "Vitals",                desc: "Track blood pressure, weight, temperature, oxygen saturation and more with trend alerts." },
-  { icon: Calendar,      title: "Appointments",          desc: "Book, track and document resident appointments across GP, hospital and allied health services." },
-  { icon: GraduationCap, title: "Training",              desc: "Mandatory training matrix with automated reminders, e-learning integration and cert storage." },
-  { icon: Clock,         title: "Rota",                  desc: "Drag-and-drop rota builder with skills-matching, minimum staffing rules and agency escalation." },
-  { icon: Wrench,        title: "Maintenance",           desc: "Raise, assign and track maintenance jobs with priority levels and contractor access." },
-  { icon: UserCheck,     title: "Visitors",              desc: "Digital visitor sign-in with photo ID capture, health screening and pre-registration." },
-  { icon: FolderOpen,    title: "Documents",             desc: "Secure document library with version control, access permissions and e-signature support." },
-  { icon: Music,         title: "Activities",            desc: "Plan, record and evidence resident activities for meaningful engagement and wellbeing reports." },
-  { icon: Salad,         title: "Nutrition",             desc: "Dietary profiles, MUST screening, mealtime monitoring and fluid balance tracking." },
-  { icon: Lock,          title: "Safeguarding",          desc: "Structured safeguarding workflows compliant with Care Act 2014 and local authority requirements." },
-  { icon: Package,       title: "Pharmacy",              desc: "Direct integration with Lloyds, Boots and Well Pharmacy for seamless medication ordering and delivery tracking." },
-  { icon: UserPlus,      title: "Recruitment",           desc: "End-to-end applicant tracking, interview scheduling, reference checking and onboarding automation." },
-  { icon: CalendarOff,   title: "Leave Management",      desc: "Holiday requests, sickness tracking, Bradford Factor scoring and absence pattern analysis." },
-  { icon: CheckSquare,   title: "Task Management",       desc: "Shift task boards, repeating task templates, delegation and completion audit trails." },
-  { icon: MessageSquare, title: "Enquiries",             desc: "Capture and nurture bed enquiries with lead scoring, viewing management and conversion reporting." },
-  { icon: CreditCard,    title: "Billing",               desc: "Automated fee collection, invoice generation, council invoicing and occupancy reporting." },
-  { icon: Stethoscope,   title: "GP Integration",        desc: "Two-way data exchange with EMIS, SystmOne and Vision to eliminate duplicate data entry." },
-  { icon: Heart,         title: "Family Portal",         desc: "Secure portal for families to view care updates, photos, activity logs and invoices." },
-  { icon: Star,          title: "Skills Matrix",         desc: "Visual competency mapping across all staff roles with gap analysis and development planning." },
+/*
+ * Every line here was checked against the backend models and dashboard pages.
+ * Don't add a capability unless it exists in the product.
+ */
+type Module = { title: string; desc: string; href?: string };
+type Group = { id: string; name: string; lead: string; modules: Module[] };
+
+const groups: Group[] = [
+  {
+    id: "care",
+    name: "Daily care",
+    lead: "The records care staff fill in on every shift.",
+    modules: [
+      { title: "Care plans", desc: "Person-centred plans in sections, each with its own risk level, versioned and given a review date. AI can draft a first version for staff to check." },
+      { title: "Care notes", desc: "Notes by shift and category, with how the resident seemed." },
+      { title: "Handover", desc: "Handover notes with a priority, the residents mentioned, and who has read them." },
+      { title: "Vitals", desc: "Blood pressure, pulse, temperature, oxygen, weight and blood glucose, entered by staff or sent by a connected device." },
+      { title: "Body map", desc: "Wounds and pressure areas marked on a body map, graded, with measured assessments and review dates." },
+      { title: "Falls risk", desc: "Scored falls assessments with a risk level, action plan and next review date." },
+      { title: "Food and fluids", desc: "Meals with how much was eaten, fluid intake, and PEG feeding charts." },
+      { title: "Night checks", desc: "Overnight checks recorded resident by resident." },
+      { title: "Activities", desc: "Plan activities and record who took part and how they enjoyed it." },
+      { title: "Appointments", desc: "GP, hospital and other appointments, with escort and transport, outcomes and follow-ups." },
+    ],
+  },
+  {
+    id: "medication",
+    name: "Medication",
+    lead: "From the prescription to the last dose of the round.",
+    modules: [
+      { title: "eMAR", desc: "Every scheduled dose recorded as given, refused or omitted. Controlled and psychotropic medicines are flagged." },
+      { title: "PRN", desc: "Protocols with the minimum time between doses, and a record of whether each dose worked." },
+      { title: "Prescription reading", desc: "Take a photo of a prescription and AI drafts the medication entry. Staff check it before it's saved." },
+      { title: "Stock and ordering", desc: "Stock levels with reorder points, suppliers, purchase orders and deliveries." },
+      { title: "Controlled drugs register", desc: "Each controlled drug entry recorded in the register." },
+    ],
+  },
+  {
+    id: "staff",
+    name: "Staff",
+    lead: "Who's on, what they're trained for, and what needs doing.",
+    modules: [
+      { title: "Team and access", desc: "Staff records, with roles that decide what each person can see and change." },
+      { title: "Rota", desc: "Shifts by day and type, with agency shifts marked." },
+      { title: "Leave", desc: "Leave types, yearly balances and approvals." },
+      { title: "Training", desc: "Mandatory courses, how often they renew, and when each person's training expires." },
+      { title: "Skills matrix", desc: "Each person's skills, proficiency and certificates, with expiry dates." },
+      { title: "Recruitment", desc: "Job posts and applicants, interviews, and right-to-work and DBS check status." },
+      { title: "Tasks", desc: "Tasks with a priority and due date, linked to a resident when needed." },
+      { title: "Messages", desc: "A staff message board with channels and pinned posts." },
+    ],
+  },
+  {
+    id: "safety",
+    name: "Safety and compliance",
+    lead: "Evidence that's already there when the inspector asks.",
+    modules: [
+      { title: "Incidents", desc: "Incidents by type and severity, with follow-ups and a record of whether the GP, family and CQC were told." },
+      { title: "Safeguarding", desc: "Concerns by Care Act category, with the referral to the local authority, its reference and the outcome." },
+      { title: "Audits", desc: "Audits scored against the five CQC key questions, with actions, owners and due dates." },
+      { title: "Policies and accreditations", desc: "Policies with versions and review dates; accreditations with expiry dates." },
+      { title: "Audit trail", desc: "Who changed what, and when, across the system." },
+      { title: "Visitors", desc: "Visitor sign-in and sign-out, with a health screening question." },
+      { title: "Maintenance", desc: "Repairs by priority and location, assigned and tracked until fixed." },
+      { title: "Documents", desc: "Files for the home, residents and staff, with versions and expiry dates." },
+    ],
+  },
+  {
+    id: "home",
+    name: "Families and the business",
+    lead: "The parts of running a home that happen off the floor.",
+    modules: [
+      { title: "Enquiries", desc: "Bed enquiries with funding type and status, and pre-admission assessments." },
+      { title: "Billing", desc: "Funding sources (self-funded, local authority, NHS CHC), invoices and payments." },
+      { title: "GP and hospital", desc: "GP and hospital contacts, referrals and discharge summaries in one place." },
+      { title: "Family portal", desc: "Families sign in to see a care overview, current medicines, active care plans and key contacts." },
+      { title: "AI assistant", desc: "Ask questions about a resident, using their conditions and medicines. Answers are a starting point; staff make the decisions." },
+      { title: "Wearables and sensors", desc: "A fall alert becomes an incident and vitals go on the resident's record.", href: "/integrations" },
+    ],
+  },
 ];
+
+const notYet = [
+  "Barcode checks at the medicine round",
+  "Links to GP records (EMIS, SystmOne)",
+  "Electronic MAR sheets from pharmacies",
+  "Voice notes",
+  "E-signatures",
+  "Automatic reminders for expiring training",
+];
+
+const total = groups.reduce((n, g) => n + g.modules.length, 0);
 
 export default function FeaturesPage() {
   return (
     <SiteShell>
-
       <PageHero
-        eyebrow="30+ Modules Included"
-        title={<>Everything your <em className="italic" style={{ color: "var(--teal)" }}>care home needs</em></>}
-        lead={<>One platform. 30+ modules. Zero compromise. Built for the realities of UK care — from CQC inspections to midnight medication rounds.</>}
+        eyebrow="Features"
         align="center"
+        title={<>Everything here is <em className="italic" style={{ color: "var(--teal)" }}>in Cura today.</em></>}
+        lead={<>{total} parts of running a care home, in one place. If something isn&apos;t built yet, it&apos;s in the list at the bottom, not dressed up as a feature.</>}
       />
 
-      
-
-      <section className="pb-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {modules.map(({ icon: Icon, title, desc }, i) => (
-              <div key={i} className="lp-card rounded-2xl p-6 flex gap-4">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ background: i % 2 === 0 ? "rgba(13, 148, 136,0.1)" : "rgba(13, 148, 136,0.1)", border: i % 2 === 0 ? "1px solid rgba(13, 148, 136,0.2)" : "1px solid rgba(13, 148, 136,0.2)" }}>
-                  <Icon size={18} style={{ color: i % 2 === 0 ? "#0d9488" : "#0d9488" }} />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-sm mb-1" style={{ color: "var(--text-primary)" }}>{title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{desc}</p>
-                </div>
-              </div>
+      {/* Jump links to each group */}
+      <nav aria-label="Feature groups" className="pb-6">
+        <div className="lx-wrap">
+          <ul className="flex flex-wrap gap-2 justify-center">
+            {groups.map((g) => (
+              <li key={g.id}>
+                <a href={`#${g.id}`} className="ft-pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px]">
+                  {g.name}
+                  <span className="ft-count text-[12px]">{g.modules.length}</span>
+                </a>
+              </li>
             ))}
+          </ul>
+        </div>
+      </nav>
+
+      {groups.map((g) => (
+        <section key={g.id} id={g.id} className="ft-section py-12" aria-labelledby={`${g.id}-h`}>
+          <div className="lx-wrap grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-14">
+            <header className="lg:sticky lg:top-28 self-start">
+              <h2 id={`${g.id}-h`} className="text-[32px] md:text-[38px] leading-[1.08]" style={{ color: "var(--navy)" }}>{g.name}</h2>
+              <p className="text-[15px] mt-3 max-w-[32ch]" style={{ color: "var(--ink-2)" }}>{g.lead}</p>
+            </header>
+            <ul className="grid sm:grid-cols-2 gap-px rounded-3xl overflow-hidden" style={{ background: "var(--line)", border: "1px solid var(--line)" }}>
+              {g.modules.map((m) => (
+                <li key={m.title} className="p-6 md:p-7" style={{ background: "var(--paper)" }}>
+                  <h3 className="text-[17px] font-semibold" style={{ color: "var(--navy)" }}>
+                    {m.href ? (
+                      <Link href={m.href} className="ft-link inline-flex items-center gap-1.5">
+                        {m.title} <ArrowRight size={15} aria-hidden />
+                      </Link>
+                    ) : m.title}
+                  </h3>
+                  <p className="text-[15px] leading-relaxed mt-2" style={{ color: "var(--ink-2)" }}>{m.desc}</p>
+                </li>
+              ))}
+              {g.modules.length % 2 === 1 && <li aria-hidden className="hidden sm:block" style={{ background: "var(--paper)" }} />}
+            </ul>
+          </div>
+        </section>
+      ))}
+
+      {/* Not built yet */}
+      <section className="pt-12 pb-20" aria-labelledby="not-yet-h">
+        <div className="lx-wrap">
+          <div className="rounded-[28px] px-7 py-9 md:px-12 md:py-11 grid md:grid-cols-[1fr_1.4fr] gap-8 items-start" style={{ background: "var(--mint)" }}>
+            <div>
+              <h2 id="not-yet-h" className="text-[28px] md:text-[34px] leading-[1.12]" style={{ color: "var(--navy)" }}>Not built yet</h2>
+              <p className="text-[15px] mt-3" style={{ color: "var(--navy)" }}>
+                Things care homes often ask about that Cura doesn&apos;t do today. Tell us which matter to you and we&apos;ll build those first.
+              </p>
+            </div>
+            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+              {notYet.map((s) => (
+                <li key={s} className="flex gap-3 text-[15px]" style={{ color: "var(--navy)" }}>
+                  <span className="mt-[10px] w-2.5 h-[2px] shrink-0" style={{ background: "var(--teal)" }} aria-hidden />{s}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
+
     </SiteShell>
   );
 }
