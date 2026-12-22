@@ -9,7 +9,7 @@ import { useUser } from "@/context/UserContext";
 import LinkedDocuments from "@/components/documents/LinkedDocuments";
 import {
   Users, Plus, X, Save, Search, Shield, Edit2, Trash2,
-  CheckCircle, XCircle, Mail, Phone,
+  CheckCircle, XCircle, Mail, Phone, ShieldCheck,
 } from "lucide-react";
 
 const ROLES: { value: User["role"]; label: string; color: string; bg: string }[] = [
@@ -179,6 +179,8 @@ function UserModal({ user, onClose, onSaved }: {
             </div>
           </div>
 
+          {user && <TwoStepReset user={user} onReset={() => onSaved({ ...user, mfa_enabled: false })} />}
+
           {user && (
             <div style={{ borderTop: "1px solid var(--border)", paddingTop: "1rem" }}>
               <p className="text-xs mb-3 font-medium" style={{ color: "var(--text-muted)" }}>Documents</p>
@@ -201,6 +203,57 @@ function UserModal({ user, onClose, onSaved }: {
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** For staff who have lost their phone and their recovery codes. They set two-step login up again at next sign-in. */
+function TwoStepReset({ user, onReset }: { user: User; onReset: () => void }) {
+  const { toast } = useToast();
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const enabled = !!user.mfa_enabled;
+
+  async function reset() {
+    setBusy(true);
+    try {
+      const res = await authApi.mfaReset(user.id);
+      toast(res.detail);
+      onReset();
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Couldn't reset two-step login.", "error");
+    } finally { setBusy(false); setConfirming(false); }
+  }
+
+  return (
+    <div style={{ borderTop: "1px solid var(--border)", paddingTop: "1rem" }}>
+      <p className="text-xs mb-2 font-medium flex items-center gap-1.5" style={{ color: "var(--text-muted)" }}>
+        <ShieldCheck size={12} /> Two-step login: {enabled ? "on" : "off"}
+      </p>
+      {enabled && (
+        confirming ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs" style={{ color: "var(--text-secondary)" }}>
+              Only do this after checking it&apos;s really {user.first_name} asking.
+            </span>
+            <button type="button" disabled={busy} onClick={reset}
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg text-white disabled:opacity-50"
+              style={{ background: "var(--c-red)" }}>
+              {busy ? "Resetting…" : "Yes, reset"}
+            </button>
+            <button type="button" onClick={() => setConfirming(false)}
+              className="px-3 py-1.5 text-xs rounded-lg" style={{ color: "var(--text-muted)" }}>
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <button type="button" onClick={() => setConfirming(true)}
+            className="px-3 py-1.5 text-xs font-medium rounded-lg"
+            style={{ border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>
+            Reset for a lost phone
+          </button>
+        )
+      )}
     </div>
   );
 }

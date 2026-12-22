@@ -208,6 +208,7 @@ export interface User {
   care_home: number | null;
   is_active: boolean;
   is_group_admin?: boolean;
+  mfa_enabled?: boolean;
 }
 
 export interface GroupOversightHome {
