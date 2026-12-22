@@ -3,6 +3,7 @@ import OpenAI from "openai";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { ageBand, daysSince } from "@/lib/ai-privacy";
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   if (!process.env.OPENAI_API_KEY) {
@@ -55,15 +56,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 Higher scores indicate greater overall clinical risk requiring more intensive care.
 
 ## Resident Data
-Name: ${r.full_name}
-Age: ${r.age}
+Age: ${ageBand(r.age)}
 Fall risk: ${r.fall_risk}
 Pressure ulcer risk: ${r.pressure_ulcer_risk}
 Conditions: ${(r.conditions ?? []).map((c: { name: string }) => c.name).join(", ") || "None recorded"}
 Active medications: ${meds.length} (${controlledDrugs.length} controlled drugs)
 Recent medication refusals: ${refusals} / ${recentMAR.length} administrations
 Recent medication omissions: ${omissions} / ${recentMAR.length} administrations
-Days since admission: ${Math.floor((Date.now() - new Date(r.admission_date).getTime()) / 86400000)}
+Days since admission: ${daysSince(r.admission_date)}
 
 Respond with ONLY a JSON object in this exact format:
 {"score": <number 0-100>, "reasoning": "<one sentence explanation>"}`;
