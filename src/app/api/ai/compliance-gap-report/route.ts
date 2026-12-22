@@ -3,6 +3,7 @@ import OpenAI from "openai";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { Redactor, loadKnownNames } from "@/lib/ai-privacy";
 
 const DOMAIN_LABELS: Record<string, string> = {
   safe: "Safe", effective: "Effective", caring: "Caring",
@@ -36,18 +37,25 @@ export async function POST(req: NextRequest) {
     fetch(`${API_URL}/api/v1/compliance/actions/?status=open`, { headers: h }).then(r => r.json()),
   ]);
 
+  // Audit notes and actions are free text that can name residents or staff.
+  const names = new Redactor();
+  await loadKnownNames(names, (path) => fetch(`${API_URL}/api/v1/${path}`, { headers: h }).then(r => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json();
+  }));
+
   const audits = auditsRes.status === "fulfilled" ? (auditsRes.value.results ?? []) : [];
   const openActions = actionsRes.status === "fulfilled" ? (actionsRes.value.results ?? []) : [];
 
   const auditSummary = audits.length
     ? audits.map((a: { domain: string; score: number; rating: string; notes: string; audit_date: string }) =>
-        `- ${DOMAIN_LABELS[a.domain] ?? a.domain}: ${a.score}/100 (${a.rating.replace("_", " ")}) — audited ${new Date(a.audit_date).toLocaleDateString("en-GB")}${a.notes ? `, notes: ${a.notes}` : ""}`
+        `- ${DOMAIN_LABELS[a.domain] ?? a.domain}: ${a.score}/100 (${a.rating.replace("_", " ")}) — audited ${new Date(a.audit_date).toLocaleDateString("en-GB")}${a.notes ? `, notes: ${names.redact(a.notes)}` : ""}`
       ).join("\n")
     : "No audits recorded.";
 
   const actionsSummary = openActions.length
     ? openActions.slice(0, 10).map((a: { description: string; priority: string; due_date: string }) =>
-        `- [${a.priority.toUpperCase()}] ${a.description} (due: ${new Date(a.due_date).toLocaleDateString("en-GB")})`
+        `- [${a.priority.toUpperCase()}] ${names.redact(a.description)} (due: ${new Date(a.due_date).toLocaleDateString("en-GB")})`
       ).join("\n")
     : "No open remediation actions.";
 
@@ -115,5 +123,9 @@ Only propose actions for domains that have a recorded audit above. If no domains
       }).slice(0, 5)
     : [];
 
-  return NextResponse.json({ report: parsed.report ?? "", suggested_actions });
+  // Show staff the real names behind any labels the report repeats.
+  return NextResponse.json({
+    report: names.restore(parsed.report ?? ""),
+    suggested_actions: suggested_actions.map((a) => ({ ...a, description: names.restore(a.description) })),
+  });
 }

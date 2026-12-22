@@ -3,8 +3,9 @@ import OpenAI from "openai";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { Redactor, loadKnownNames, fullName } from "@/lib/ai-privacy";
 
-async function fetchCareHomeContext(token: string) {
+async function fetchCareHomeContext(token: string, names: Redactor) {
   const h = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
   const [residents, mar, plans, audits] = await Promise.allSettled([
     fetch(`${API_URL}/api/v1/residents/?is_active=true`, { headers: h }).then(r => r.json()),
@@ -19,7 +20,7 @@ async function fetchCareHomeContext(token: string) {
     const all = residents.value.results;
     const critical = all.filter((r: { fall_risk: string }) => r.fall_risk === "critical");
     const high = all.filter((r: { fall_risk: string }) => r.fall_risk === "high");
-    lines.push(`Residents: ${all.length} active total. Critical fall risk: ${critical.length} (${critical.map((r: { full_name: string }) => r.full_name).join(", ") || "none"}). High fall risk: ${high.length}.`);
+    lines.push(`Residents: ${all.length} active total. Critical fall risk: ${critical.length} (${critical.map((r: Record<string, unknown>) => names.add(fullName(r), "resident")).filter(Boolean).join(", ") || "none"}). High fall risk: ${high.length}.`);
   }
 
   if (mar.status === "fulfilled" && mar.value?.results) {
@@ -54,7 +55,8 @@ const SYSTEM_PROMPT = `You are Cura AI, an intelligent assistant for care home s
 - Staff scheduling, leave and training
 - Handover notes and clinical documentation
 
-You have access to live care home data provided below. Be concise, accurate and clinically appropriate. Always recommend involving qualified healthcare professionals for clinical decisions. Use UK English. Never fabricate resident names or clinical data not present in the context.`;
+You have access to live care home data provided below. Be concise, accurate and clinically appropriate. Always recommend involving qualified healthcare professionals for clinical decisions. Use UK English. Never fabricate clinical data not present in the context.
+People's names are replaced with labels such as "Resident A" or "Staff member B" before you see them. Refer to people only by these labels, exactly as written, and never guess or invent a real name.`;
 
 export async function POST(req: NextRequest) {
   if (!process.env.OPENAI_API_KEY) {
@@ -84,9 +86,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   }
 
+  // Names never leave Cura: swap them for labels, and back again in the reply.
+  const names = new Redactor();
+  const h = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+  await loadKnownNames(names, (path) => fetch(`${API_URL}/api/v1/${path}`, { headers: h }).then(r => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json();
+  }));
+
   let contextStr = "";
   try {
-    contextStr = await fetchCareHomeContext(token);
+    contextStr = await fetchCareHomeContext(token, names);
   } catch (err) {
     console.error("Failed to fetch care home context:", err);
   }
@@ -99,9 +109,9 @@ export async function POST(req: NextRequest) {
     { role: "system", content: systemWithContext },
     ...history.map((m: { role: string; content: string }) => ({
       role: m.role as "user" | "assistant",
-      content: m.content,
+      content: names.redact(m.content),
     })),
-    { role: "user", content: message },
+    { role: "user", content: names.redact(message) },
   ];
 
   const completion = await openai.chat.completions.create({
@@ -110,6 +120,6 @@ export async function POST(req: NextRequest) {
     messages,
   });
 
-  const response = completion.choices[0].message.content ?? "";
+  const response = names.restore(completion.choices[0].message.content ?? "");
   return NextResponse.json({ response });
 }
