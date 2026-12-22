@@ -202,7 +202,7 @@ export default function SecurityPage() {
                 We operate a responsible disclosure programme and work collaboratively with security
                 researchers who report potential vulnerabilities. If you believe you&apos;ve found a
                 security issue in Cura, please email{" "}
-                <a href="mailto:security@cura.com" style={{ color: "var(--c-teal)" }}>security@cura.com</a>{" "}
+                <a href="mailto:security@curacareplatform.co.uk" style={{ color: "var(--c-teal)" }}>security@curacareplatform.co.uk</a>{" "}
                .
               </p>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
@@ -253,7 +253,7 @@ export default function SecurityPage() {
               your due diligence. Ask and we will send them.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="mailto:security@cura.com"
+              <a href="mailto:security@curacareplatform.co.uk"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold transition-all"
                 style={{ background: "#ffffff", color: "var(--c-teal)" }}>
                 Ask for the security pack <ArrowRight size={16} />

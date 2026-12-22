@@ -346,3 +346,15 @@ label:has(> div > input.toggle-input:focus-visible) {
 @media (hover: hover) and (pointer: fine) {
   .pw-toggle:hover { color: var(--text-primary) !important; background: rgba(var(--fg-rgb), 0.06); }
 }
+
+/* ── Accessibility: links in running text (WCAG 1.4.1) ──────────
+   A link inside a sentence must not rely on colour alone. Styled
+   links (buttons, nav, cards) carry a class and are left alone. */
+p a:not([class]) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  p a:not([class]):hover { text-decoration-thickness: 2px; }
+}
