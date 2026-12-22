@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { MapPin, Briefcase, ArrowRight, Laptop, TrendingUp, Sun, Heart, BookOpen, PiggyBank, Send } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 
 const roles = [
   {
@@ -20,7 +20,7 @@ const roles = [
     department: "Design",
     type: "Full-time",
     description: "Shape the experience of a platform used by thousands of care professionals. You understand that great design in regulated environments must balance clarity, speed, and compliance — and you&apos;re excited by that constraint.",
-    departmentColor: "#10b981",
+    departmentColor: "#0d9488",
   },
   {
     title: "Customer Success Manager",
@@ -36,7 +36,7 @@ const roles = [
     department: "Sales",
     type: "Full-time",
     description: "Generate and qualify pipeline for our growing enterprise sales team. You'll become an expert in the care sector and open doors with care home operators, group managers, and procurement leads.",
-    departmentColor: "#10b981",
+    departmentColor: "#0d9488",
   },
   {
     title: "Implementation Consultant",
@@ -52,17 +52,17 @@ const roles = [
     department: "Clinical",
     type: "Full-time",
     description: "Bridge clinical practice and digital systems. You'll advise on care record standards, support CQC readiness features, and help our product team build tools that earn the trust of registered managers and nurses.",
-    departmentColor: "#10b981",
+    departmentColor: "#0d9488",
   },
 ];
 
 const perks = [
   { icon: Laptop,     title: "Remote-first",      description: "Work from anywhere in the UK. We have offices in London for when you want them.",              color: "#0d9488" },
-  { icon: TrendingUp, title: "Meaningful equity",  description: "Everyone gets options. We're building something ambitious and you should share in it.",          color: "#10b981" },
-  { icon: Sun,        title: "35 days holiday",    description: "25 days annual leave plus UK bank holidays and an extra week we close over Christmas.",          color: "#10b981" },
+  { icon: TrendingUp, title: "Meaningful equity",  description: "Everyone gets options. We're building something ambitious and you should share in it.",          color: "#0d9488" },
+  { icon: Sun,        title: "35 days holiday",    description: "25 days annual leave plus UK bank holidays and an extra week we close over Christmas.",          color: "#0d9488" },
   { icon: Heart,      title: "Private healthcare", description: "Full private medical and dental cover for you and your dependants from day one.",                color: "#0d9488" },
   { icon: BookOpen,   title: "L&D budget",         description: "£1,500 per year to spend on courses, conferences, books, and certifications.",                  color: "#0d9488" },
-  { icon: PiggyBank,  title: "Enhanced pension",   description: "5% employer contribution on top of the statutory minimum, because the future matters.",          color: "#10b981" },
+  { icon: PiggyBank,  title: "Enhanced pension",   description: "5% employer contribution on top of the statutory minimum, because the future matters.",          color: "#0d9488" },
 ];
 
 const fadeUp = {
@@ -72,35 +72,16 @@ const fadeUp = {
 
 export default function CareersPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="relative pt-32 pb-24 overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 text-sm font-medium"
-            style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.3)", color: "#0d9488" }}>
-            <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#0d9488" }} />
-            We&apos;re hiring
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}
-            className="lp-serif text-5xl lg:text-6xl font-extrabold leading-tight mb-6" style={{ color: "var(--text-primary)" }}>
-            Help us transform<br />
-            <span style={{ color: "#0d9488" }}>care across the UK</span>
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-xl max-w-2xl mx-auto leading-relaxed mb-10" style={{ color: "var(--text-muted)" }}>
-            Join a remote-first team on a mission to give care professionals back their time — so they can focus on the people who need them most.
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3 }}>
-            <a href="#open-roles"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white text-lg"
-              style={{ background: "#0d9488" }}>
-              See open roles <ArrowRight size={18} />
-            </a>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="We're hiring"
+        title={<>Help us transform <em className="italic" style={{ color: "var(--teal)" }}>care across the UK</em></>}
+        lead={<>Join a remote-first team on a mission to give care professionals back their time — so they can focus on the people who need them most.</>}
+        align="center"
+      >
+        <a href="#open-roles" className="lx-btn lx-btn-navy">See open roles <ArrowRight size={16} /></a>
+      </PageHero>
 
       <section className="py-20" style={{ background: "var(--bg-card)", borderTop: "1px solid var(--border)" }}>
         <div className="max-w-7xl mx-auto px-6">
@@ -122,9 +103,9 @@ export default function CareersPage() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { value: "60+",          label: "Team members",   color: "#0d9488" },
-                { value: "Remote-first", label: "Working style",  color: "#10b981" },
+                { value: "Remote-first", label: "Working style",  color: "#0d9488" },
                 { value: "Series A",     label: "Funding stage",  color: "#0d9488" },
-                { value: "4.8★",         label: "Glassdoor rating", color: "#10b981" },
+                { value: "4.8★",         label: "Glassdoor rating", color: "#0d9488" },
               ].map((item, i) => (
                 <motion.div key={item.label} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
                   className="lp-card rounded-2xl p-5">
@@ -222,7 +203,6 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

@@ -59,18 +59,18 @@ interface StaffMember { id: number; full_name: string; avatar?: string | null; }
 type Tab = "stock" | "controlled" | "suppliers" | "orders";
 
 const ORDER_STATUS_CFG: Record<PurchaseOrder["status"], { label: string; color: string; bg: string }> = {
-  draft:      { label: "Draft",      color: "#9ca3af", bg: "rgba(156,163,175,0.12)" },
+  draft:      { label: "Draft",      color: "var(--text-muted)", bg: "rgba(138, 141, 166,0.12)" },
   submitted:  { label: "Submitted",  color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" },
-  confirmed:  { label: "Confirmed",  color: "var(--c-teal2)", bg: "rgba(45,212,191,0.12)" },
-  dispatched: { label: "Dispatched", color: "#818cf8", bg: "rgba(129,140,248,0.12)" },
-  delivered:  { label: "Delivered",  color: "var(--c-green)", bg: "rgba(52,211,153,0.12)" },
+  confirmed:  { label: "Confirmed",  color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
+  dispatched: { label: "Dispatched", color: "var(--c-violet)", bg: "rgba(139, 123, 224,0.12)" },
+  delivered:  { label: "Delivered",  color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)" },
   cancelled:  { label: "Cancelled",  color: "var(--c-red)", bg: "rgba(239,68,68,0.12)" },
 };
 const ORDER_STATUS_FLOW: PurchaseOrder["status"][] = ["draft", "submitted", "confirmed", "dispatched", "delivered"];
 
 const ENTRY_TYPE_CFG = {
-  received:     { label: "Received",     color: "var(--c-green)", bg: "rgba(52,211,153,0.12)" },
-  administered: { label: "Administered", color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)" },
+  received:     { label: "Received",     color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)" },
+  administered: { label: "Administered", color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
   destroyed:    { label: "Destroyed",    color: "var(--c-red)", bg: "rgba(239,68,68,0.12)"  },
   returned:     { label: "Returned",     color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" },
 } as const;
@@ -78,7 +78,7 @@ const ENTRY_TYPE_CFG = {
 const inputStyle = {
   background: "rgba(var(--fg-rgb),0.05)",
   border: "1px solid rgba(var(--fg-rgb),0.1)",
-  color: "rgba(var(--fg-rgb),0.8)",
+  color: "var(--text-primary)",
 } as const;
 
 export default function PharmacyPage() {
@@ -432,7 +432,7 @@ export default function PharmacyPage() {
 
           {stockLoading ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+              <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
             </div>
           ) : stock.length === 0 ? (
             <EmptyState icon={Package} title="No medication stock" description="Add a stock item to get started."
@@ -441,7 +441,7 @@ export default function PharmacyPage() {
             <div className="space-y-2">
               {stock.map(item => (
                 <div key={item.id} className="rounded-2xl p-4"
-                  style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -501,7 +501,7 @@ export default function PharmacyPage() {
 
           {cdLoading ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+              <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
             </div>
           ) : cdEntries.length === 0 ? (
             <EmptyState icon={FlaskConical} title="No controlled drug entries" description="Record an entry to get started."
@@ -512,7 +512,7 @@ export default function PharmacyPage() {
                 const cfg = ENTRY_TYPE_CFG[entry.entry_type] ?? ENTRY_TYPE_CFG.administered;
                 return (
                   <div key={entry.id} className="rounded-2xl p-4"
-                    style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+                    style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -534,19 +534,19 @@ export default function PharmacyPage() {
                           )}
                         </div>
                         {entry.notes && (
-                          <p className="text-xs mt-1" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>{entry.notes}</p>
+                          <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>{entry.notes}</p>
                         )}
                         <div className="flex items-center gap-3 mt-1 flex-wrap">
                           {entry.recorded_by_name && (
-                            <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>
+                            <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                               Recorded by: {entry.recorded_by_name}
                             </span>
                           )}
                           {entry.witnessed_by_name && (
-                            <span className="text-xs flex items-center gap-1" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>
+                            <span className="text-xs flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
                               Witnessed by: {entry.witnessed_by_name}
                               {entry.witness_method === "face_match" && (
-                                <span className="px-1.5 py-0.5 rounded font-medium" style={{ background: "rgba(52,211,153,0.12)", color: "var(--c-green)" }}>
+                                <span className="px-1.5 py-0.5 rounded font-medium" style={{ background: "rgba(92, 201, 181,0.12)", color: "var(--c-green)" }}>
                                   Face verified{entry.witness_confidence ? ` ${Math.round(entry.witness_confidence * 100)}%` : ""}
                                 </span>
                               )}
@@ -555,10 +555,10 @@ export default function PharmacyPage() {
                         </div>
                       </div>
                       <div className="text-right flex-shrink-0">
-                        <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                        <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                           {new Date(entry.recorded_at).toLocaleDateString("en-GB")}
                         </div>
-                        <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.25)" }}>
+                        <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                           {new Date(entry.recorded_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
                         </div>
                       </div>
@@ -589,7 +589,7 @@ export default function PharmacyPage() {
 
           {ordersLoading ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+              <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
             </div>
           ) : orders.length === 0 ? (
             <EmptyState icon={Truck} title="No purchase orders" description="Generate a draft order from your low-stock items to get started."
@@ -602,7 +602,7 @@ export default function PharmacyPage() {
                 const nextStatus = nextIdx >= 0 ? ORDER_STATUS_FLOW[nextIdx + 1] : undefined;
                 return (
                   <div key={order.id} className="rounded-2xl p-4"
-                    style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+                    style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -614,15 +614,15 @@ export default function PharmacyPage() {
                         )}
                         <div className="mt-2 space-y-1">
                           {order.items?.map(item => (
-                            <div key={item.id} className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>
+                            <div key={item.id} className="text-xs" style={{ color: "var(--text-muted)" }}>
                               {item.medication_name} × {item.quantity_ordered} {item.unit}
                             </div>
                           ))}
                         </div>
-                        {order.notes && <p className="text-xs mt-1" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>{order.notes}</p>}
+                        {order.notes && <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>{order.notes}</p>}
                       </div>
                       <div className="text-right flex-shrink-0 space-y-2">
-                        <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                        <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                           {new Date(order.created_at).toLocaleDateString("en-GB")}
                         </div>
                         {nextStatus && (
@@ -659,7 +659,7 @@ export default function PharmacyPage() {
 
           {suppliersLoading ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+              <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
             </div>
           ) : suppliers.length === 0 ? (
             <EmptyState icon={Building2} title="No suppliers" description="Add a supplier to get started."
@@ -668,14 +668,14 @@ export default function PharmacyPage() {
             <div className="space-y-2">
               {suppliers.map(sup => (
                 <div key={sup.id} className="rounded-2xl p-4"
-                  style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-sm font-semibold text-white">{sup.name}</span>
                         {!sup.is_active && (
                           <span className="text-xs px-2 py-0.5 rounded-full"
-                            style={{ background: "rgba(107,114,128,0.15)", color: "#6b7280" }}>Inactive</span>
+                            style={{ background: "rgba(110, 113, 137,0.15)", color: "var(--text-muted)" }}>Inactive</span>
                         )}
                       </div>
                       <div className="flex items-center gap-4 flex-wrap">
@@ -691,10 +691,10 @@ export default function PharmacyPage() {
                         )}
                       </div>
                       {sup.address && (
-                        <div className="text-xs mt-0.5" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>{sup.address}</div>
+                        <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>{sup.address}</div>
                       )}
                     </div>
-                    <div className="text-xs flex-shrink-0" style={{ color: "rgba(var(--fg-rgb),0.25)" }}>
+                    <div className="text-xs flex-shrink-0" style={{ color: "var(--text-muted)" }}>
                       {new Date(sup.created_at).toLocaleDateString("en-GB")}
                     </div>
                   </div>
@@ -713,7 +713,7 @@ export default function PharmacyPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Stock Item</h3>
-              <button onClick={() => setShowStockModal(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}><X size={18} /></button>
+              <button onClick={() => setShowStockModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
@@ -751,7 +751,7 @@ export default function PharmacyPage() {
                 },
               ].map(({ label, el }) => (
                 <div key={label}>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>{label}</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>{label}</label>
                   {el}
                 </div>
               ))}
@@ -759,7 +759,7 @@ export default function PharmacyPage() {
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowStockModal(false)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
                 Cancel
               </button>
               <button onClick={handleSaveStock} disabled={savingStock || !stockForm.medication_name}
@@ -780,7 +780,7 @@ export default function PharmacyPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add CD Register Entry</h3>
-              <button onClick={() => setShowCdModal(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}><X size={18} /></button>
+              <button onClick={() => setShowCdModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
@@ -837,7 +837,7 @@ export default function PharmacyPage() {
                 },
               ].map(({ label, el }) => (
                 <div key={label}>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>{label}</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>{label}</label>
                   {el}
                 </div>
               ))}
@@ -854,7 +854,7 @@ export default function PharmacyPage() {
             <div className="flex gap-3 mt-5">
               <button onClick={() => { setShowCdModal(false); resetCdForm(); }}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
                 Cancel
               </button>
               <button onClick={handleSaveCd}
@@ -876,7 +876,7 @@ export default function PharmacyPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Supplier</h3>
-              <button onClick={() => setShowSupplierModal(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}><X size={18} /></button>
+              <button onClick={() => setShowSupplierModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
@@ -907,7 +907,7 @@ export default function PharmacyPage() {
                 },
               ].map(({ label, el }) => (
                 <div key={label}>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>{label}</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>{label}</label>
                   {el}
                 </div>
               ))}
@@ -915,7 +915,7 @@ export default function PharmacyPage() {
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowSupplierModal(false)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
                 Cancel
               </button>
               <button onClick={handleSaveSupplier} disabled={savingSupplier || !supplierForm.name}

@@ -10,11 +10,11 @@ import { ClipboardList, Plus, X, Save, CheckCircle, ChevronLeft, ChevronRight } 
 const SHIFT_CONFIG = {
   day:     { color: "var(--c-amber)", bg: "rgba(250,204,21,0.12)",  label: "Day",     icon: "☀️" },
   evening: { color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)",   label: "Evening", icon: "🌆" },
-  night:   { color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)",   label: "Night",   icon: "🌙" },
+  night:   { color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)",   label: "Night",   icon: "🌙" },
 } as const;
 
 const PRIORITY = {
-  normal:   { color: "rgba(var(--fg-rgb),0.5)",  bg: "rgba(var(--fg-rgb),0.06)",  label: "Normal" },
+  normal:   { color: "var(--text-muted)",  bg: "rgba(var(--fg-rgb),0.06)",  label: "Normal" },
   urgent:   { color: "var(--c-amber)",                bg: "rgba(250,204,21,0.12)",   label: "Urgent" },
   critical: { color: "var(--c-red)",                bg: "rgba(239,68,68,0.12)",    label: "Critical" },
 } as const;
@@ -95,7 +95,7 @@ function CreateNoteModal({ residents, date, onClose, onCreated }: {
         </div>
 
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-[var(--c-red)]">{error}</p>}
           <div className="grid grid-cols-2 gap-3">
             <Field label="Shift">
               <select className={inputCls} style={inputStyle} value={form.shift}
@@ -131,7 +131,7 @@ function CreateNoteModal({ residents, date, onClose, onCreated }: {
                       className="text-xs px-2.5 py-1 rounded-full transition-colors"
                       style={{
                         background: selected ? "rgba(13, 148, 136,0.25)" : "rgba(var(--fg-rgb),0.05)",
-                        color: selected ? "var(--c-teal)" : "rgba(var(--fg-rgb),0.5)",
+                        color: selected ? "var(--c-teal)" : "var(--text-muted)",
                         border: `1px solid ${selected ? "rgba(13, 148, 136,0.4)" : "rgba(var(--fg-rgb),0.08)"}`,
                       }}>
                       {r.full_name}
@@ -215,7 +215,7 @@ export default function HandoverClient({ initialNotes, residents }: Props) {
       <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-            <ClipboardList size={22} style={{ color: "#0d9488" }} /> Handover
+            <ClipboardList size={22} style={{ color: "var(--c-teal)" }} /> Handover
           </h1>
           <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
             {notes.length} note{notes.length !== 1 ? "s" : ""} · {dateLabel}
@@ -256,7 +256,7 @@ export default function HandoverClient({ initialNotes, residents }: Props) {
 
       {loadingDate ? (
         <div className="flex justify-center py-16">
-          <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+          <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -301,12 +301,12 @@ export default function HandoverClient({ initialNotes, residents }: Props) {
                             {!isRead && (
                               <button onClick={() => markRead(note.id)}
                                 className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-lg flex-shrink-0"
-                                style={{ background: "rgba(52,211,153,0.1)", color: "var(--c-green)", border: "1px solid rgba(52,211,153,0.2)" }}>
+                                style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-green)", border: "1px solid rgba(92, 201, 181,0.2)" }}>
                                 <CheckCircle size={10} /> Mark read
                               </button>
                             )}
                             {isRead && (
-                              <span className="text-xs flex-shrink-0" style={{ color: "rgba(52,211,153,0.5)" }}>
+                              <span className="text-xs flex-shrink-0" style={{ color: "rgba(92, 201, 181,0.5)" }}>
                                 <CheckCircle size={11} className="inline" />
                               </span>
                             )}

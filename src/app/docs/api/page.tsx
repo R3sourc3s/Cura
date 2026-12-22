@@ -1,5 +1,5 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import { API_URL } from "@/lib/config";
 import { Key, Webhook, Terminal, ShieldCheck, ArrowRight, ExternalLink } from "lucide-react";
 
@@ -27,19 +27,17 @@ function CodeBlock({ children }: { children: string }) {
 
 export default function PartnerApiDocsPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-16 px-6">
+      <PageHero
+        eyebrow="Developer Docs"
+        title={<>Partner API Reference</>}
+        lead={<>A real, open REST API — not just a marketing claim. Generate a key from your Cura dashboard under <strong>Integrations</strong>, then read and write directly against your care home&apos;s data.</>}
+      />
+
+      <section className="pt-2 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
-          <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>Developer Docs</p>
-          <h1 className="lp-serif text-4xl lg:text-5xl font-bold mb-5" style={{ color: "var(--text-primary)" }}>
-            Partner API Reference
-          </h1>
-          <p className="text-lg max-w-2xl" style={{ color: "var(--text-muted)" }}>
-            A real, open REST API — not just a marketing claim. Generate a key from your Cura dashboard
-            under <strong>Integrations</strong>, then read and write directly against your care home&apos;s data.
-          </p>
+          
           <div className="flex flex-wrap gap-3 mt-8">
             <a href={`${API_URL}/api/partner/v1/docs/`} target="_blank" rel="noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white"
@@ -78,8 +76,8 @@ export default function PartnerApiDocsPage() {
           {/* Endpoints */}
           <div className="lp-card rounded-2xl p-8">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(16,185,129,0.1)" }}>
-                <Terminal size={16} style={{ color: "#10b981" }} />
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(13, 148, 136,0.1)" }}>
+                <Terminal size={16} style={{ color: "#0d9488" }} />
               </div>
               <h2 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Endpoints</h2>
             </div>
@@ -87,7 +85,7 @@ export default function PartnerApiDocsPage() {
               {ENDPOINTS.map((e) => (
                 <div key={e.path} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 py-2.5" style={{ borderBottom: "1px solid var(--border)" }}>
                   <span className="text-xs font-mono font-bold px-2 py-1 rounded flex-shrink-0 w-fit"
-                    style={{ background: e.method === "GET" ? "rgba(13,148,136,0.1)" : "rgba(245,158,11,0.12)", color: e.method === "GET" ? "#0d9488" : "#f59e0b" }}>
+                    style={{ background: e.method === "GET" ? "rgba(13,148,136,0.1)" : "rgba(245,158,11,0.12)", color: e.method === "GET" ? "#0d9488" : "#b7791f" }}>
                     {e.method}
                   </span>
                   <code className="text-sm flex-shrink-0" style={{ color: "var(--text-primary)" }}>{e.path}</code>
@@ -100,8 +98,8 @@ export default function PartnerApiDocsPage() {
           {/* Webhooks */}
           <div className="lp-card rounded-2xl p-8">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(124,58,237,0.1)" }}>
-                <Webhook size={16} style={{ color: "#7c3aed" }} />
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(109, 79, 209,0.1)" }}>
+                <Webhook size={16} style={{ color: "#6d4fd1" }} />
               </div>
               <h2 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Webhooks</h2>
             </div>
@@ -138,7 +136,6 @@ assert hmac.compare_digest(signature, expected)`}</CodeBlock>
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

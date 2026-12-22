@@ -1,5 +1,5 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 
 const sections = [
   { id: "introduction",           title: "1. Introduction & Who We Are" },
@@ -19,26 +19,20 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-24">
+      <PageHero
+        eyebrow="Legal"
+        title={<>Privacy Policy</>}
+        meta={<>Last updated: June 2026 &nbsp;&middot;&nbsp; Cura Ltd, registered in England &amp; Wales</>}
+      />
+
+      <section className="pt-2 pb-24">
         <div className="max-w-4xl mx-auto px-6">
 
           {/* Header */}
           <div className="mb-12">
-            <span
-              className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold mb-6"
-              style={{ background: "rgba(13, 148, 136,0.1)", color: "#0d9488", border: "1px solid rgba(13, 148, 136,0.25)" }}
-            >
-              Legal
-            </span>
-            <h1 className="lp-serif text-4xl lg:text-5xl font-bold mb-4 leading-tight" style={{ color: "var(--text-primary)" }}>
-              Privacy Policy
-            </h1>
-            <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-              Last updated: June 2026 &nbsp;&middot;&nbsp; Cura Ltd, registered in England &amp; Wales
-            </p>
+            
           </div>
 
           {/* Table of Contents */}
@@ -244,7 +238,6 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

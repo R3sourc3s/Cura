@@ -121,10 +121,10 @@ function ResetPasswordContent() {
             )}
 
             <button type="submit" disabled={loading}
-              className="w-full py-3 px-4 rounded-xl font-semibold text-sm text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: "#0d9488" }}
-              onMouseEnter={e => { if (!loading) (e.currentTarget as HTMLButtonElement).style.background = "#0f766e"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "#0d9488"; }}>
+              className="w-full py-3 px-4 rounded-full font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ background: "var(--btn-primary-bg)", color: "var(--btn-primary-fg)" }}
+              onMouseEnter={e => { if (!loading) (e.currentTarget as HTMLButtonElement).style.background = "var(--btn-primary-hover)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--btn-primary-bg)"; }}>
               {loading ? "Resetting…" : "Reset password"}
             </button>
           </form>
@@ -140,7 +140,7 @@ export default function ResetPasswordPage() {
       <div className="w-full max-w-md">
         <div className="flex items-center justify-between mb-10">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "#0d9488" }}>
+            <div className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: "#0f766e" }}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M8 2C4.686 2 2 4.686 2 8s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6zm0 2.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm0 7.75A4.5 4.5 0 013.75 10c0-1.5 2.25-2.325 4.25-2.325S12.25 8.5 12.25 10A4.5 4.5 0 018 12.25z" fill="white"/>
               </svg>

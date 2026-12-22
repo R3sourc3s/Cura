@@ -50,11 +50,11 @@ export default function Testimonials() {
               transition={{ delay: i * 0.12 }}
               className="lp-card rounded-2xl p-8 flex flex-col"
             >
-              <Quote size={20} style={{ color: "#10b981", marginBottom: "16px" }} />
+              <Quote size={20} style={{ color: "var(--c-teal)", marginBottom: "16px" }} />
               <p className="text-sm leading-relaxed flex-1 mb-6" style={{ color: "var(--text-secondary)" }}>&ldquo;{t.quote}&rdquo;</p>
               <div className="flex items-center gap-3 pt-5" style={{ borderTop: "1px solid var(--border)" }}>
                 <div className="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
-                  style={{ background: "rgba(13, 148, 136,0.12)", color: "#0d9488" }}>
+                  style={{ background: "rgba(13, 148, 136,0.12)", color: "var(--c-teal)" }}>
                   {t.initials}
                 </div>
                 <div>

@@ -16,7 +16,7 @@ interface MAREntry {
 interface Resident { id: number; full_name: string; }
 
 const STATUS_CFG = {
-  given:   { icon: CheckCircle, color:"var(--c-green)", bg:"rgba(52,211,153,0.15)",  label:"Given" },
+  given:   { icon: CheckCircle, color:"var(--c-green)", bg:"rgba(92, 201, 181,0.15)",  label:"Given" },
   pending: { icon: Clock,       color:"var(--c-orange)", bg:"rgba(251,146,60,0.15)",  label:"Pending" },
   refused: { icon: XCircle,     color:"var(--c-red)", bg:"rgba(239,68,68,0.15)",   label:"Refused" },
   omitted: { icon: XCircle,     color:"var(--c-teal)", bg:"rgba(13, 148, 136,0.15)",  label:"Omitted" },
@@ -70,7 +70,7 @@ export default function MARPage() {
     <div className="space-y-5 max-w-6xl mx-auto">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background:"rgba(45, 212, 191,0.12)", border:"1px solid rgba(45, 212, 191,0.2)" }}>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background:"rgba(92, 201, 181,0.12)", border:"1px solid rgba(92, 201, 181,0.2)" }}>
             <Table2 size={16} style={{ color:"var(--c-teal2)" }} />
           </div>
           <div><h1 className="text-lg font-bold text-white">MAR Chart</h1><p className="text-xs" style={{ color:"var(--text-muted)" }}>Medication administration record</p></div>
@@ -146,7 +146,7 @@ export default function MARPage() {
                     return (
                       <td key={t} className="px-3 py-3 text-center">
                         <div className="w-8 h-8 rounded-lg flex items-center justify-center mx-auto" title={entry ? `${cfg?.label} by ${entry.administered_by_name ?? "—"}` : "Pending"}
-                          style={{ background: cfg ? cfg.bg : "rgba(251,146,60,0.12)", border: `1px solid ${cfg ? cfg.color + "40" : "rgba(251,146,60,0.3)"}` }}>
+                          style={{ background: cfg ? cfg.bg : "rgba(251,146,60,0.12)", border: `1px solid ${cfg ? `color-mix(in srgb, ${cfg.color} 25%, transparent)` : "rgba(251,146,60,0.3)"}` }}>
                           {cfg ? <cfg.icon size={13} style={{ color:cfg.color }} /> : <Clock size={13} style={{ color:"var(--c-orange)" }} />}
                         </div>
                       </td>

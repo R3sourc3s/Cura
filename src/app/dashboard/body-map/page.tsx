@@ -195,7 +195,7 @@ export default function BodyMapPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background:"rgba(45, 212, 191,0.12)", border:"1px solid rgba(45, 212, 191,0.2)" }}>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background:"rgba(92, 201, 181,0.12)", border:"1px solid rgba(92, 201, 181,0.2)" }}>
             <Stethoscope size={16} style={{ color:"var(--c-teal2)" }} />
           </div>
           <div>
@@ -238,7 +238,7 @@ export default function BodyMapPage() {
                       setSelectedWound(null);
                     }}
                       className="flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all relative capitalize"
-                      style={{ background: active ? "rgba(45, 212, 191,0.2)" : "transparent", color: active ? "var(--c-teal2)" : "var(--text-muted)", border: active ? "1px solid rgba(45, 212, 191,0.3)" : "1px solid transparent" }}>
+                      style={{ background: active ? "rgba(92, 201, 181,0.2)" : "transparent", color: active ? "var(--c-teal2)" : "var(--text-muted)", border: active ? "1px solid rgba(92, 201, 181,0.3)" : "1px solid transparent" }}>
                       {sec}
                       {totalActive > 0 && (
                         <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 rounded-full text-[9px] font-bold flex items-center justify-center"
@@ -257,7 +257,7 @@ export default function BodyMapPage() {
                   return (
                     <button key={s.id} onClick={() => { setSide(s.id); setSelectedWound(null); }}
                       className="flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all relative"
-                      style={{ background: active ? "rgba(45, 212, 191,0.2)" : "transparent", color: active ? "var(--c-teal2)" : "var(--text-muted)", border: active ? "1px solid rgba(45, 212, 191,0.3)" : "1px solid transparent" }}>
+                      style={{ background: active ? "rgba(92, 201, 181,0.2)" : "transparent", color: active ? "var(--c-teal2)" : "var(--text-muted)", border: active ? "1px solid rgba(92, 201, 181,0.3)" : "1px solid transparent" }}>
                       {s.label}
                       {cnt > 0 && (
                         <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 rounded-full text-[9px] font-bold flex items-center justify-center"
@@ -303,7 +303,7 @@ export default function BodyMapPage() {
                 return (
                   <button key={s.id} onClick={() => { setSection("body"); setSide(s.id); setSelectedWound(null); }}
                     className="rounded-xl p-2 text-center transition-all"
-                    style={{ background: side === s.id ? "rgba(45, 212, 191,0.1)" : "var(--bg-card)", border: `1px solid ${side === s.id ? "rgba(45, 212, 191,0.25)" : "var(--border)"}` }}>
+                    style={{ background: side === s.id ? "rgba(92, 201, 181,0.1)" : "var(--bg-card)", border: `1px solid ${side === s.id ? "rgba(92, 201, 181,0.25)" : "var(--border)"}` }}>
                     <div className="text-base font-bold" style={{ color: active > 0 ? "var(--c-red)" : "var(--c-green)" }}>{active}</div>
                     <div className="text-xs" style={{ color:"var(--text-muted)" }}>{s.label}</div>
                     {total > active && <div className="text-xs" style={{ color:"var(--text-muted)" }}>{total-active} healed</div>}
@@ -320,7 +320,7 @@ export default function BodyMapPage() {
                 return (
                   <button key={s.id} onClick={() => { setSection("head"); setSide(s.id); setSelectedWound(null); }}
                     className="rounded-xl p-2 text-center transition-all"
-                    style={{ background: side === s.id ? "rgba(45, 212, 191,0.1)" : "var(--bg-card)", border: `1px solid ${side === s.id ? "rgba(45, 212, 191,0.25)" : "var(--border)"}` }}>
+                    style={{ background: side === s.id ? "rgba(92, 201, 181,0.1)" : "var(--bg-card)", border: `1px solid ${side === s.id ? "rgba(92, 201, 181,0.25)" : "var(--border)"}` }}>
                     <div className="text-base font-bold" style={{ color: active > 0 ? "var(--c-red)" : "var(--c-green)" }}>{active}</div>
                     <div className="text-xs" style={{ color:"var(--text-muted)" }}>{s.label}</div>
                     {total > active && <div className="text-xs" style={{ color:"var(--text-muted)" }}>{total-active} healed</div>}
@@ -359,7 +359,7 @@ export default function BodyMapPage() {
                         const isSelected = selectedWound?.id === w.id;
                         return (
                           <button key={w.id} onClick={() => setSelectedWound(isSelected ? null : w)} className="w-full text-left rounded-xl px-3 py-2.5 transition-all"
-                            style={{ background: isSelected ? "rgba(45, 212, 191,0.08)" : "var(--bg-card)", border: `1px solid ${isSelected ? "rgba(45, 212, 191,0.3)" : "var(--border)"}` }}>
+                            style={{ background: isSelected ? "rgba(92, 201, 181,0.08)" : "var(--bg-card)", border: `1px solid ${isSelected ? "rgba(92, 201, 181,0.3)" : "var(--border)"}` }}>
                             <div className="flex items-center gap-2">
                               <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: gradeColor(w.grade), opacity: w.is_active ? 1 : 0.4 }} />
                               <div className="flex-1 min-w-0">
@@ -370,7 +370,7 @@ export default function BodyMapPage() {
                                   <span className="text-xs px-1.5 py-0.5 rounded" style={{ background:"var(--bg-card)", color:"var(--text-muted)" }}>
                                     {GRADE_LABEL[w.grade] ?? w.grade}
                                   </span>
-                                  {!w.is_active && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background:"rgba(52,211,153,0.1)", color:"var(--c-green)" }}>Healed</span>}
+                                  {!w.is_active && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background:"rgba(92, 201, 181,0.1)", color:"var(--c-green)" }}>Healed</span>}
                                 </div>
                                 <div className="text-xs mt-0.5" style={{ color:"var(--text-muted)" }}>
                                   First observed {new Date(w.first_observed).toLocaleDateString("en-GB")}
@@ -395,7 +395,7 @@ export default function BodyMapPage() {
                           const isHead = s.id.startsWith("head-");
                           return (
                             <button key={s.id} onClick={() => { setSection(isHead ? "head" : "body"); setSide(s.id); setSelectedWound(null); }}
-                              className="mr-2 underline" style={{ color:"rgba(45, 212, 191,0.7)" }}>
+                              className="mr-2 underline" style={{ color:"rgba(92, 201, 181,0.7)" }}>
                               {n} on {isHead ? `head ${s.label.toLowerCase()}` : s.label.toLowerCase()}
                             </button>
                           );
@@ -407,7 +407,7 @@ export default function BodyMapPage() {
 
                 {/* Wound detail */}
                 {selectedWound && (
-                  <div className="rounded-2xl p-4 space-y-4" style={{ background:"rgba(45, 212, 191,0.04)", border:"1px solid rgba(45, 212, 191,0.15)" }}>
+                  <div className="rounded-2xl p-4 space-y-4" style={{ background:"rgba(92, 201, 181,0.04)", border:"1px solid rgba(92, 201, 181,0.15)" }}>
                     <div className="flex items-start justify-between">
                       <div>
                         <h3 className="text-sm font-bold text-white">{WOUND_TYPE_LABEL[selectedWound.wound_type] ?? selectedWound.wound_type}</h3>
@@ -420,13 +420,13 @@ export default function BodyMapPage() {
                         {selectedWound.is_active && (
                           <button onClick={() => handleMarkHealed(selectedWound.id)}
                             className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg"
-                            style={{ background:"rgba(52,211,153,0.1)", color:"var(--c-green)", border:"1px solid rgba(52,211,153,0.2)" }}>
+                            style={{ background:"rgba(92, 201, 181,0.1)", color:"var(--c-green)", border:"1px solid rgba(92, 201, 181,0.2)" }}>
                             <CheckCircle size={11} /> Mark Healed
                           </button>
                         )}
                         <button onClick={() => setShowAddAssessment(true)}
                           className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg"
-                          style={{ background:"rgba(45, 212, 191,0.1)", color:"var(--c-teal2)", border:"1px solid rgba(45, 212, 191,0.2)" }}>
+                          style={{ background:"rgba(92, 201, 181,0.1)", color:"var(--c-teal2)", border:"1px solid rgba(92, 201, 181,0.2)" }}>
                           <Plus size={11} /> Assessment
                         </button>
                         <button onClick={() => { setDeleteModal({ wound: selectedWound }); setDeleteReason(""); }}
@@ -476,7 +476,7 @@ export default function BodyMapPage() {
       {/* Add wound modal */}
       {showAddWound && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
-          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(45, 212, 191,0.25)" }}>
+          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Wound — {[...BODY_SIDES, ...HEAD_SIDES].find(s=>s.id===side)?.label ?? side}{side.startsWith("head-") ? " (Head)" : ""}</h3>
               <button onClick={() => { setShowAddWound(false); setPendingClick(null); setFormError(null); }} style={{ color:"var(--text-muted)" }}><X size={18}/></button>
@@ -492,18 +492,18 @@ export default function BodyMapPage() {
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>First Observed *</label>
               <input type="date" value={woundForm.first_observed} onChange={e=>setWoundForm(f=>({...f,first_observed:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
-              <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Description <span style={{color:"#e11d48"}}>*</span></label>
+              <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Description <span style={{color:"var(--c-red)"}}>*</span></label>
               <textarea rows={2} value={woundForm.description} onChange={e=>{setWoundForm(f=>({...f,description:e.target.value})); if(formError) setFormError(null);}} placeholder="Describe the wound (required)" className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}/></div>
               <p className="text-xs px-2 py-1.5 rounded-lg" style={{ color:"var(--text-muted)", background:"var(--bg-card)" }}>
                 📍 {[...BODY_SIDES, ...HEAD_SIDES].find(s=>s.id===side)?.label ?? side}{side.startsWith("head-") ? " (Head)" : ""} · {pendingClick?.x}%, {pendingClick?.y}%
               </p>
             </div>
             {formError && (
-              <p className="mt-3 text-xs px-3 py-2 rounded-lg" style={{ background:"rgba(225,29,72,0.1)", color:"#e11d48" }}>{formError}</p>
+              <p className="mt-3 text-xs px-3 py-2 rounded-lg" style={{ background:"rgba(225,29,72,0.1)", color:"var(--c-red)" }}>{formError}</p>
             )}
             <div className="flex gap-3 mt-5">
               <button onClick={() => { setShowAddWound(false); setPendingClick(null); setFormError(null); }} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card)",color:"var(--text-secondary)",border:"1px solid var(--border)"}}>Cancel</button>
-              <button onClick={handleCreateWound} disabled={saving||!woundForm.first_observed||!woundForm.description.trim()} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#10b981,#0d9488)"}}>{saving?"Saving…":"Add Wound"}</button>
+              <button onClick={handleCreateWound} disabled={saving||!woundForm.first_observed||!woundForm.description.trim()} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Add Wound"}</button>
             </div>
           </div>
         </div>
@@ -512,7 +512,7 @@ export default function BodyMapPage() {
       {/* Add assessment modal */}
       {showAddAssessment && selectedWound && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
-          <div className="rounded-2xl p-6 w-full max-w-md" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(45, 212, 191,0.25)" }}>
+          <div className="rounded-2xl p-6 w-full max-w-md" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">New Assessment</h3>
               <button onClick={() => setShowAddAssessment(false)} style={{ color:"var(--text-muted)" }}><X size={18}/></button>
@@ -537,7 +537,7 @@ export default function BodyMapPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowAddAssessment(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card)",color:"var(--text-secondary)",border:"1px solid var(--border)"}}>Cancel</button>
-              <button onClick={handleCreateAssessment} disabled={saving||!assessForm.assessment_date} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#10b981,#0d9488)"}}>{saving?"Saving…":"Save Assessment"}</button>
+              <button onClick={handleCreateAssessment} disabled={saving||!assessForm.assessment_date} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save Assessment"}</button>
             </div>
           </div>
         </div>

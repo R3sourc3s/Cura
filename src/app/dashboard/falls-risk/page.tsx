@@ -16,7 +16,7 @@ interface FallsAssessment {
 interface Resident { id: number; full_name: string; }
 
 const RISK_CFG = {
-  low:    { label:"Low Risk",    color:"var(--c-green)", bg:"rgba(52,211,153,0.12)",  range:"0–24" },
+  low:    { label:"Low Risk",    color:"var(--c-green)", bg:"rgba(92, 201, 181,0.12)",  range:"0–24" },
   medium: { label:"Medium Risk", color:"var(--c-amber)", bg:"rgba(251,191,36,0.12)",  range:"25–44" },
   high:   { label:"High Risk",   color:"var(--c-red)", bg:"rgba(239,68,68,0.12)",   range:"≥45" },
 };
@@ -37,7 +37,7 @@ function ScorePreview({ form }: { form: Record<string, string | boolean> }) {
   const level = s < 25 ? "low" : s < 45 ? "medium" : "high";
   const cfg = RISK_CFG[level];
   return (
-    <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background:cfg.bg, border:`1px solid ${cfg.color}33` }}>
+    <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background:cfg.bg, border:`1px solid color-mix(in srgb, ${cfg.color} 20%, transparent)` }}>
       <span className="text-2xl font-bold" style={{ color:cfg.color }}>{s}</span>
       <div>
         <div className="text-sm font-semibold" style={{ color:cfg.color }}>{cfg.label}</div>
@@ -113,7 +113,7 @@ export default function FallsRiskPage() {
             {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
           </select>
           {selectedResident && (
-            <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#10b981)" }}><Plus size={14} /> New Assessment</button>
+            <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}><Plus size={14} /> New Assessment</button>
           )}
         </div>
       </div>
@@ -124,7 +124,7 @@ export default function FallsRiskPage() {
           <p className="text-sm" style={{ color:"var(--text-muted)" }}>Select a resident to view their falls risk history</p>
         </div>
       ) : loading ? (
-        <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>
+        <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>
       ) : (
         <div className="space-y-4">
           {/* Current risk */}
@@ -262,7 +262,7 @@ export default function FallsRiskPage() {
 
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--border)",color:"var(--text-secondary)",border:"1px solid var(--border-strong)"}}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#10b981)"}}>{saving?"Saving…":"Save Assessment"}</button>
+              <button onClick={handleCreate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save Assessment"}</button>
             </div>
           </div>
         </div>

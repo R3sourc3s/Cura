@@ -26,7 +26,7 @@ const ICONS = {
 
 // Solid backgrounds: green for success (create/update), red for destructive.
 const STYLES: Record<ToastType, { bg: string }> = {
-  success: { bg: "#059669" },
+  success: { bg: "#0f766e" },
   error:   { bg: "#dc2626" },
   warning: { bg: "#d97706" },
   info:    { bg: "#0d9488" },

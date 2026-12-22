@@ -17,7 +17,7 @@ interface Resident { id: number; full_name: string; }
 
 const FLUID_TYPES: Record<string,string> = { water:"Water", tea:"Tea", coffee:"Coffee", juice:"Juice", milk:"Milk", supplement:"Supplement", soup:"Soup", iv:"IV Fluids", other:"Other" };
 const MEAL_TYPES: Record<string,string> = { breakfast:"Breakfast", lunch:"Lunch", dinner:"Dinner", snack:"Snack" };
-const APPETITE_CFG: Record<string,{color:string;bg:string}> = { good:{color:"var(--c-green)",bg:"rgba(52,211,153,0.1)"}, fair:{color:"var(--c-amber)",bg:"rgba(251,191,36,0.1)"}, poor:{color:"var(--c-red)",bg:"rgba(239,68,68,0.1)"} };
+const APPETITE_CFG: Record<string,{color:string;bg:string}> = { good:{color:"var(--c-green)",bg:"rgba(92, 201, 181,0.1)"}, fair:{color:"var(--c-amber)",bg:"rgba(251,191,36,0.1)"}, poor:{color:"var(--c-red)",bg:"rgba(239,68,68,0.1)"} };
 const FLUID_TARGET_ML = 1500;
 
 function isoDate(d: Date) { return d.toISOString().slice(0,10); }
@@ -146,7 +146,7 @@ export default function NutritionPage() {
     <div className="space-y-5 max-w-5xl mx-auto">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background:"rgba(45, 212, 191,0.12)", border:"1px solid rgba(45, 212, 191,0.2)" }}>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background:"rgba(92, 201, 181,0.12)", border:"1px solid rgba(92, 201, 181,0.2)" }}>
             <Utensils size={16} style={{ color:"var(--c-teal2)" }} />
           </div>
           <div><h1 className="text-lg font-bold text-white">Fluid & Nutrition</h1><p className="text-xs" style={{ color:"var(--text-muted)" }}>Daily intake monitoring</p></div>
@@ -176,7 +176,7 @@ export default function NutritionPage() {
                 <Droplets size={15} style={{ color:"var(--c-teal2)" }} />
                 <h3 className="text-sm font-semibold text-white">Fluid Intake</h3>
               </div>
-              <button onClick={() => setShowFluid(true)} className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(45, 212, 191,0.1)", color:"var(--c-teal2)", border:"1px solid rgba(45, 212, 191,0.2)" }}><Plus size={11} /> Add</button>
+              <button onClick={() => setShowFluid(true)} className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(92, 201, 181,0.1)", color:"var(--c-teal2)", border:"1px solid rgba(92, 201, 181,0.2)" }}><Plus size={11} /> Add</button>
             </div>
 
             {/* Progress bar */}
@@ -213,7 +213,7 @@ export default function NutritionPage() {
                 <Utensils size={15} style={{ color:"var(--c-green)" }} />
                 <h3 className="text-sm font-semibold text-white">Meals</h3>
               </div>
-              <button onClick={() => setShowMeal(true)} className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(52,211,153,0.1)", color:"var(--c-green)", border:"1px solid rgba(52,211,153,0.2)" }}><Plus size={11} /> Add</button>
+              <button onClick={() => setShowMeal(true)} className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(92, 201, 181,0.1)", color:"var(--c-green)", border:"1px solid rgba(92, 201, 181,0.2)" }}><Plus size={11} /> Add</button>
             </div>
 
             {/* Meal grid */}
@@ -221,7 +221,7 @@ export default function NutritionPage() {
               {["breakfast","lunch","dinner","snack"].map(mt => {
                 const entry = meals.find(m => m.meal_type === mt);
                 return (
-                  <div key={mt} className="rounded-xl p-3 text-center" style={{ background: entry ? "rgba(52,211,153,0.05)" : "rgba(var(--fg-rgb),0.02)", border: entry ? "1px solid rgba(52,211,153,0.15)" : "1px solid rgba(var(--fg-rgb),0.06)" }}>
+                  <div key={mt} className="rounded-xl p-3 text-center" style={{ background: entry ? "rgba(92, 201, 181,0.05)" : "rgba(var(--fg-rgb),0.02)", border: entry ? "1px solid rgba(92, 201, 181,0.15)" : "1px solid rgba(var(--fg-rgb),0.06)" }}>
                     <div className="text-xs font-semibold mb-1" style={{ color: entry ? "var(--c-green)" : "var(--text-muted)" }}>{MEAL_TYPES[mt]}</div>
                     {entry ? (
                       <>
@@ -256,15 +256,15 @@ export default function NutritionPage() {
         <div className="rounded-2xl p-5 space-y-4" style={{ background:"rgba(var(--fg-rgb),0.02)", border:"1px solid var(--border)" }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Syringe size={15} style={{ color:"#a78bfa" }} />
+              <Syringe size={15} style={{ color:"var(--c-violet)" }} />
               <h3 className="text-sm font-semibold text-white">PEG / Enteral Feeding Chart</h3>
             </div>
             {pegChart ? (
-              <button onClick={() => setShowFeedLog(true)} className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(139,92,246,0.1)", color:"#a78bfa", border:"1px solid rgba(139,92,246,0.2)" }}>
+              <button onClick={() => setShowFeedLog(true)} className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(109, 79, 209,0.1)", color:"var(--c-violet)", border:"1px solid rgba(109, 79, 209,0.2)" }}>
                 <Plus size={11} /> Log Feed / Check
               </button>
             ) : (
-              <button onClick={() => setShowPegSetup(true)} className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(139,92,246,0.1)", color:"#a78bfa", border:"1px solid rgba(139,92,246,0.2)" }}>
+              <button onClick={() => setShowPegSetup(true)} className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(109, 79, 209,0.1)", color:"var(--c-violet)", border:"1px solid rgba(109, 79, 209,0.2)" }}>
                 <Plus size={11} /> Set Up PEG Chart
               </button>
             )}
@@ -300,7 +300,7 @@ export default function NutritionPage() {
                       <Activity size={11} style={{ color: f.tolerated_well ? "var(--c-green)" : "var(--c-red)" }} />
                       <span className="text-xs" style={{ color:"var(--text-muted)" }}>{new Date(f.recorded_at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span>
                       <span className="text-xs font-medium text-white flex-1 capitalize">{f.entry_type.replace("_"," ")}</span>
-                      {f.volume_ml != null && <span className="text-xs" style={{ color:"#a78bfa" }}>{f.volume_ml}ml</span>}
+                      {f.volume_ml != null && <span className="text-xs" style={{ color:"var(--c-violet)" }}>{f.volume_ml}ml</span>}
                       {f.site_condition && <span className="text-xs" style={{ color:"var(--text-muted)" }}>{f.site_condition}</span>}
                     </div>
                   ))}
@@ -314,7 +314,7 @@ export default function NutritionPage() {
       {/* PEG setup modal */}
       {showPegSetup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
-          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(139,92,246,0.25)" }}>
+          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(109, 79, 209,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Set Up PEG Chart</h3><button onClick={()=>setShowPegSetup(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Tube Type</label>
@@ -334,7 +334,7 @@ export default function NutritionPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowPegSetup(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleSetupPeg} disabled={savingPeg} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#8b5cf6,#7c3aed)"}}>{savingPeg?"Saving…":"Create Chart"}</button>
+              <button onClick={handleSetupPeg} disabled={savingPeg} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#6d4fd1,#6d4fd1)"}}>{savingPeg?"Saving…":"Create Chart"}</button>
             </div>
           </div>
         </div>
@@ -343,7 +343,7 @@ export default function NutritionPage() {
       {/* Log feed / check modal */}
       {showFeedLog && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
-          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(139,92,246,0.25)" }}>
+          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(109, 79, 209,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Feed / Site Check</h3><button onClick={()=>setShowFeedLog(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Entry Type</label>
@@ -371,7 +371,7 @@ export default function NutritionPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowFeedLog(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleLogFeed} disabled={savingPeg} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#8b5cf6,#7c3aed)"}}>{savingPeg?"Saving…":"Log Entry"}</button>
+              <button onClick={handleLogFeed} disabled={savingPeg} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#6d4fd1,#6d4fd1)"}}>{savingPeg?"Saving…":"Log Entry"}</button>
             </div>
           </div>
         </div>
@@ -380,7 +380,7 @@ export default function NutritionPage() {
       {/* Add fluid modal */}
       {showFluid && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
-          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(45, 212, 191,0.25)" }}>
+          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Fluid Intake</h3><button onClick={()=>setShowFluid(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Type</label>
@@ -394,7 +394,7 @@ export default function NutritionPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowFluid(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleAddFluid} disabled={saving||!fluidForm.amount_ml} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#10b981,#0d9488)"}}>{saving?"Saving…":"Log"}</button>
+              <button onClick={handleAddFluid} disabled={saving||!fluidForm.amount_ml} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Log"}</button>
             </div>
           </div>
         </div>
@@ -403,7 +403,7 @@ export default function NutritionPage() {
       {/* Add meal modal */}
       {showMeal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
-          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(52,211,153,0.25)" }}>
+          <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(92, 201, 181,0.25)" }}>
             <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Log Meal</h3><button onClick={()=>setShowMeal(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Meal</label>
@@ -423,7 +423,7 @@ export default function NutritionPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowMeal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card-hover)",color:"var(--text-secondary)",border:"1px solid var(--bg-card-hover)"}}>Cancel</button>
-              <button onClick={handleAddMeal} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,var(--c-green),#10b981)"}}>{saving?"Saving…":"Log"}</button>
+              <button onClick={handleAddMeal} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,var(--c-green),#0d9488)"}}>{saving?"Saving…":"Log"}</button>
             </div>
           </div>
         </div>

@@ -11,14 +11,14 @@ import {
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 
 const STATUS = {
-  active:       { bg: "rgba(52,211,153,0.12)",  text: "var(--c-green)",  label: "Active" },
+  active:       { bg: "rgba(92, 201, 181,0.12)",  text: "var(--c-green)",  label: "Active" },
   draft:        { bg: "var(--bg-card)",            text: "var(--text-secondary)", label: "Draft" },
   under_review: { bg: "rgba(251,146,60,0.12)",   text: "var(--c-orange)",  label: "Under Review" },
   archived:     { bg: "rgba(13, 148, 136,0.12)",   text: "var(--c-teal)",  label: "Archived" },
 } as const;
 
 const RISK_STYLE = {
-  low:    { bg: "rgba(52,211,153,0.12)",  text: "var(--c-green)" },
+  low:    { bg: "rgba(92, 201, 181,0.12)",  text: "var(--c-green)" },
   medium: { bg: "rgba(250,204,21,0.12)",  text: "var(--c-amber)" },
   high:   { bg: "rgba(239,68,68,0.12)",   text: "var(--c-red)" },
 } as const;
@@ -82,7 +82,7 @@ function SectionEditor({
     <div className="rounded-2xl p-4 space-y-3"
       style={{ background: "var(--bg-card)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
       {error && (
-        <p className="text-xs text-red-400">{error}</p>
+        <p className="text-xs text-[var(--c-red)]">{error}</p>
       )}
       <input placeholder="Section title" className={inputCls} style={inputStyle}
         value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -96,7 +96,7 @@ function SectionEditor({
             style={{
               background: risk === r ? RISK_STYLE[r].bg : "var(--bg-card)",
               color: risk === r ? RISK_STYLE[r].text : "var(--text-muted)",
-              border: risk === r ? `1px solid ${RISK_STYLE[r].text}40` : "1px solid transparent",
+              border: risk === r ? `1px solid color-mix(in srgb, ${RISK_STYLE[r].text} 25%, transparent)` : "1px solid transparent",
             }}>
             {r}
           </button>
@@ -194,7 +194,7 @@ export default function CarePlanDetailPage({ params }: { params: Promise<{ id: s
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+        <div className="w-8 h-8 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
       </div>
     );
   }
@@ -245,7 +245,7 @@ export default function CarePlanDetailPage({ params }: { params: Promise<{ id: s
                   style={{
                     background: plan.status === st ? cfg.bg : "var(--bg-card)",
                     color: plan.status === st ? cfg.text : "var(--text-muted)",
-                    border: plan.status === st ? `1px solid ${cfg.text}40` : "1px solid transparent",
+                    border: plan.status === st ? `1px solid color-mix(in srgb, ${cfg.text} 25%, transparent)` : "1px solid transparent",
                   }}>
                   {cfg.label}
                 </button>

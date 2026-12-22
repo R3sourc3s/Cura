@@ -167,12 +167,12 @@ export default function IntegrationsPage() {
             <div className="space-y-2">
               {keys.map(k => (
                 <div key={k.id} className="rounded-2xl p-4 flex items-center justify-between gap-3"
-                  style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-semibold text-white">{k.name}</span>
                       <span className="text-xs px-2 py-0.5 rounded-full font-medium"
-                        style={{ background: k.scope === "read_write" ? "rgba(251,191,36,0.12)" : "rgba(45,212,191,0.12)", color: k.scope === "read_write" ? "var(--c-amber)" : "var(--c-teal2)" }}>
+                        style={{ background: k.scope === "read_write" ? "rgba(251,191,36,0.12)" : "rgba(92, 201, 181,0.12)", color: k.scope === "read_write" ? "var(--c-amber)" : "var(--c-teal2)" }}>
                         {k.scope === "read_write" ? "Read & write" : "Read-only"}
                       </span>
                       {!k.is_active && (
@@ -180,7 +180,7 @@ export default function IntegrationsPage() {
                       )}
                     </div>
                     <div className="text-xs mt-0.5 font-mono" style={{ color: "var(--text-muted)" }}>{k.prefix}…</div>
-                    <div className="text-xs mt-0.5" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>
+                    <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
                       {k.last_used_at ? `Last used ${new Date(k.last_used_at).toLocaleDateString("en-GB")}` : "Never used"}
                     </div>
                   </div>
@@ -217,13 +217,13 @@ export default function IntegrationsPage() {
           ) : (
             <div className="space-y-3">
               {webhooks.map(w => (
-                <div key={w.id} className="rounded-2xl p-4" style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+                <div key={w.id} className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div className="min-w-0">
                       <div className="text-sm font-semibold text-white">{w.name || w.target_url}</div>
                       <div className="text-xs mt-0.5 truncate" style={{ color: "var(--text-muted)" }}>{w.target_url}</div>
                     </div>
-                    <span className="text-xs px-2 py-0.5 rounded-full flex-shrink-0" style={{ background: w.is_active ? "rgba(52,211,153,0.12)" : "rgba(107,114,128,0.15)", color: w.is_active ? "var(--c-green)" : "#9ca3af" }}>
+                    <span className="text-xs px-2 py-0.5 rounded-full flex-shrink-0" style={{ background: w.is_active ? "rgba(92, 201, 181,0.12)" : "rgba(110, 113, 137,0.15)", color: w.is_active ? "var(--c-green)" : "var(--text-muted)" }}>
                       {w.is_active ? "Active" : "Paused"}
                     </span>
                   </div>
@@ -234,7 +234,7 @@ export default function IntegrationsPage() {
                   </div>
                   {w.recent_deliveries.length > 0 && (
                     <div className="mt-2 pt-2 space-y-1" style={{ borderTop: "1px solid var(--border)" }}>
-                      <div className="text-xs font-semibold" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>Recent deliveries</div>
+                      <div className="text-xs font-semibold" style={{ color: "var(--text-muted)" }}>Recent deliveries</div>
                       {w.recent_deliveries.slice(0, 3).map(d => (
                         <div key={d.id} className="flex items-center gap-2 text-xs" style={{ color: "var(--text-muted)" }}>
                           {d.success ? <CheckCircle2 size={11} style={{ color: "var(--c-green)" }} /> : <XCircle size={11} style={{ color: "var(--c-red)" }} />}
@@ -263,7 +263,7 @@ export default function IntegrationsPage() {
                 <p className="text-xs mb-3" style={{ color: "var(--c-amber)" }}>
                   This is shown once. Store it securely — Cura never stores the raw key and cannot show it again.
                 </p>
-                <div className="flex items-center gap-2 rounded-xl px-3 py-2.5 mb-4" style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)" }}>
+                <div className="flex items-center gap-2 rounded-xl px-3 py-2.5 mb-4" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)" }}>
                   <code className="text-xs flex-1 break-all" style={{ color: "var(--c-teal2)" }}>{newRawKey}</code>
                   <button onClick={() => { navigator.clipboard.writeText(newRawKey); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
                     className="flex-shrink-0" style={{ color: "var(--text-muted)" }}>
@@ -297,7 +297,7 @@ export default function IntegrationsPage() {
                   </div>
                 </div>
                 <div className="flex gap-3 mt-5">
-                  <button onClick={() => setShowKeyModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
+                  <button onClick={() => setShowKeyModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
                   <button onClick={handleCreateKey} disabled={savingKey || !keyForm.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{savingKey ? "Creating…" : "Create Key"}</button>
                 </div>
               </>
@@ -336,7 +336,7 @@ export default function IntegrationsPage() {
               </div>
             </div>
             <div className="flex gap-3 mt-5">
-              <button onClick={() => setShowHookModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
+              <button onClick={() => setShowHookModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
               <button onClick={handleCreateHook} disabled={savingHook || !hookForm.target_url || hookForm.event_types.length === 0} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{savingHook ? "Creating…" : "Create Webhook"}</button>
             </div>
           </div>

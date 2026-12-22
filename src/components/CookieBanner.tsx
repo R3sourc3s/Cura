@@ -41,7 +41,7 @@ export default function CookieBanner() {
             </p>
             <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
               We use essential cookies to keep Cura running and optional analytics cookies to understand how visitors use our site — no personal data is shared with third parties.{" "}
-              <a href="/privacy" className="underline underline-offset-2" style={{ color: "#0d9488" }}>
+              <a href="/privacy" className="underline underline-offset-2" style={{ color: "var(--c-teal)" }}>
                 Privacy policy
               </a>
             </p>

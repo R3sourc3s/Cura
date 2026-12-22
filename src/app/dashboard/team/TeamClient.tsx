@@ -15,13 +15,13 @@ import {
 const ROLES: { value: User["role"]; label: string; color: string; bg: string }[] = [
   { value: "admin",   label: "Admin",        color: "var(--c-red)", bg: "rgba(239,68,68,0.12)"   },
   { value: "manager", label: "Care Manager", color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)"  },
-  { value: "nurse",   label: "Nurse",        color: "var(--c-green)", bg: "rgba(52,211,153,0.12)"  },
-  { value: "carer",   label: "Carer",        color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)"  },
+  { value: "nurse",   label: "Nurse",        color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)"  },
+  { value: "carer",   label: "Carer",        color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)"  },
   { value: "hr",      label: "HR",           color: "var(--c-teal)", bg: "rgba(167,139,250,0.12)" },
 ];
 
 function roleConfig(role: string) {
-  return ROLES.find((r) => r.value === role) ?? { label: role, color: "#9ca3af", bg: "rgba(var(--fg-rgb),0.06)" };
+  return ROLES.find((r) => r.value === role) ?? { label: role, color: "var(--text-muted)", bg: "rgba(var(--fg-rgb),0.06)" };
 }
 
 const inputCls = "w-full px-3 py-2.5 text-sm rounded-xl outline-none";
@@ -35,7 +35,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
   return (
     <div>
       <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-red-400 ml-0.5">*</span>}
+        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
       </label>
       {children}
     </div>
@@ -48,7 +48,7 @@ function Avatar({ user, size = 36 }: { user: User; size?: number }) {
   return (
     <div
       className="rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0"
-      style={{ width: size, height: size, background: rc.bg, color: rc.color, border: `1px solid ${rc.color}30` }}
+      style={{ width: size, height: size, background: rc.bg, color: rc.color, border: `1px solid color-mix(in srgb, ${rc.color} 19%, transparent)` }}
     >
       {user.avatar
         ? <img src={user.avatar} alt={user.full_name} className="w-full h-full rounded-full object-cover" />
@@ -125,8 +125,8 @@ function UserModal({ user, onClose, onSaved }: {
 
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4 overflow-y-auto">
           {error && (
-            <div className="px-4 py-3 rounded-xl text-sm text-red-300"
-              style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
+            <div className="px-4 py-3 rounded-xl text-sm text-[var(--c-red)]"
+              style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>
               {error}
             </div>
           )}
@@ -240,7 +240,7 @@ function DeleteConfirmModal({ user, onClose, onDeleted }: {
           Are you sure you want to remove <span className="text-white font-semibold">{user.full_name}</span>?
           Their records (shifts, leave, training) will be preserved.
         </p>
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-[var(--c-red)]">{error}</p>}
         <div className="flex gap-3">
           <button onClick={onClose}
             className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
@@ -313,9 +313,9 @@ export default function TeamClient({ initialUsers }: { initialUsers: User[] }) {
         {roleGroups.map((r) => (
           <button key={r.value} onClick={() => setRoleFilter(roleFilter === r.value ? "" : r.value)}
             className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium transition-all"
-            style={{ background: roleFilter === r.value ? r.bg : "var(--bg-card)", color: roleFilter === r.value ? r.color : "var(--text-muted)", border: roleFilter === r.value ? `1px solid ${r.color}40` : "1px solid var(--border)" }}>
+            style={{ background: roleFilter === r.value ? r.bg : "var(--bg-card)", color: roleFilter === r.value ? r.color : "var(--text-muted)", border: roleFilter === r.value ? `1px solid color-mix(in srgb, ${r.color} 25%, transparent)` : "1px solid var(--border)" }}>
             <Shield size={11} style={{ color: r.color }} />
-            {r.label} <span style={{ opacity: 0.6 }}>{r.count}</span>
+            {r.label} <span style={{ color: "var(--text-secondary)", fontWeight: 600 }}>{r.count}</span>
           </button>
         ))}
         {roleFilter && (
@@ -445,12 +445,12 @@ export default function TeamClient({ initialUsers }: { initialUsers: User[] }) {
                 {can("team.manage") ? (
                   <button onClick={() => toggleActive(u)} disabled={togglingId === u.id}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl disabled:opacity-50"
-                    style={{ background: u.is_active ? "rgba(52,211,153,0.1)" : "rgba(239,68,68,0.1)", color: u.is_active ? "var(--c-green)" : "var(--c-red)" }}>
+                    style={{ background: u.is_active ? "rgba(92, 201, 181,0.1)" : "rgba(239,68,68,0.1)", color: u.is_active ? "var(--c-green)" : "var(--c-red)" }}>
                     {u.is_active ? <><CheckCircle size={12} />Active</> : <><XCircle size={12} />Inactive</>}
                   </button>
                 ) : (
                   <span className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl"
-                    style={{ background: u.is_active ? "rgba(52,211,153,0.08)" : "rgba(239,68,68,0.08)", color: u.is_active ? "var(--c-green)" : "var(--c-red)" }}>
+                    style={{ background: u.is_active ? "rgba(92, 201, 181,0.08)" : "rgba(239,68,68,0.08)", color: u.is_active ? "var(--c-green)" : "var(--c-red)" }}>
                     {u.is_active ? <><CheckCircle size={12} />Active</> : <><XCircle size={12} />Inactive</>}
                   </span>
                 )}
@@ -458,7 +458,7 @@ export default function TeamClient({ initialUsers }: { initialUsers: User[] }) {
                   <>
                     <button onClick={() => setEditUser(u)}
                       className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl"
-                      style={{ background: "rgba(var(--fg-rgb),0.05)", color: "rgba(var(--fg-rgb),0.6)" }}>
+                      style={{ background: "rgba(var(--fg-rgb),0.05)", color: "var(--text-secondary)" }}>
                       <Edit2 size={12} />Edit
                     </button>
                     <button onClick={() => setDeleteUser(u)} aria-label={`Remove ${u.full_name}`}

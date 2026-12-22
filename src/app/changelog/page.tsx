@@ -1,5 +1,5 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import { Zap, Star, Wrench, TrendingUp } from "lucide-react";
 
 const releases = [
@@ -71,22 +71,26 @@ const releases = [
 
 const typeConfig = {
   major:       { label: "Major release", color: "#0d9488", icon: Star },
-  feature:     { label: "Feature update", color: "#10b981", icon: Zap },
+  feature:     { label: "Feature update", color: "#0d9488", icon: Zap },
   improvement: { label: "Improvement",   color: "#0d9488", icon: TrendingUp },
-  fix:         { label: "Bug fix",       color: "#10b981", icon: Wrench },
+  fix:         { label: "Bug fix",       color: "#0d9488", icon: Wrench },
 } as const;
 
 export default function ChangelogPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-20 px-6">
+      <PageHero
+        eyebrow="Changelog"
+        title={<>What&apos;s new in Cura</>}
+        lead={<>New features, improvements, and fixes — delivered every few weeks.</>}
+        align="center"
+      />
+
+      <section className="pt-2 pb-20 px-6">
         <div className="max-w-3xl mx-auto">
           <div className="mb-16">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>Changelog</p>
-            <h1 className="lp-serif text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>What&apos;s new in Cura</h1>
-            <p style={{ color: "var(--text-muted)" }}>New features, improvements, and fixes — delivered every few weeks.</p>
+            
           </div>
 
           <div className="relative">
@@ -117,7 +121,7 @@ export default function ChangelogPage() {
                           const prefixColor =
                             prefix === "New"         ? "#0d9488" :
                             prefix === "Fix"         ? "#b91c1c" :
-                            prefix === "Improvement" ? "#10b981" : undefined;
+                            prefix === "Improvement" ? "#0d9488" : undefined;
                           return (
                             <li key={i} className="flex items-start gap-2 text-sm" style={{ color: "var(--text-muted)" }}>
                               <span className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ background: "var(--border)" }} />
@@ -150,7 +154,6 @@ export default function ChangelogPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

@@ -13,15 +13,15 @@ import EmptyState from "@/components/ui/EmptyState";
 
 const SEVERITY = {
   critical: { bg: "rgba(239,68,68,0.15)",  text: "var(--c-red)",  dot: "#ef4444" },
-  high:     { bg: "rgba(251,146,60,0.15)",  text: "var(--c-orange)",  dot: "#f97316" },
-  medium:   { bg: "rgba(250,204,21,0.12)",  text: "var(--c-amber)",  dot: "#eab308" },
-  low:      { bg: "rgba(52,211,153,0.12)",  text: "var(--c-green)",  dot: "#10b981" },
+  high:     { bg: "rgba(251,146,60,0.15)",  text: "var(--c-orange)",  dot: "#e8743b" },
+  medium:   { bg: "rgba(250,204,21,0.12)",  text: "var(--c-amber)",  dot: "#d39b2a" },
+  low:      { bg: "rgba(92, 201, 181,0.12)",  text: "var(--c-green)",  dot: "#0d9488" },
 } as const;
 
 const STATUS = {
   open:         { color: "var(--c-red)", bg: "rgba(239,68,68,0.12)",   label: "Open" },
   under_review: { color: "var(--c-amber)", bg: "rgba(250,204,21,0.12)",  label: "Under Review" },
-  closed:       { color: "var(--c-green)", bg: "rgba(52,211,153,0.12)",  label: "Closed" },
+  closed:       { color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)",  label: "Closed" },
 } as const;
 
 const TYPE_LABELS: Record<string, string> = {
@@ -36,7 +36,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
   return (
     <div>
       <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-red-400 ml-0.5">*</span>}
+        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
       </label>
       {children}
     </div>
@@ -118,8 +118,8 @@ function CreateIncidentModal({
 
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
           {error && (
-            <div className="px-4 py-3 rounded-xl text-sm text-red-300"
-              style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>{error}</div>
+            <div className="px-4 py-3 rounded-xl text-sm text-[var(--c-red)]"
+              style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>{error}</div>
           )}
           <div className="grid grid-cols-2 gap-3">
             <Field label="Incident Type" required>
@@ -322,9 +322,9 @@ function IncidentDetail({ incident, onClose, onUpdate }: {
           </div>
 
           <div className="flex gap-2 flex-wrap">
-            {incident.reported_to_gp && <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(52,211,153,0.1)", color: "var(--c-green)" }}>GP Notified</span>}
-            {incident.reported_to_family && <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(52,211,153,0.1)", color: "var(--c-green)" }}>Family Notified</span>}
-            {incident.reported_to_cqc && <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(52,211,153,0.1)", color: "var(--c-green)" }}>CQC Notified</span>}
+            {incident.reported_to_gp && <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-green)" }}>GP Notified</span>}
+            {incident.reported_to_family && <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-green)" }}>Family Notified</span>}
+            {incident.reported_to_cqc && <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-green)" }}>CQC Notified</span>}
           </div>
 
           {can("incidents.manage") && incident.status !== "closed" && (
@@ -338,7 +338,7 @@ function IncidentDetail({ incident, onClose, onUpdate }: {
               )}
               <button onClick={() => changeStatus("closed")} disabled={updatingStatus}
                 className="flex-1 py-2 text-xs font-semibold rounded-xl disabled:opacity-50"
-                style={{ background: "rgba(52,211,153,0.1)", color: "var(--c-green)", border: "1px solid rgba(52,211,153,0.2)" }}>
+                style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-green)", border: "1px solid rgba(92, 201, 181,0.2)" }}>
                 <CheckCircle size={12} className="inline mr-1" />Close Incident
               </button>
             </div>
@@ -421,7 +421,7 @@ export default function IncidentsClient({ initialIncidents, initialTotal, reside
       <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-            <AlertTriangle size={22} style={{ color: "#ef4444" }} /> Incidents
+            <AlertTriangle size={22} style={{ color: "var(--c-red)" }} /> Incidents
           </h1>
           <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
             {openCount} open · {criticalCount} critical
@@ -441,7 +441,7 @@ export default function IncidentsClient({ initialIncidents, initialTotal, reside
         {[
           { label: "Total", value: total, color: "var(--c-teal)" },
           { label: "Open", value: openCount, color: "var(--c-red)" },
-          { label: "Critical", value: criticalCount, color: "#ef4444" },
+          { label: "Critical", value: criticalCount, color: "var(--c-red)" },
           { label: "Closed", value: list.filter((i) => i.status === "closed").length, color: "var(--c-green)" },
         ].map(({ label, value, color }) => (
           <div key={label} className="px-4 py-3 rounded-2xl"
@@ -461,7 +461,7 @@ export default function IncidentsClient({ initialIncidents, initialTotal, reside
         ].map(({ label, key, value, set, opts }) => (
           <select key={key} value={value} onChange={(e) => set(e.target.value)}
             className="text-sm px-3 py-2 rounded-xl outline-none cursor-pointer"
-            style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: value ? "white" : "var(--text-muted)" }}>
+            style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: value ? "var(--text-primary)" : "var(--text-muted)" }}>
             <option value="">{label}</option>
             {opts.map((o) => <option key={o} value={o}>{TYPE_LABELS[o] ?? o.replace("_", " ")}</option>)}
           </select>
@@ -479,7 +479,7 @@ export default function IncidentsClient({ initialIncidents, initialTotal, reside
               ))}
             </tr>
           </thead>
-          <tbody style={{ background: "var(--bg-primary)" }}>
+          <tbody style={{ background: "var(--bg-card)" }}>
             {filtered.length === 0 ? (
               <tr><td colSpan={7}><EmptyState icon={AlertTriangle} title="No incidents found" description="All incident reports will appear here." action={{ label: "Log Incident", onClick: () => setShowCreate(true) }} /></td></tr>
             ) : filtered.map((inc) => {

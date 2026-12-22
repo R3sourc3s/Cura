@@ -116,8 +116,8 @@ export default function DevicesPage() {
     <div className="space-y-5 max-w-5xl mx-auto">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(129,140,248,0.12)", border: "1px solid rgba(129,140,248,0.2)" }}>
-            <Watch size={16} style={{ color: "#818cf8" }} />
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "rgba(139, 123, 224,0.12)", border: "1px solid rgba(139, 123, 224,0.2)" }}>
+            <Watch size={16} style={{ color: "var(--c-violet)" }} />
           </div>
           <div>
             <h1 className="text-lg font-bold text-white">Devices &amp; Sensors</h1>
@@ -136,7 +136,7 @@ export default function DevicesPage() {
       {!loading && devices.length > 0 && (
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: "Devices", value: devices.length, color: "#818cf8" },
+            { label: "Devices", value: devices.length, color: "var(--c-violet)" },
             { label: "Online (last 6h)", value: onlineCount, color: "var(--c-green)" },
             { label: "Fall Alerts", value: fallDetections, color: "var(--c-red)" },
           ].map(({ label, value, color }) => (
@@ -165,7 +165,7 @@ export default function DevicesPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-semibold text-white">{d.name}</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(129,140,248,0.12)", color: "#818cf8" }}>
+                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(139, 123, 224,0.12)", color: "var(--c-violet)" }}>
                         {d.device_type_display}
                       </span>
                       {fallAlert && (
@@ -182,7 +182,7 @@ export default function DevicesPage() {
                       {d.battery_level != null && <span className="text-xs" style={{ color: "var(--text-muted)" }}>{d.battery_level}%</span>}
                     </div>
                     <div className="text-xs mt-1 font-mono" style={{ color: "var(--text-muted)" }}>{d.external_id}</div>
-                    <div className="text-xs mt-0.5" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>
+                    <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
                       {d.last_seen_at ? `Last check-in ${new Date(d.last_seen_at).toLocaleString("en-GB")}` : "Never reported in"}
                     </div>
                   </div>
@@ -216,7 +216,7 @@ export default function DevicesPage() {
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
-          <div role="dialog" aria-modal="true" aria-labelledby="device-modal-title" className="rounded-2xl p-6 w-full max-w-sm" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(129,140,248,0.25)" }}>
+          <div role="dialog" aria-modal="true" aria-labelledby="device-modal-title" className="rounded-2xl p-6 w-full max-w-sm" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(139, 123, 224,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 id="device-modal-title" className="text-base font-bold text-white">Register Device</h3>
               <button onClick={() => setShowModal(false)} aria-label="Close" style={{ color: "var(--text-muted)" }}><X size={18} /></button>
@@ -235,7 +235,7 @@ export default function DevicesPage() {
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Device ID *</label>
                 <input value={form.external_id} onChange={e => setForm(f => ({ ...f, external_id: e.target.value }))} placeholder="Serial number / gateway ID" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
-                <p className="text-xs mt-1" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>Must match the ID the device sends when reporting data.</p>
+                <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>Must match the ID the device sends when reporting data.</p>
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Manufacturer</label>
@@ -250,7 +250,7 @@ export default function DevicesPage() {
               </div>
             </div>
             <div className="flex gap-3 mt-5">
-              <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
+              <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
               <button onClick={handleCreate} disabled={saving || !form.name || !form.external_id} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Register"}</button>
             </div>
           </div>

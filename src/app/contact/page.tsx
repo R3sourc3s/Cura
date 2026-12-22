@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import { Mail, Phone, MapPin, MessageSquare, Headphones, Newspaper, HelpCircle, CheckCircle } from "lucide-react";
 
 const GREEN = "#0d9488";
 
 const contactOptions = [
   { icon: MessageSquare, title: "Sales",   desc: "Talk to our team about pricing and demos", email: "sales@curacareplatform.co.uk",   color: GREEN },
-  { icon: Headphones,    title: "Support", desc: "Get help with technical issues",            email: "support@curacareplatform.co.uk", color: "#10b981" },
+  { icon: Headphones,    title: "Support", desc: "Get help with technical issues",            email: "support@curacareplatform.co.uk", color: "#0d9488" },
   { icon: Newspaper,     title: "Press",   desc: "Media enquiries and press kit requests",    email: "press@curacareplatform.co.uk",   color: GREEN },
-  { icon: HelpCircle,    title: "General", desc: "Anything else — we're here to help",        email: "hello@curacareplatform.co.uk",   color: "#10b981" },
+  { icon: HelpCircle,    title: "General", desc: "Anything else — we're here to help",        email: "hello@curacareplatform.co.uk",   color: "#0d9488" },
 ];
 
 export default function ContactPage() {
@@ -30,17 +30,19 @@ export default function ContactPage() {
   };
 
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-20 px-6">
+      <PageHero
+        eyebrow="Contact"
+        title={<>Get in touch</>}
+        lead={<>Whether you have a question, want a demo, or just want to say hello — we&apos;d love to hear from you.</>}
+        align="center"
+      />
+
+      <section className="pt-2 pb-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: GREEN }}>Contact</p>
-            <h1 className="lp-serif text-4xl lg:text-5xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>Get in touch</h1>
-            <p className="text-lg max-w-xl mx-auto" style={{ color: "var(--text-muted)" }}>
-              Whether you have a question, want a demo, or just want to say hello — we&apos;d love to hear from you.
-            </p>
+            
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -134,7 +136,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

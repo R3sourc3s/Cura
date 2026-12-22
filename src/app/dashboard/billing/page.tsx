@@ -55,11 +55,11 @@ interface FundingSource {
 }
 
 const STATUS_CFG = {
-  draft:     { label: "Draft",     color: "#9ca3af", bg: "rgba(156,163,175,0.12)" },
-  sent:      { label: "Sent",      color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)" },
-  paid:      { label: "Paid",      color: "var(--c-green)", bg: "rgba(52,211,153,0.12)" },
+  draft:     { label: "Draft",     color: "var(--text-muted)", bg: "rgba(138, 141, 166,0.12)" },
+  sent:      { label: "Sent",      color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
+  paid:      { label: "Paid",      color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)" },
   overdue:   { label: "Overdue",   color: "var(--c-red)", bg: "rgba(248,113,113,0.12)" },
-  cancelled: { label: "Cancelled", color: "#6b7280", bg: "rgba(107,114,128,0.12)" },
+  cancelled: { label: "Cancelled", color: "var(--text-muted)", bg: "rgba(110, 113, 137,0.12)" },
 } as const;
 
 const FUNDING_TYPE_LABEL: Record<string, string> = {
@@ -71,8 +71,8 @@ const FUNDING_TYPE_LABEL: Record<string, string> = {
 
 const FUNDING_TYPE_CFG: Record<string, { color: string; bg: string }> = {
   self_funded:     { color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" },
-  local_authority: { color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)" },
-  nhs:             { color: "var(--c-green)", bg: "rgba(52,211,153,0.12)" },
+  local_authority: { color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
+  nhs:             { color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)" },
   mixed:           { color: "var(--c-teal)", bg: "rgba(13, 148, 136,0.12)" },
 };
 
@@ -254,26 +254,26 @@ export default function BillingPage() {
               />
             </div>
             <div className="relative">
-              <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+              <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
               <select
                 value={filterStatus}
                 onChange={e => setFilterStatus(e.target.value)}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-                style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}
+                style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}
               >
                 <option value="">All Statuses</option>
                 {(["draft", "sent", "paid", "overdue", "cancelled"] as const).map(s => (
                   <option key={s} value={s}>{STATUS_CFG[s].label}</option>
                 ))}
               </select>
-              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
             </div>
           </div>
 
           {/* Invoice list */}
           {loading ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+              <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
             </div>
           ) : filteredInvoices.length === 0 ? (
             <EmptyState
@@ -291,7 +291,7 @@ export default function BillingPage() {
                   <div
                     key={inv.id}
                     className="rounded-2xl p-4"
-                    style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}
+                    style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
@@ -309,11 +309,11 @@ export default function BillingPage() {
                             {inv.resident_name ?? `Resident #${inv.resident}`}
                           </span>
                         </div>
-                        <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                        <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                           Period: {new Date(inv.period_start).toLocaleDateString("en-GB")} – {new Date(inv.period_end).toLocaleDateString("en-GB")}
                         </div>
                         {inv.notes && (
-                          <div className="text-xs mt-1" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>
+                          <div className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
                             {inv.notes}
                           </div>
                         )}
@@ -322,12 +322,12 @@ export default function BillingPage() {
                         <div className="text-base font-bold text-white">{fmt(inv.total)}</div>
                         <div
                           className="text-xs mt-0.5"
-                          style={{ color: isOverdue ? "var(--c-red)" : "rgba(var(--fg-rgb),0.35)" }}
+                          style={{ color: isOverdue ? "var(--c-red)" : "var(--text-muted)" }}
                         >
                           Due {new Date(inv.due_date).toLocaleDateString("en-GB")}
                         </div>
                         {inv.created_by_name && (
-                          <div className="text-xs mt-1" style={{ color: "rgba(var(--fg-rgb),0.25)" }}>
+                          <div className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
                             {inv.created_by_name}
                           </div>
                         )}
@@ -356,7 +356,7 @@ export default function BillingPage() {
                 <div
                   key={residentName}
                   className="rounded-2xl p-4"
-                  style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}
+                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
                 >
                   <div className="text-sm font-semibold text-white mb-3">{residentName}</div>
                   <div className="space-y-2">
@@ -372,19 +372,19 @@ export default function BillingPage() {
                               {FUNDING_TYPE_LABEL[src.funding_type] ?? src.funding_type}
                             </span>
                             {src.funder_name && (
-                              <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>
+                              <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                                 {src.funder_name}
                               </span>
                             )}
                             {!src.is_active && (
-                              <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(107,114,128,0.15)", color: "#6b7280" }}>
+                              <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(110, 113, 137,0.15)", color: "var(--text-muted)" }}>
                                 Inactive
                               </span>
                             )}
                           </div>
                           <div className="text-right">
                             <div className="text-sm font-semibold text-white">{fmt(src.weekly_rate)}<span className="text-xs font-normal ml-1" style={{ color: "var(--text-muted)" }}>/wk</span></div>
-                            <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>
+                            <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                               From {new Date(src.start_date).toLocaleDateString("en-GB")}
                               {src.end_date ? ` – ${new Date(src.end_date).toLocaleDateString("en-GB")}` : ""}
                             </div>
@@ -412,7 +412,7 @@ export default function BillingPage() {
           >
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">New Invoice</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
@@ -427,7 +427,7 @@ export default function BillingPage() {
                       value={form.resident}
                       onChange={e => setForm(f => ({ ...f, resident: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none"
-                      style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}
+                      style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}
                     />
                   ),
                 },
@@ -440,7 +440,7 @@ export default function BillingPage() {
                       value={form.invoice_number}
                       onChange={e => setForm(f => ({ ...f, invoice_number: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none"
-                      style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}
+                      style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}
                     />
                   ),
                 },
@@ -452,7 +452,7 @@ export default function BillingPage() {
                       value={form.period_start}
                       onChange={e => setForm(f => ({ ...f, period_start: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none"
-                      style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}
+                      style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}
                     />
                   ),
                 },
@@ -464,7 +464,7 @@ export default function BillingPage() {
                       value={form.period_end}
                       onChange={e => setForm(f => ({ ...f, period_end: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none"
-                      style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}
+                      style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}
                     />
                   ),
                 },
@@ -476,7 +476,7 @@ export default function BillingPage() {
                       value={form.issue_date}
                       onChange={e => setForm(f => ({ ...f, issue_date: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none"
-                      style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}
+                      style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}
                     />
                   ),
                 },
@@ -488,7 +488,7 @@ export default function BillingPage() {
                       value={form.due_date}
                       onChange={e => setForm(f => ({ ...f, due_date: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none"
-                      style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}
+                      style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}
                     />
                   ),
                 },
@@ -501,13 +501,13 @@ export default function BillingPage() {
                       value={form.notes}
                       onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none"
-                      style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "rgba(var(--fg-rgb),0.8)" }}
+                      style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}
                     />
                   ),
                 },
               ].map(({ label, el }) => (
                 <div key={label}>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>{label}</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>{label}</label>
                   {el}
                 </div>
               ))}
@@ -516,7 +516,7 @@ export default function BillingPage() {
               <button
                 onClick={() => setShowModal(false)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
               >
                 Cancel
               </button>

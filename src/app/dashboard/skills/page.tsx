@@ -38,17 +38,17 @@ interface StaffMember { id: number; full_name: string; role: string; }
 
 const CATEGORY_CFG: Record<string, { label: string; color: string; bg: string }> = {
   clinical:      { label: "Clinical",       color: "var(--c-red)", bg: "rgba(239,68,68,0.12)" },
-  care:          { label: "Care",           color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)" },
-  admin:         { label: "Administrative", color: "#9ca3af", bg: "rgba(156,163,175,0.12)" },
+  care:          { label: "Care",           color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
+  admin:         { label: "Administrative", color: "var(--text-muted)", bg: "rgba(138, 141, 166,0.12)" },
   technical:     { label: "Technical",      color: "var(--c-teal)", bg: "rgba(13, 148, 136,0.12)" },
   leadership:    { label: "Leadership",     color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)" },
-  communication: { label: "Communication",  color: "var(--c-teal2)", bg: "rgba(45,212,191,0.12)" },
-  other:         { label: "Other",          color: "#9ca3af", bg: "rgba(156,163,175,0.12)" },
+  communication: { label: "Communication",  color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
+  other:         { label: "Other",          color: "var(--text-muted)", bg: "rgba(138, 141, 166,0.12)" },
 };
 
 const PROFICIENCY_CFG: Record<string, { label: string; color: string; bg: string }> = {
-  beginner:   { label: "Beginner",   color: "#9ca3af", bg: "rgba(156,163,175,0.12)" },
-  competent:  { label: "Competent",  color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)" },
+  beginner:   { label: "Beginner",   color: "var(--text-muted)", bg: "rgba(138, 141, 166,0.12)" },
+  competent:  { label: "Competent",  color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
   proficient: { label: "Proficient", color: "var(--c-teal)", bg: "rgba(13, 148, 136,0.12)" },
   expert:     { label: "Expert",     color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" },
 };
@@ -59,7 +59,7 @@ const PROFICIENCIES = ["beginner", "competent", "proficient", "expert"];
 const inputStyle = {
   background: "rgba(var(--fg-rgb),0.05)",
   border: "1px solid rgba(var(--fg-rgb),0.1)",
-  color: "rgba(var(--fg-rgb),0.8)",
+  color: "var(--text-primary)",
 };
 
 export default function SkillsPage() {
@@ -266,23 +266,23 @@ export default function SkillsPage() {
           <div className="flex items-center gap-2 flex-wrap">
             <div className="relative">
               <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2"
-                style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+                style={{ color: "var(--text-muted)" }} />
               <select value={filterCategory} onChange={e => setFilterCategory(e.target.value)}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-                style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}>
+                style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                 <option value="">All Categories</option>
                 {CATEGORIES.map(c => (
                   <option key={c} value={c}>{CATEGORY_CFG[c]?.label ?? c}</option>
                 ))}
               </select>
               <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+                style={{ color: "var(--text-muted)" }} />
             </div>
           </div>
 
           {skillsLoading ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+              <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
             </div>
           ) : skills.length === 0 ? (
             <EmptyState
@@ -311,7 +311,7 @@ export default function SkillsPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {skillsByCategory[cat].map(skill => (
                           <div key={skill.id} className="rounded-2xl p-4"
-                            style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+                            style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                             <div className="flex items-start justify-between gap-2">
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -325,7 +325,7 @@ export default function SkillsPage() {
                                 </div>
                                 {skill.description && (
                                   <p className="text-xs leading-relaxed mb-2"
-                                    style={{ color: "rgba(var(--fg-rgb),0.45)" }}>
+                                    style={{ color: "var(--text-muted)" }}>
                                     {skill.description}
                                   </p>
                                 )}
@@ -378,21 +378,21 @@ export default function SkillsPage() {
             ].map((f, i) => (
               <div key={i} className="relative">
                 <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2"
-                  style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+                  style={{ color: "var(--text-muted)" }} />
                 <select value={f.value} onChange={e => f.set(e.target.value)}
                   className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-                  style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}>
+                  style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                   {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
                 <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-                  style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+                  style={{ color: "var(--text-muted)" }} />
               </div>
             ))}
           </div>
 
           {staffSkillsLoading ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+              <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
             </div>
           ) : filteredStaffSkills.length === 0 ? (
             <EmptyState
@@ -444,7 +444,7 @@ export default function SkillsPage() {
                         <td className="px-4 py-3">
                           {ss.certified ? (
                             <span className="flex items-center gap-1 text-xs w-fit px-2 py-0.5 rounded-lg"
-                              style={{ background: "rgba(52,211,153,0.12)", color: "var(--c-green)" }}>
+                              style={{ background: "rgba(92, 201, 181,0.12)", color: "var(--c-green)" }}>
                               <ShieldCheck size={11} /> Yes
                             </span>
                           ) : (
@@ -479,19 +479,19 @@ export default function SkillsPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Skill</h3>
-              <button onClick={() => setShowAddSkill(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <button onClick={() => setShowAddSkill(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Skill Name *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Skill Name *</label>
                 <input value={skillForm.name} onChange={e => setSkillForm(f => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Manual Handling, Dementia Care…"
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Category</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Category</label>
                 <select value={skillForm.category} onChange={e => setSkillForm(f => ({ ...f, category: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                   {CATEGORIES.map(c => (
@@ -500,7 +500,7 @@ export default function SkillsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Description</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Description</label>
                 <textarea rows={3} value={skillForm.description}
                   onChange={e => setSkillForm(f => ({ ...f, description: e.target.value }))}
                   placeholder="Brief description of this skill…"
@@ -511,14 +511,14 @@ export default function SkillsPage() {
                   <input type="checkbox" checked={skillForm.is_mandatory}
                     onChange={e => setSkillForm(f => ({ ...f, is_mandatory: e.target.checked }))}
                     className="rounded" />
-                  <span className="text-sm" style={{ color: "rgba(var(--fg-rgb),0.7)" }}>Mandatory skill</span>
+                  <span className="text-sm" style={{ color: "var(--text-secondary)" }}>Mandatory skill</span>
                 </label>
               </div>
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowAddSkill(false)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
                 Cancel
               </button>
               <button onClick={handleAddSkill} disabled={savingSkill || !skillForm.name}
@@ -539,13 +539,13 @@ export default function SkillsPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Staff Skill</h3>
-              <button onClick={() => setShowAddStaffSkill(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <button onClick={() => setShowAddStaffSkill(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Staff Member *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Staff Member *</label>
                 <select value={staffSkillForm.staff_member}
                   onChange={e => setStaffSkillForm(f => ({ ...f, staff_member: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
@@ -556,7 +556,7 @@ export default function SkillsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Skill *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Skill *</label>
                 <select value={staffSkillForm.skill}
                   onChange={e => setStaffSkillForm(f => ({ ...f, skill: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
@@ -567,7 +567,7 @@ export default function SkillsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Proficiency</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Proficiency</label>
                 <select value={staffSkillForm.proficiency}
                   onChange={e => setStaffSkillForm(f => ({ ...f, proficiency: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
@@ -578,13 +578,13 @@ export default function SkillsPage() {
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Acquired Date</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Acquired Date</label>
                   <input type="date" value={staffSkillForm.acquired_date}
                     onChange={e => setStaffSkillForm(f => ({ ...f, acquired_date: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
                 </div>
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Cert. Expiry</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Cert. Expiry</label>
                   <input type="date" value={staffSkillForm.certification_expiry}
                     onChange={e => setStaffSkillForm(f => ({ ...f, certification_expiry: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
@@ -595,11 +595,11 @@ export default function SkillsPage() {
                   <input type="checkbox" checked={staffSkillForm.certified}
                     onChange={e => setStaffSkillForm(f => ({ ...f, certified: e.target.checked }))}
                     className="rounded" />
-                  <span className="text-sm" style={{ color: "rgba(var(--fg-rgb),0.7)" }}>Certified</span>
+                  <span className="text-sm" style={{ color: "var(--text-secondary)" }}>Certified</span>
                 </label>
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Notes</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Notes</label>
                 <textarea rows={2} value={staffSkillForm.notes}
                   onChange={e => setStaffSkillForm(f => ({ ...f, notes: e.target.value }))}
                   placeholder="Optional notes…"
@@ -609,7 +609,7 @@ export default function SkillsPage() {
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowAddStaffSkill(false)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
                 Cancel
               </button>
               <button onClick={handleAddStaffSkill}

@@ -1,5 +1,5 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import { Plug, ArrowRight, Code2 } from "lucide-react";
 
 const categories = [
@@ -15,7 +15,7 @@ const categories = [
   },
   {
     name: "GP Systems",
-    color: "#10b981",
+    color: "#0d9488",
     integrations: [
       { name: "EMIS Web",    status: "live" },
       { name: "SystmOne",    status: "live" },
@@ -35,7 +35,7 @@ const categories = [
   },
   {
     name: "Finance",
-    color: "#10b981",
+    color: "#0d9488",
     integrations: [
       { name: "Xero",        status: "live" },
       { name: "Sage 50",     status: "live" },
@@ -55,7 +55,7 @@ const categories = [
   },
   {
     name: "Communications",
-    color: "#10b981",
+    color: "#0d9488",
     integrations: [
       { name: "Microsoft Teams",    status: "live" },
       { name: "Slack",              status: "live" },
@@ -77,20 +77,18 @@ const categories = [
 
 export default function IntegrationsPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-20 px-6">
+      <PageHero
+        eyebrow="Integrations"
+        title={<>Connect everything in your <em className="italic" style={{ color: "var(--teal)" }}>care ecosystem</em></>}
+        lead={<>Cura integrates with the tools your pharmacy, GP surgery, hospital, and finance team already use — so data flows seamlessly across the whole care pathway.</>}
+      />
+
+      <section className="pt-2 pb-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>Integrations</p>
-            <h1 className="lp-serif text-4xl lg:text-5xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>
-              Connect everything in your<br />
-              <span style={{ color: "#0d9488" }}>care ecosystem</span>
-            </h1>
-            <p className="text-lg max-w-2xl mx-auto" style={{ color: "var(--text-muted)" }}>
-              Cura integrates with the tools your pharmacy, GP surgery, hospital, and finance team already use — so data flows seamlessly across the whole care pathway.
-            </p>
+            
           </div>
 
           <div className="grid grid-cols-3 gap-6 mb-20 max-w-2xl mx-auto text-center">
@@ -160,7 +158,6 @@ export default function IntegrationsPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

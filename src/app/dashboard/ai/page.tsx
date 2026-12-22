@@ -111,7 +111,7 @@ export default function AIPage() {
             }`}
               style={{
                 background: msg.role === "user"
-                  ? "linear-gradient(135deg, rgba(13, 148, 136,0.4), rgba(20, 184, 166,0.3))"
+                  ? "linear-gradient(135deg, rgba(13, 148, 136,0.4), rgba(13, 148, 136,0.3))"
                   : "var(--input-bg)",
                 border: msg.role === "user"
                   ? "1px solid rgba(13, 148, 136,0.3)"
@@ -120,7 +120,7 @@ export default function AIPage() {
                 whiteSpace: "pre-wrap",
               }}>
               {msg.content}
-              <div className="text-xs mt-1.5 opacity-40">
+              <div className="text-xs mt-1.5" style={{ color: "var(--text-muted)" }}>
                 {msg.ts.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function AIPage() {
       <div className="flex gap-3 items-end rounded-2xl px-4 py-3"
         style={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)" }}>
         <div className="flex items-center gap-1.5 mb-1">
-          <Zap size={12} style={{ color: "#0d9488" }} />
+          <Zap size={12} style={{ color: "var(--c-teal)" }} />
         </div>
         <textarea
           ref={textareaRef}

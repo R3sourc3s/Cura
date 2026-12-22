@@ -57,7 +57,7 @@ export default function CTA() {
               <a
                 href="mailto:hello@curacareplatform.co.uk"
                 className="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-xl font-semibold text-base transition-all"
-                style={{ background: "white", color: "#0d9488" }}
+                style={{ background: "white", color: "var(--c-teal)" }}
               >
                 Request a Free Demo <ArrowRight size={16} />
               </a>

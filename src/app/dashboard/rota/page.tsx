@@ -23,7 +23,7 @@ interface Coverage {
 
 const SHIFT_CFG = {
   day:     { label:"Day",     color:"var(--c-amber)", bg:"rgba(251,191,36,0.15)",  time:"07:00–15:00" },
-  evening: { label:"Evening", color:"var(--c-teal2)", bg:"rgba(45, 212, 191,0.15)", time:"15:00–23:00" },
+  evening: { label:"Evening", color:"var(--c-teal2)", bg:"rgba(92, 201, 181,0.15)", time:"15:00–23:00" },
   night:   { label:"Night",   color:"var(--c-teal)", bg:"rgba(13, 148, 136,0.15)", time:"23:00–07:00" },
 } as const;
 
@@ -106,7 +106,7 @@ export default function RotaPage() {
             <span className="text-sm px-3 font-medium" style={{ color:"var(--text-secondary)" }}>{isoDate(weekStart)} – {isoDate(addDays(weekStart,6))}</span>
             <button onClick={()=>setWeekStart(d=>addDays(d,7))} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background:"var(--bg-card)", border:"1px solid var(--border)" }}><ChevronRight size={14} style={{ color:"var(--text-secondary)" }} /></button>
           </div>
-          <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#10b981)" }}><Plus size={14} /> Add Shift</button>
+          <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}><Plus size={14} /> Add Shift</button>
         </div>
       </div>
 
@@ -155,14 +155,14 @@ export default function RotaPage() {
               );
             })}
           </div>
-          <p className="text-xs mt-3" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>
+          <p className="text-xs mt-3" style={{ color: "var(--text-muted)" }}>
             Suggested staffing is an illustrative guide based on resident count and fall/pressure-ulcer risk — not a regulatory minimum.
           </p>
         </div>
       )}
 
       {/* Rota grid */}
-      {loading ? <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div> : (
+      {loading ? <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div> : (
         <div className="rounded-2xl overflow-hidden" style={{ border:"1px solid var(--border)" }}>
           {/* Header row */}
           <div className="grid" style={{ gridTemplateColumns:"100px repeat(7, 1fr)", background:"var(--bg-card)", borderBottom:"1px solid var(--border)" }}>
@@ -172,7 +172,7 @@ export default function RotaPage() {
               return (
                 <div key={i} className="px-2 py-3 text-center" style={{ borderLeft:"1px solid var(--border)", background: isToday ? "rgba(13, 148, 136,0.08)" : "transparent" }}>
                   <div className="text-xs font-semibold" style={{ color: isToday ? "var(--c-teal)" : "var(--text-secondary)" }}>{DAYS[i]}</div>
-                  <div className="text-sm font-bold mt-0.5" style={{ color: isToday ? "white" : "var(--text-secondary)" }}>{day.getDate()}</div>
+                  <div className="text-sm font-bold mt-0.5" style={{ color: isToday ? "var(--c-teal)" : "var(--text-primary)" }}>{day.getDate()}</div>
                 </div>
               );
             })}
@@ -236,7 +236,7 @@ export default function RotaPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card)",color:"var(--text-secondary)",border:"1px solid var(--border)"}}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving||!form.staff_member} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#10b981)"}}>{saving?"Saving…":"Add Shift"}</button>
+              <button onClick={handleCreate} disabled={saving||!form.staff_member} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Add Shift"}</button>
             </div>
           </div>
         </div>

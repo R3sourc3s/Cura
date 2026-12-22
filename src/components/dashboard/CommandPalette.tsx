@@ -27,15 +27,15 @@ const COMMANDS: CommandItem[] = [
   { id:"medications",  label:"Medications",         sub:"Medication management",      href:"/dashboard/medications",      icon:Pill,            color:"var(--c-green)", keywords:["drugs","meds","prescriptions"] },
   { id:"mar",          label:"MAR Chart",           sub:"Medication administration",  href:"/dashboard/mar",              icon:Table2,          color:"var(--c-amber)", keywords:["mar","administration record"] },
   { id:"care-plans",   label:"Care Plans",          sub:"View care plans",            href:"/dashboard/care-plans",       icon:ClipboardList,   color:"var(--c-violet)", keywords:["care plan","plan"] },
-  { id:"care-notes",   label:"Care Notes",          sub:"Daily care notes",           href:"/dashboard/care-notes",       icon:NotebookPen,     color:"#818cf8", keywords:["notes","daily","diary"] },
+  { id:"care-notes",   label:"Care Notes",          sub:"Daily care notes",           href:"/dashboard/care-notes",       icon:NotebookPen,     color:"var(--c-violet)", keywords:["notes","daily","diary"] },
   { id:"body-map",     label:"Body Map",            sub:"Wound and skin assessments", href:"/dashboard/body-map",         icon:Stethoscope,     color:"var(--c-teal2)", keywords:["wound","skin","body","pressure"] },
   { id:"falls-risk",   label:"Falls Risk",          sub:"Falls risk assessments",     href:"/dashboard/falls-risk",       icon:AlertCircle,     color:"var(--c-red)", keywords:["falls","morse","risk"] },
   { id:"nutrition",    label:"Fluid & Nutrition",   sub:"Food and fluid monitoring",  href:"/dashboard/nutrition",        icon:Utensils,        color:"var(--c-orange)", keywords:["food","fluid","nutrition","hydration"] },
-  { id:"overnight",    label:"Overnight Checks",    sub:"Night safety checks",        href:"/dashboard/overnight-checks", icon:Moon,            color:"#818cf8", keywords:["night","overnight","sleep","check"] },
+  { id:"overnight",    label:"Overnight Checks",    sub:"Night safety checks",        href:"/dashboard/overnight-checks", icon:Moon,            color:"var(--c-violet)", keywords:["night","overnight","sleep","check"] },
   { id:"appointments", label:"Appointments",        sub:"Medical appointments",       href:"/dashboard/appointments",     icon:CalendarDays,    color:"var(--c-teal2)", keywords:["appointment","GP","doctor","hospital"] },
   { id:"incidents",    label:"Incidents",           sub:"Incident reporting",         href:"/dashboard/incidents",        icon:AlertTriangle,   color:"var(--c-red)", keywords:["incident","accident","report"] },
   { id:"safeguarding", label:"Safeguarding",        sub:"Safeguarding register",      href:"/dashboard/safeguarding",     icon:ShieldAlert,     color:"var(--c-violet)", keywords:["safeguarding","abuse","neglect"] },
-  { id:"handover",     label:"Handover",            sub:"Shift handover notes",       href:"/dashboard/handover",         icon:BookOpen,        color:"#818cf8", keywords:["handover","shift","handoff"] },
+  { id:"handover",     label:"Handover",            sub:"Shift handover notes",       href:"/dashboard/handover",         icon:BookOpen,        color:"var(--c-violet)", keywords:["handover","shift","handoff"] },
   { id:"activities",   label:"Activities",          sub:"Resident activities",        href:"/dashboard/activities",       icon:Smile,           color:"var(--c-green)", keywords:["activity","events","social"] },
   { id:"visitors",     label:"Visitors",            sub:"Visitor log",                href:"/dashboard/visitors",         icon:DoorOpen,        color:"var(--c-teal2)", keywords:["visitor","family","guest"] },
   { id:"maintenance",  label:"Maintenance",         sub:"Maintenance requests",       href:"/dashboard/maintenance",      icon:Wrench,          color:"var(--c-amber)", keywords:["maintenance","repair","fix"] },
@@ -132,7 +132,7 @@ export default function CommandPalette() {
             className="flex-1 text-sm bg-transparent outline-none"
             style={{ color: "var(--text-primary)" }}
           />
-          <kbd className="text-xs px-1.5 py-0.5 rounded" style={{ background: "var(--border)", color: "var(--text-muted)", fontFamily: "monospace" }}>esc</kbd>
+          <kbd className="text-xs px-1.5 py-0.5 rounded" style={{ background: "rgba(var(--fg-rgb), 0.06)", color: "var(--text-secondary)", fontFamily: "monospace" }}>esc</kbd>
         </div>
 
         {/* Results */}
@@ -150,7 +150,7 @@ export default function CommandPalette() {
                   onMouseEnter={() => setSelected(i)}
                   onClick={() => navigate(item.href)}>
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ background: `${item.color}18`, border: `1px solid ${item.color}30` }}>
+                    style={{ background: `color-mix(in srgb, ${item.color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${item.color} 19%, transparent)` }}>
                     <Icon size={14} style={{ color: item.color }} />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -173,7 +173,7 @@ export default function CommandPalette() {
           ].map(hint => (
             <div key={hint.label} className="flex items-center gap-1.5">
               {hint.keys.map(k => (
-                <kbd key={k} className="text-xs px-1.5 py-0.5 rounded" style={{ background: "var(--border)", color: "var(--text-muted)", fontFamily: "monospace" }}>{k}</kbd>
+                <kbd key={k} className="text-xs px-1.5 py-0.5 rounded" style={{ background: "rgba(var(--fg-rgb), 0.06)", color: "var(--text-secondary)", fontFamily: "monospace" }}>{k}</kbd>
               ))}
               <span className="text-xs" style={{ color: "var(--text-muted)" }}>{hint.label}</span>
             </div>

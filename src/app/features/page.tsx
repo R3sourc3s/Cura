@@ -1,10 +1,10 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import {
   Pill, ClipboardList, Users, ShieldCheck, AlertTriangle, FileText, Map,
   HandHelping, Activity, Calendar, GraduationCap, Clock, Wrench, UserCheck,
   FolderOpen, Music, Salad, Lock, Package, UserPlus, CalendarOff, CheckSquare,
-  MessageSquare, CreditCard, Stethoscope, Heart, Star, ArrowRight,
+  MessageSquare, CreditCard, Stethoscope, Heart, Star,
 } from "lucide-react";
 
 const modules = [
@@ -39,25 +39,16 @@ const modules = [
 
 export default function FeaturesPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-20 relative overflow-hidden">
-        <div className="max-w-5xl mx-auto px-6 text-center relative">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6"
-            style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "#0d9488" }}>
-            30+ Modules Included
-          </div>
-          <h1 className="lp-serif text-5xl lg:text-6xl font-extrabold mb-6 leading-tight" style={{ color: "var(--text-primary)" }}>
-            Everything your<br />
-            <span style={{ color: "#0d9488" }}>care home needs</span>
-          </h1>
-          <p className="text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            One platform. 30+ modules. Zero compromise.<br />
-            Built for the realities of UK care — from CQC inspections to midnight medication rounds.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="30+ Modules Included"
+        title={<>Everything your <em className="italic" style={{ color: "var(--teal)" }}>care home needs</em></>}
+        lead={<>One platform. 30+ modules. Zero compromise. Built for the realities of UK care — from CQC inspections to midnight medication rounds.</>}
+        align="center"
+      />
+
+      
 
       <section className="pb-24">
         <div className="max-w-7xl mx-auto px-6">
@@ -65,8 +56,8 @@ export default function FeaturesPage() {
             {modules.map(({ icon: Icon, title, desc }, i) => (
               <div key={i} className="lp-card rounded-2xl p-6 flex gap-4">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ background: i % 2 === 0 ? "rgba(13, 148, 136,0.1)" : "rgba(16, 185, 129,0.1)", border: i % 2 === 0 ? "1px solid rgba(13, 148, 136,0.2)" : "1px solid rgba(16, 185, 129,0.2)" }}>
-                  <Icon size={18} style={{ color: i % 2 === 0 ? "#0d9488" : "#10b981" }} />
+                  style={{ background: i % 2 === 0 ? "rgba(13, 148, 136,0.1)" : "rgba(13, 148, 136,0.1)", border: i % 2 === 0 ? "1px solid rgba(13, 148, 136,0.2)" : "1px solid rgba(13, 148, 136,0.2)" }}>
+                  <Icon size={18} style={{ color: i % 2 === 0 ? "#0d9488" : "#0d9488" }} />
                 </div>
                 <div>
                   <h3 className="font-semibold text-sm mb-1" style={{ color: "var(--text-primary)" }}>{title}</h3>
@@ -77,34 +68,6 @@ export default function FeaturesPage() {
           </div>
         </div>
       </section>
-
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="relative rounded-3xl overflow-hidden p-12 text-center"
-            style={{ background: "#0d9488" }}>
-            <h2 className="lp-serif text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">
-              Start your free trial today
-            </h2>
-            <p className="text-lg mb-8 max-w-xl mx-auto" style={{ color: "rgba(255,255,255,0.8)" }}>
-              30 days. No credit card. Full access to every module. Cancel anytime.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="mailto:info@cura.com"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold transition-all"
-                style={{ background: "#ffffff", color: "#0d9488" }}>
-                Start Free Trial <ArrowRight size={16} />
-              </a>
-              <a href="/pricing"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all"
-                style={{ border: "1.5px solid rgba(255,255,255,0.35)" }}>
-                View Pricing
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
+    </SiteShell>
   );
 }

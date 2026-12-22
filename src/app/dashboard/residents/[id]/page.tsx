@@ -21,23 +21,23 @@ import type { Allergy } from "@/types";
 
 const RISK_STYLE = {
   critical: { bg: "rgba(239,68,68,0.15)", text: "var(--c-red)", dot: "#ef4444" },
-  high:     { bg: "rgba(251,146,60,0.15)", text: "var(--c-orange)", dot: "#f97316" },
-  medium:   { bg: "rgba(250,204,21,0.12)", text: "var(--c-amber)", dot: "#eab308" },
-  low:      { bg: "rgba(52,211,153,0.12)",  text: "var(--c-green)", dot: "#10b981" },
+  high:     { bg: "rgba(251,146,60,0.15)", text: "var(--c-orange)", dot: "#e8743b" },
+  medium:   { bg: "rgba(250,204,21,0.12)", text: "var(--c-amber)", dot: "#d39b2a" },
+  low:      { bg: "rgba(92, 201, 181,0.12)",  text: "var(--c-green)", dot: "#0d9488" },
 } as const;
 
 const STATUS_CFG = {
-  given:   { icon: CheckCircle, color: "var(--c-green)", bg: "rgba(52,211,153,0.12)",  label: "Given" },
+  given:   { icon: CheckCircle, color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)",  label: "Given" },
   pending: { icon: Clock,       color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)",  label: "Pending" },
   refused: { icon: XCircle,     color: "var(--c-red)", bg: "rgba(239,68,68,0.12)",   label: "Refused" },
   omitted: { icon: XCircle,     color: "var(--c-teal)", bg: "rgba(13, 148, 136,0.12)",  label: "Omitted" },
 } as const;
 
 const PLAN_STATUS = {
-  active:       { color: "var(--c-green)", bg: "rgba(52,211,153,0.12)",  label: "Active" },
+  active:       { color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)",  label: "Active" },
   draft:        { color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)",  label: "Draft" },
-  under_review: { color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)",  label: "Under Review" },
-  archived:     { color: "#6b7280", bg: "rgba(107,114,128,0.12)", label: "Archived" },
+  under_review: { color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)",  label: "Under Review" },
+  archived:     { color: "var(--text-muted)", bg: "rgba(110, 113, 137,0.12)", label: "Archived" },
 } as const;
 
 function RiskBadge({ level }: { level: string }) {
@@ -63,7 +63,7 @@ function GlassCard({ children, className = "" }: { children: React.ReactNode; cl
 function SectionHeading({ icon: Icon, label }: { icon: React.ElementType; label: string }) {
   return (
     <div className="flex items-center gap-2 mb-4">
-      <Icon size={14} style={{ color: "#0d9488" }} />
+      <Icon size={14} style={{ color: "var(--c-teal)" }} />
       <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
         {label}
       </span>
@@ -92,13 +92,12 @@ function Avatar({ resident, size = 80 }: { resident: Resident; size?: number }) 
     );
   }
   const initials = [resident.first_name[0], resident.last_name[0]].join("").toUpperCase();
-  const hue = (resident.id * 47) % 360;
   return (
     <div className="rounded-2xl flex items-center justify-center flex-shrink-0 font-bold"
       style={{
         width: size, height: size, fontSize: size * 0.32,
-        background: `linear-gradient(135deg, hsl(${hue},60%,35%), hsl(${(hue + 40) % 360},70%,45%))`,
-        color: "var(--text-primary)",
+        background: "rgba(13, 148, 136, 0.12)",
+        color: "var(--c-teal)",
       }}>
       {initials}
     </div>
@@ -107,7 +106,7 @@ function Avatar({ resident, size = 80 }: { resident: Resident; size?: number }) 
 
 // ── Sparkline ─────────────────────────────────────────────────────────────────
 
-function Sparkline({ values, color = "#0d9488", height = 32 }: { values: number[]; color?: string; height?: number }) {
+function Sparkline({ values, color = "var(--c-teal)", height = 32 }: { values: number[]; color?: string; height?: number }) {
   if (values.length < 2) return <div className="text-xs" style={{ color: "var(--text-muted)" }}>—</div>;
   const min = Math.min(...values);
   const max = Math.max(...values);
@@ -132,7 +131,7 @@ const VITAL_FIELDS: { key: keyof VitalSign; label: string; unit: string; color: 
   { key: "temperature",       label: "Temperature",  unit: "°C",   color: "var(--c-amber)", normal: "36.1–37.2" },
   { key: "oxygen_saturation", label: "SpO₂",         unit: "%",    color: "var(--c-teal2)", normal: "95–100" },
   { key: "weight",            label: "Weight",       unit: "kg",   color: "var(--c-teal)" },
-  { key: "blood_glucose",     label: "Glucose",      unit: "mmol/L", color: "#f472b6", normal: "4–7" },
+  { key: "blood_glucose",     label: "Glucose",      unit: "mmol/L", color: "var(--c-orange)", normal: "4–7" },
 ];
 
 function VitalsTab({ residentId, canEdit }: { residentId: number; canEdit: boolean }) {
@@ -172,7 +171,7 @@ function VitalsTab({ residentId, canEdit }: { residentId: number; canEdit: boole
     }
   }
 
-  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>;
 
   const latest = vitals[0];
 
@@ -209,7 +208,7 @@ function VitalsTab({ residentId, canEdit }: { residentId: number; canEdit: boole
             style={{ background: "rgba(13, 148, 136,0.05)", border: "1px dashed rgba(13, 148, 136,0.3)" }}
             onMouseEnter={e => (e.currentTarget.style.background = "rgba(13, 148, 136,0.1)")}
             onMouseLeave={e => (e.currentTarget.style.background = "rgba(13, 148, 136,0.05)")}>
-            <Plus size={20} style={{ color: "#0d9488" }} />
+            <Plus size={20} style={{ color: "var(--c-teal)" }} />
             <span className="text-xs font-medium" style={{ color: "var(--c-teal)" }}>Log Vitals</span>
           </button>
         )}
@@ -349,7 +348,7 @@ function OverviewTab({ resident, onRiskScoreUpdate, canRecalculate, canEditAller
   const [riskScore, setRiskScore] = useState(resident.ai_risk_score);
   const [scoringLoading, setScoringLoading] = useState(false);
   const [scoringReason, setScoringReason] = useState("");
-  const scoreColor = riskScore >= 80 ? "#ef4444" : riskScore >= 60 ? "#f97316" : riskScore >= 40 ? "#eab308" : "#10b981";
+  const scoreColor = riskScore >= 80 ? "#ef4444" : riskScore >= 60 ? "#e8743b" : riskScore >= 40 ? "#d39b2a" : "#0d9488";
 
   async function recalculateRisk() {
     setScoringLoading(true);
@@ -436,7 +435,7 @@ function OverviewTab({ resident, onRiskScoreUpdate, canRecalculate, canEditAller
             </div>
             <div className="h-2 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
               <div className="h-full rounded-full transition-all"
-                style={{ width: `${riskScore}%`, background: `linear-gradient(90deg, ${scoreColor}88, ${scoreColor})` }} />
+                style={{ width: `${riskScore}%`, background: `linear-gradient(90deg, color-mix(in srgb, ${scoreColor} 53%, transparent), ${scoreColor})` }} />
             </div>
             {scoringReason && (
               <p className="text-xs mt-2" style={{ color: "var(--text-muted)" }}>{scoringReason}</p>
@@ -492,7 +491,7 @@ function MedicationsTab({ residentId }: { residentId: number }) {
       .finally(() => setLoading(false));
   }, [residentId]);
 
-  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>;
 
   if (meds.length === 0) return (
     <div className="text-center py-12 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
@@ -565,7 +564,7 @@ function CarePlansTab({ residentId }: { residentId: number }) {
       .finally(() => setLoading(false));
   }, [residentId]);
 
-  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>;
   if (plans.length === 0) return (
     <div className="text-center py-12 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
       <ClipboardList size={28} className="mx-auto mb-2" style={{ color: "var(--text-muted)" }} />
@@ -603,7 +602,7 @@ function CarePlansTab({ residentId }: { residentId: number }) {
               <div className="px-5 pb-5 space-y-3" style={{ borderTop: "1px solid var(--border)" }}>
                 {plan.ai_summary && (
                   <div className="mt-3 px-3 py-2.5 rounded-xl text-xs leading-relaxed"
-                    style={{ background: "rgba(13, 148, 136,0.08)", color: "rgba(var(--fg-rgb),0.6)", border: "1px solid rgba(13, 148, 136,0.15)" }}>
+                    style={{ background: "rgba(13, 148, 136,0.08)", color: "var(--text-secondary)", border: "1px solid rgba(13, 148, 136,0.15)" }}>
                     {plan.ai_summary}
                   </div>
                 )}
@@ -643,7 +642,7 @@ function MARTab({ residentId }: { residentId: number }) {
       .finally(() => setLoading(false));
   }, [residentId]);
 
-  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>;
 
   const allMAR = meds.flatMap((m) =>
     (m.recent_mar ?? []).map((e) => ({ ...e, drugName: m.drug_name, dose: m.dose }))
@@ -667,7 +666,7 @@ function MARTab({ residentId }: { residentId: number }) {
             ))}
           </tr>
         </thead>
-        <tbody style={{ background: "var(--bg-primary)" }}>
+        <tbody style={{ background: "var(--bg-card)" }}>
           {allMAR.slice(0, 50).map((entry) => {
             const cfg = STATUS_CFG[entry.status] ?? STATUS_CFG.pending;
             const Icon = cfg.icon;
@@ -736,12 +735,12 @@ function CareNotesTab({ residentId }: { residentId: number }) {
     } finally { setSaving(false); }
   }
 
-  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>;
 
   return (
     <div className="space-y-3">
       <div className="flex justify-end">
-        <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#10b981)" }}><Plus size={14} /> Add Note</button>
+        <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}><Plus size={14} /> Add Note</button>
       </div>
       {notes.length === 0 ? (
         <div className="text-center py-12 rounded-2xl" style={{ background:"var(--bg-card)", border:"1px solid var(--border)" }}>
@@ -751,7 +750,7 @@ function CareNotesTab({ residentId }: { residentId: number }) {
       ) : notes.map(note => (
         <div key={note.id} className="rounded-2xl p-4" style={{ background:"var(--bg-card)", border:"1px solid var(--border)" }}>
           <div className="flex items-center gap-2 mb-2 flex-wrap">
-            <span className="text-xs px-2 py-0.5 rounded font-semibold" style={{ background:`${NOTE_SHIFT_COLOR[note.shift]}22`, color:NOTE_SHIFT_COLOR[note.shift] }}>{SHIFT_LABEL[note.shift] ?? note.shift}</span>
+            <span className="text-xs px-2 py-0.5 rounded font-semibold" style={{ background:`color-mix(in srgb, ${NOTE_SHIFT_COLOR[note.shift]} 13%, transparent)`, color:NOTE_SHIFT_COLOR[note.shift] }}>{SHIFT_LABEL[note.shift] ?? note.shift}</span>
             <span className="text-xs px-2 py-0.5 rounded" style={{ background:"var(--border)", color:"var(--text-muted)" }}>{NOTE_CAT_LABEL[note.category] ?? note.category}</span>
             {note.mood && <span className="text-xs">{MOOD_EMOJI[note.mood] ?? ""} {note.mood}</span>}
             <span className="text-xs ml-auto" style={{ color:"var(--text-muted)" }}>{new Date(note.recorded_at).toLocaleDateString("en-GB")} · {note.author_name ?? "—"}</span>
@@ -780,12 +779,12 @@ function CareNotesTab({ residentId }: { residentId: number }) {
                 <option value="">Not recorded</option>
                 {Object.entries(MOOD_EMOJI).map(([k,v])=><option key={k} value={k}>{v} {k}</option>)}
               </select></div>
-              <div><label className="block text-xs mb-1" style={{color:"rgba(var(--fg-rgb),0.5)"}}>Note *</label>
+              <div><label className="block text-xs mb-1" style={{color:"var(--text-muted)"}}>Note *</label>
               <textarea rows={4} value={form.content} onChange={e=>setForm(f=>({...f,content:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputSt} placeholder="Enter care note…"/></div>
             </div>
             <div className="flex gap-3 mt-5">
-              <button onClick={()=>setShowForm(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"rgba(var(--fg-rgb),0.06)",color:"rgba(var(--fg-rgb),0.7)",border:"1px solid rgba(var(--fg-rgb),0.08)"}}>Cancel</button>
-              <button onClick={handleSave} disabled={saving||!form.content} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#10b981)"}}>{saving?"Saving…":"Save Note"}</button>
+              <button onClick={()=>setShowForm(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"rgba(var(--fg-rgb),0.06)",color:"var(--text-secondary)",border:"1px solid rgba(var(--fg-rgb),0.08)"}}>Cancel</button>
+              <button onClick={handleSave} disabled={saving||!form.content} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save Note"}</button>
             </div>
           </div>
         </div>
@@ -798,8 +797,8 @@ function CareNotesTab({ residentId }: { residentId: number }) {
 
 const APPT_TYPE_LABEL: Record<string,string> = { gp:"GP", hospital:"Hospital", specialist:"Specialist", dentist:"Dentist", optician:"Optician", physio:"Physiotherapy", other:"Other" };
 const APPT_STATUS_CFG: Record<string,{color:string;bg:string}> = {
-  scheduled:  { color:"var(--c-teal2)", bg:"rgba(45, 212, 191,0.12)" },
-  completed:  { color:"var(--c-green)", bg:"rgba(52,211,153,0.12)" },
+  scheduled:  { color:"var(--c-teal2)", bg:"rgba(92, 201, 181,0.12)" },
+  completed:  { color:"var(--c-green)", bg:"rgba(92, 201, 181,0.12)" },
   cancelled:  { color:"var(--c-red)", bg:"rgba(239,68,68,0.12)" },
   dna:        { color:"var(--c-amber)", bg:"rgba(251,191,36,0.12)" },
 };
@@ -815,16 +814,16 @@ function AppointmentsTab({ residentId }: { residentId: number }) {
       .catch(console.error).finally(() => setLoading(false));
   }, [residentId]);
 
-  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>;
 
   const now = new Date().toISOString();
   const upcoming = appointments.filter(a => a.scheduled_at >= now && a.status === "scheduled");
   const past = appointments.filter(a => a.scheduled_at < now || a.status !== "scheduled");
 
   if (appointments.length === 0) return (
-    <div className="text-center py-12 rounded-2xl" style={{ background:"rgba(var(--fg-rgb),0.02)", border:"1px solid rgba(var(--fg-rgb),0.06)" }}>
-      <CalendarDays size={28} className="mx-auto mb-2" style={{ color:"rgba(var(--fg-rgb),0.15)" }} />
-      <p className="text-sm" style={{ color:"rgba(var(--fg-rgb),0.3)" }}>No appointments recorded.</p>
+    <div className="text-center py-12 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
+      <CalendarDays size={28} className="mx-auto mb-2" style={{ color:"var(--text-muted)" }} />
+      <p className="text-sm" style={{ color:"var(--text-muted)" }}>No appointments recorded.</p>
     </div>
   );
 
@@ -832,18 +831,18 @@ function AppointmentsTab({ residentId }: { residentId: number }) {
     const cfg = APPT_STATUS_CFG[a.status] ?? APPT_STATUS_CFG.scheduled;
     const dt = new Date(a.scheduled_at);
     return (
-      <div className="rounded-2xl p-4" style={{ background:"rgba(var(--fg-rgb),0.02)", border:"1px solid rgba(var(--fg-rgb),0.07)" }}>
+      <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-sm font-semibold text-white">{APPT_TYPE_LABEL[a.appointment_type] ?? a.appointment_type}</span>
-              {a.provider_name && <span className="text-xs" style={{ color:"rgba(var(--fg-rgb),0.5)" }}>with {a.provider_name}</span>}
+              {a.provider_name && <span className="text-xs" style={{ color:"var(--text-muted)" }}>with {a.provider_name}</span>}
             </div>
-            <div className="text-xs mt-1" style={{ color:"rgba(var(--fg-rgb),0.4)" }}>
+            <div className="text-xs mt-1" style={{ color:"var(--text-muted)" }}>
               {dt.toLocaleDateString("en-GB")} at {dt.toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit" })}
               {a.location && ` · ${a.location}`}
             </div>
-            {a.outcome && <p className="text-xs mt-1.5" style={{ color:"rgba(var(--fg-rgb),0.5)" }}>{a.outcome}</p>}
+            {a.outcome && <p className="text-xs mt-1.5" style={{ color:"var(--text-muted)" }}>{a.outcome}</p>}
           </div>
           <span className="text-xs px-2 py-0.5 rounded-lg flex-shrink-0 capitalize" style={{ background:cfg.bg, color:cfg.color }}>{a.status}</span>
         </div>
@@ -855,13 +854,13 @@ function AppointmentsTab({ residentId }: { residentId: number }) {
     <div className="space-y-4">
       {upcoming.length > 0 && (
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color:"rgba(var(--fg-rgb),0.35)" }}>Upcoming</div>
+          <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color:"var(--text-muted)" }}>Upcoming</div>
           <div className="space-y-2">{upcoming.map(a => <ApptCard key={a.id} a={a} />)}</div>
         </div>
       )}
       {past.length > 0 && (
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color:"rgba(var(--fg-rgb),0.35)" }}>Past</div>
+          <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color:"var(--text-muted)" }}>Past</div>
           <div className="space-y-2">{past.map(a => <ApptCard key={a.id} a={a} />)}</div>
         </div>
       )}
@@ -904,7 +903,7 @@ export default function ResidentDetailPage({ params }: { params: Promise<{ id: s
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+        <div className="w-8 h-8 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
       </div>
     );
   }
@@ -919,18 +918,18 @@ export default function ResidentDetailPage({ params }: { params: Promise<{ id: s
 
       {/* Header card */}
       <div className="rounded-2xl p-4 sm:p-6"
-        style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+        style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <Avatar resident={resident} size={80} />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-3 mb-1 flex-wrap">
               <h1 className="text-xl sm:text-2xl font-bold text-white">{resident.full_name}</h1>
               <span className="text-xs px-2 py-0.5 rounded-full font-medium"
-                style={{ background: resident.is_active ? "rgba(52,211,153,0.12)" : "rgba(107,114,128,0.12)", color: resident.is_active ? "var(--c-green)" : "#9ca3af" }}>
+                style={{ background: resident.is_active ? "rgba(92, 201, 181,0.12)" : "rgba(110, 113, 137,0.12)", color: resident.is_active ? "var(--c-green)" : "var(--text-muted)" }}>
                 {resident.is_active ? "Active" : "Discharged"}
               </span>
             </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm" style={{ color: "rgba(var(--fg-rgb),0.45)" }}>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm" style={{ color: "var(--text-muted)" }}>
               <span>Room {resident.room_number}</span>
               {resident.nhs_number && <span>NHS: {resident.nhs_number}</span>}
               <span>Age {resident.age}</span>
@@ -938,10 +937,10 @@ export default function ResidentDetailPage({ params }: { params: Promise<{ id: s
             </div>
             <div className="flex items-center gap-2 mt-3 flex-wrap">
               <RiskBadge level={resident.fall_risk} />
-              <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.25)" }}>fall risk</span>
-              <span className="mx-1" style={{ color: "rgba(var(--fg-rgb),0.15)" }}>·</span>
+              <span className="text-xs" style={{ color: "var(--text-muted)" }}>fall risk</span>
+              <span className="mx-1" style={{ color: "var(--text-muted)" }}>·</span>
               <RiskBadge level={resident.pressure_ulcer_risk} />
-              <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.25)" }}>pressure ulcer</span>
+              <span className="text-xs" style={{ color: "var(--text-muted)" }}>pressure ulcer</span>
             </div>
             <div className="mt-3">
               <AllergyBanner allergies={resident.allergies} />
@@ -976,13 +975,13 @@ export default function ResidentDetailPage({ params }: { params: Promise<{ id: s
 
       {/* Tabs */}
       <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
-        <div className="flex gap-1 p-1 rounded-xl w-full min-w-max" style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.06)" }}>
+        <div className="flex gap-1 p-1 rounded-xl w-full min-w-max" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
           {TABS.map(({ id: tid, label, icon: Icon }) => (
             <button key={tid} onClick={() => setTab(tid)}
               className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all sm:flex-1 justify-center whitespace-nowrap"
               style={{
                 background: tab === tid ? "rgba(13, 148, 136,0.2)" : "transparent",
-                color: tab === tid ? "var(--c-teal)" : "rgba(var(--fg-rgb),0.4)",
+                color: tab === tid ? "var(--c-teal)" : "var(--text-muted)",
                 border: tab === tid ? "1px solid rgba(13, 148, 136,0.3)" : "1px solid transparent",
               }}>
               <Icon size={14} />{label}

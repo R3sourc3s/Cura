@@ -52,8 +52,8 @@ interface Stats {
 }
 
 function ratingLabel(pct: number) {
-  if (pct >= 90) return { label: "Outstanding", color: "var(--c-green)", bg: "rgba(52,211,153,0.15)" };
-  if (pct >= 75) return { label: "Good", color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.15)" };
+  if (pct >= 90) return { label: "Outstanding", color: "var(--c-green)", bg: "rgba(92, 201, 181,0.15)" };
+  if (pct >= 75) return { label: "Good", color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.15)" };
   if (pct >= 55) return { label: "Requires Improvement", color: "var(--c-amber)", bg: "rgba(251,191,36,0.15)" };
   return { label: "Inadequate", color: "var(--c-red)", bg: "rgba(239,68,68,0.15)" };
 }
@@ -65,11 +65,11 @@ function ScoreRing({ score, max, color }: { score: number; max: number; color: s
   const dash = circ * pct;
   return (
     <svg width="88" height="88" viewBox="0 0 88 88">
-      <circle cx="44" cy="44" r={r} fill="none" stroke="rgba(var(--fg-rgb),0.06)" strokeWidth="8" />
+      <circle cx="44" cy="44" r={r} fill="none" stroke="var(--text-muted)" strokeWidth="8" />
       <circle cx="44" cy="44" r={r} fill="none" stroke={color} strokeWidth="8"
         strokeDasharray={`${dash} ${circ}`} strokeLinecap="round"
         transform="rotate(-90 44 44)" style={{ transition: "stroke-dasharray 0.6s ease" }} />
-      <text x="44" y="48" textAnchor="middle" fill="white" fontSize="15" fontWeight="700">
+      <text x="44" y="48" textAnchor="middle" style={{ fill: "var(--text-primary)" }} fontSize="15" fontWeight="700">
         {Math.round(pct * 100)}%
       </text>
     </svg>
@@ -148,7 +148,7 @@ export default function CQCReadinessPage() {
       question: "Do people's care and treatment achieve good outcomes?",
       icon: Zap,
       color: "var(--c-teal2)",
-      bg: "rgba(45, 212, 191,0.1)",
+      bg: "rgba(92, 201, 181,0.1)",
       score: Math.max(0, 40 - n("training_expired") * 3 - n("training_expiring") - (n("care_plans_active") === 0 ? 10 : 0)),
       maxScore: 40,
       evidence: [
@@ -168,8 +168,8 @@ export default function CQCReadinessPage() {
       label: "Caring",
       question: "Do staff involve and treat people with compassion, kindness and dignity?",
       icon: Heart,
-      color: "#f472b6",
-      bg: "rgba(244,114,182,0.1)",
+      color: "var(--c-orange)",
+      bg: "rgba(242, 105, 75,0.1)",
       score: 35,
       maxScore: 40,
       evidence: [
@@ -190,7 +190,7 @@ export default function CQCReadinessPage() {
       question: "Are services organised to meet people's needs?",
       icon: RefreshCw,
       color: "var(--c-green)",
-      bg: "rgba(52,211,153,0.1)",
+      bg: "rgba(92, 201, 181,0.1)",
       score: 32,
       maxScore: 40,
       evidence: [
@@ -257,7 +257,7 @@ export default function CQCReadinessPage() {
       </div>
 
       {/* Overall score banner */}
-      <div className="rounded-2xl p-6" style={{ background: "linear-gradient(135deg, rgba(13, 148, 136,0.15), rgba(20, 184, 166,0.1))", border: "1px solid rgba(13, 148, 136,0.2)" }}>
+      <div className="rounded-2xl p-6" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
         <div className="flex items-center gap-6">
           <ScoreRing score={totalScore} max={totalMax} color={overallRating.color} />
           <div className="flex-1">
@@ -305,7 +305,7 @@ export default function CQCReadinessPage() {
 
       {/* Domain cards */}
       {loading ? (
-        <div className="flex justify-center py-16"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>
+        <div className="flex justify-center py-16"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>
       ) : (
         <div className="space-y-3">
           {domains.map(domain => {
@@ -319,7 +319,7 @@ export default function CQCReadinessPage() {
                 {/* Domain header */}
                 <button className="w-full px-5 py-4 flex items-center gap-4 text-left" onClick={() => setExpanded(isOpen ? null : domain.key)}>
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: domain.bg, border: `1px solid ${domain.color}30` }}>
+                    style={{ background: domain.bg, border: `1px solid color-mix(in srgb, ${domain.color} 19%, transparent)` }}>
                     <Icon size={16} style={{ color: domain.color }} />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -403,7 +403,7 @@ export default function CQCReadinessPage() {
             { label: "Medications (MAR)", href: "/dashboard/mar", icon: Pill, color: "var(--c-amber)" },
             { label: "Body Map", href: "/dashboard/body-map", icon: Activity, color: "var(--c-teal2)" },
             { label: "Audit Trail", href: "/dashboard/audit", icon: FileText, color: "var(--c-orange)" },
-            { label: "Handover", href: "/dashboard/handover", icon: BookOpen, color: "#818cf8" },
+            { label: "Handover", href: "/dashboard/handover", icon: BookOpen, color: "var(--c-violet)" },
           ].map(link => {
             const LIcon = link.icon;
             return (

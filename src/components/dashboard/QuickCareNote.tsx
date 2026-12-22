@@ -111,7 +111,7 @@ export default function QuickCareNote() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(13, 148, 136,0.12)", border: "1px solid rgba(13, 148, 136,0.2)" }}>
-                  <NotebookPen size={13} style={{ color: "#0d9488" }} />
+                  <NotebookPen size={13} style={{ color: "var(--c-teal)" }} />
                 </div>
                 <span className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>Quick Care Note</span>
               </div>
@@ -216,7 +216,7 @@ export default function QuickCareNote() {
               </button>
               <button onClick={submit} disabled={saving || !content.trim() || !residentId}
                 className="flex-1 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all disabled:opacity-40"
-                style={{ background: saved ? "rgba(52,211,153,0.15)" : "#0d9488", color: saved ? "var(--c-green)" : "#fff" }}>
+                style={{ background: saved ? "rgba(92, 201, 181,0.15)" : "#0d9488", color: saved ? "var(--c-green)" : "#fff" }}>
                 {saved ? "✓ Saved!" : saving ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <><Send size={13} /> Save Note</>}
               </button>
             </div>

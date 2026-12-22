@@ -11,9 +11,9 @@ import EmptyState from "@/components/ui/EmptyState";
 
 const RISK = {
   critical: { bg: "rgba(239,68,68,0.15)",  text: "var(--c-red)", dot: "#ef4444" },
-  high:     { bg: "rgba(251,146,60,0.15)",  text: "var(--c-orange)", dot: "#f97316" },
-  medium:   { bg: "rgba(250,204,21,0.12)",  text: "var(--c-amber)", dot: "#eab308" },
-  low:      { bg: "rgba(52,211,153,0.12)",  text: "var(--c-green)", dot: "#10b981" },
+  high:     { bg: "rgba(251,146,60,0.15)",  text: "var(--c-orange)", dot: "#e8743b" },
+  medium:   { bg: "rgba(250,204,21,0.12)",  text: "var(--c-amber)", dot: "#d39b2a" },
+  low:      { bg: "rgba(92, 201, 181,0.12)",  text: "var(--c-green)", dot: "#0d9488" },
 } as const;
 
 function RiskBadge({ level }: { level: string }) {
@@ -28,7 +28,7 @@ function RiskBadge({ level }: { level: string }) {
 }
 
 function ScoreBar({ score }: { score: number }) {
-  const color = score >= 80 ? "#ef4444" : score >= 60 ? "#f97316" : score >= 40 ? "#eab308" : "#10b981";
+  const color = score >= 80 ? "var(--c-red)" : score >= 60 ? "var(--c-orange)" : score >= 40 ? "var(--c-amber)" : "var(--c-teal)";
   return (
     <div className="flex items-center gap-2">
       <div className="w-16 h-1.5 rounded-full overflow-hidden" style={{ background: "var(--bg-card-hover)" }}>
@@ -42,10 +42,9 @@ function ScoreBar({ score }: { score: number }) {
 function ResidentAvatar({ r, size = 32 }: { r: Resident; size?: number }) {
   if (r.photo) return <img src={r.photo} alt={r.full_name} className="rounded-lg object-cover flex-shrink-0" style={{ width: size, height: size }} />;
   const initials = [r.first_name[0], r.last_name[0]].join("").toUpperCase();
-  const hue = (r.id * 47) % 360;
   return (
-    <div className="rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-bold"
-      style={{ width: size, height: size, background: `linear-gradient(135deg, hsl(${hue},60%,30%), hsl(${(hue+40)%360},70%,40%))`, color: "var(--text-primary)" }}>
+    <div className="rounded-full flex items-center justify-center flex-shrink-0 text-xs font-semibold"
+      style={{ width: size, height: size, background: "rgba(13, 148, 136, 0.12)", color: "var(--c-teal)" }}>
       {initials}
     </div>
   );
@@ -65,7 +64,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
   return (
     <div>
       <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-red-400 ml-0.5">*</span>}
+        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
       </label>
       {children}
     </div>
@@ -127,8 +126,8 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
 
         <form ref={formRef} onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
           {error && (
-            <div className="px-4 py-3 rounded-xl text-sm text-red-300"
-              style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>{error}</div>
+            <div className="px-4 py-3 rounded-xl text-sm text-[var(--c-red)]"
+              style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>{error}</div>
           )}
           <div>
             <label className="block text-xs font-medium mb-2" style={{ color: "var(--text-muted)" }}>Profile Photo</label>
@@ -267,7 +266,7 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-            <Users size={22} style={{ color: "#0d9488" }} /> Residents
+            <Users size={22} style={{ color: "var(--c-teal)" }} /> Residents
           </h1>
           <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
             {total} active resident{total !== 1 ? "s" : ""}
@@ -294,7 +293,7 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
           <Filter size={14} style={{ color: "var(--text-muted)" }} />
           <select value={riskFilter} onChange={(e) => setRiskFilter(e.target.value)}
             className="flex-1 sm:flex-none text-sm px-3 py-2 rounded-xl outline-none cursor-pointer"
-            style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: riskFilter ? "white" : "var(--text-muted)" }}>
+            style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: riskFilter ? "var(--text-primary)" : "var(--text-muted)" }}>
             <option value="">All risk levels</option>
             <option value="critical">Critical</option>
             <option value="high">High</option>
@@ -307,7 +306,7 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
         {loading ? (
-          <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" /></div>
+          <div className="flex justify-center py-12"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" /></div>
         ) : list.length === 0 ? (
           <EmptyState icon={Users} title="No residents found" description="Add your first resident to get started." action={{ label: "Add Resident", onClick: () => setShowCreate(true) }} />
         ) : list.map((r) => (
@@ -322,7 +321,7 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
             </div>
             <div className="flex flex-wrap gap-1 mb-3">
               {(r.conditions ?? []).slice(0, 3).map((c, i) => (
-                <span key={i} className="text-xs px-1.5 py-0.5 rounded-md" style={{ background: "var(--border)", color: "var(--text-muted)" }}>{c.name}</span>
+                <span key={i} className="text-xs px-1.5 py-0.5 rounded-md" style={{ background: "rgba(var(--fg-rgb), 0.06)", color: "var(--text-secondary)" }}>{c.name}</span>
               ))}
             </div>
             <div className="flex items-center gap-2">
@@ -334,7 +333,7 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
               {can("residents.edit") && (
                 <button onClick={() => router.push(`/dashboard/residents/${r.id}/edit`)}
                   className="flex-1 flex items-center justify-center gap-1 text-xs font-medium py-2 rounded-lg"
-                  style={{ background: "rgba(45, 212, 191,0.1)", color: "var(--c-teal2)", border: "1px solid rgba(45, 212, 191,0.2)" }}>
+                  style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-teal2)", border: "1px solid rgba(92, 201, 181,0.2)" }}>
                   <Edit2 size={12} /> Edit
                 </button>
               )}
@@ -370,9 +369,9 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
               ))}
             </tr>
           </thead>
-          <tbody style={{ background: "var(--bg-primary)" }}>
+          <tbody style={{ background: "var(--bg-card)" }}>
             {loading ? (
-              <tr><td colSpan={7} className="px-4 py-12 text-center"><div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin mx-auto" /></td></tr>
+              <tr><td colSpan={7} className="px-4 py-12 text-center"><div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin mx-auto" /></td></tr>
             ) : list.length === 0 ? (
               <tr><td colSpan={7}><EmptyState icon={Users} title="No residents found" description="Add your first resident to get started." action={{ label: "Add Resident", onClick: () => setShowCreate(true) }} /></td></tr>
             ) : list.map((r) => (
@@ -395,10 +394,10 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap gap-1">
                     {(r.conditions ?? []).slice(0, 2).map((c, i) => (
-                      <span key={i} className="text-xs px-1.5 py-0.5 rounded-md" style={{ background: "var(--border)", color: "var(--text-muted)" }}>{c.name}</span>
+                      <span key={i} className="text-xs px-1.5 py-0.5 rounded-md" style={{ background: "rgba(var(--fg-rgb), 0.06)", color: "var(--text-secondary)" }}>{c.name}</span>
                     ))}
                     {(r.conditions?.length ?? 0) > 2 && (
-                      <span className="text-xs px-1.5 py-0.5 rounded-md" style={{ background: "var(--border)", color: "var(--text-muted)" }}>+{(r.conditions?.length ?? 0) - 2}</span>
+                      <span className="text-xs px-1.5 py-0.5 rounded-md" style={{ background: "rgba(var(--fg-rgb), 0.06)", color: "var(--text-secondary)" }}>+{(r.conditions?.length ?? 0) - 2}</span>
                     )}
                   </div>
                 </td>
@@ -406,13 +405,13 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
                   <div className="flex items-center gap-2">
                     <button onClick={() => router.push(`/dashboard/residents/${r.id}`)}
                       className="flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg"
-                      style={{ background: "rgba(13, 148, 136,0.12)", color: "var(--c-teal)", border: "1px solid rgba(13, 148, 136,0.2)" }}>
+                      style={{ background: "transparent", color: "var(--c-teal)", border: "1px solid var(--border-strong)" }}>
                       <Eye size={12} /> View
                     </button>
                     {can("residents.edit") && (
                       <button onClick={() => router.push(`/dashboard/residents/${r.id}/edit`)}
                         className="flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg"
-                        style={{ background: "rgba(45, 212, 191,0.1)", color: "var(--c-teal2)", border: "1px solid rgba(45, 212, 191,0.2)" }}>
+                        style={{ background: "transparent", color: "var(--text-secondary)", border: "1px solid var(--border)" }}>
                         <Edit2 size={12} /> Edit
                       </button>
                     )}
@@ -443,9 +442,9 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
 
       {list.filter((r) => r.fall_risk === "critical").length > 0 && (
         <div className="flex items-center gap-3 px-4 py-3 rounded-xl"
-          style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
-          <AlertTriangle size={16} className="text-red-400 flex-shrink-0" />
-          <p className="text-sm text-red-300">
+          style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>
+          <AlertTriangle size={16} className="text-[var(--c-red)] flex-shrink-0" />
+          <p className="text-sm text-[var(--c-red)]">
             {list.filter((r) => r.fall_risk === "critical").length} resident(s) at critical fall risk — immediate review required.
           </p>
         </div>
@@ -457,7 +456,7 @@ export default function ResidentsClient({ initialList, initialTotal }: { initial
             className="flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl disabled:opacity-50"
             style={{ background: "var(--input-bg)", color: "var(--text-secondary)", border: "1px solid var(--border-strong)" }}>
             {loadingMore
-              ? <><div className="w-4 h-4 rounded-full border-2 border-purple-400 border-t-transparent animate-spin" />Loading…</>
+              ? <><div className="w-4 h-4 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />Loading…</>
               : `Load more (${total - list.length} remaining)`}
           </button>
         </div>

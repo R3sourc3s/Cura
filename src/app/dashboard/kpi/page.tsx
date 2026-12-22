@@ -78,7 +78,7 @@ export default function KPIPage() {
 
   if (loading && !data) return (
     <div className="flex justify-center items-center h-64">
-      <div className="w-8 h-8 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+      <div className="w-8 h-8 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
     </div>
   );
 
@@ -137,10 +137,10 @@ export default function KPIPage() {
         <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: "var(--text-muted)" }}>Resident Risk Breakdown</p>
         <div className="flex h-8 rounded-xl overflow-hidden gap-0.5">
           {[
-            { key: "critical" as const, color: "#ef4444", label: "Critical" },
-            { key: "high" as const, color: "#f97316", label: "High" },
-            { key: "medium" as const, color: "#eab308", label: "Medium" },
-            { key: "low" as const, color: "#10b981", label: "Low" },
+            { key: "critical" as const, color: "var(--c-red)", label: "Critical" },
+            { key: "high" as const, color: "var(--c-orange)", label: "High" },
+            { key: "medium" as const, color: "var(--c-amber)", label: "Medium" },
+            { key: "low" as const, color: "var(--c-teal)", label: "Low" },
           ].map(({ key, color, label }) => {
             const count = residents.risk_breakdown[key];
             const pct = (count / riskTotal) * 100;
@@ -155,10 +155,10 @@ export default function KPIPage() {
         </div>
         <div className="flex gap-6 mt-3">
           {[
-            { key: "critical" as const, color: "#ef4444", label: "Critical" },
-            { key: "high" as const, color: "#f97316", label: "High" },
-            { key: "medium" as const, color: "#eab308", label: "Medium" },
-            { key: "low" as const, color: "#10b981", label: "Low" },
+            { key: "critical" as const, color: "var(--c-red)", label: "Critical" },
+            { key: "high" as const, color: "var(--c-orange)", label: "High" },
+            { key: "medium" as const, color: "var(--c-amber)", label: "Medium" },
+            { key: "low" as const, color: "var(--c-teal)", label: "Low" },
           ].map(({ key, color, label }) => (
             <div key={key} className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full" style={{ background: color }} />
@@ -174,7 +174,7 @@ export default function KPIPage() {
         {/* Staff */}
         <div className="rounded-2xl p-5" style={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)" }}>
           <div className="flex items-center gap-2 mb-4">
-            <UserCheck size={14} style={{ color: "#0d9488" }} />
+            <UserCheck size={14} style={{ color: "var(--c-teal)" }} />
             <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>Staff Overview</p>
           </div>
           <p className="text-3xl font-bold text-white mb-1">{staff.total}</p>
@@ -186,7 +186,7 @@ export default function KPIPage() {
                   <span style={{ color: "var(--text-secondary)" }}>{ROLE_LABELS[role] ?? role}</span>
                   <span style={{ color: "var(--text-secondary)" }}>{count}</span>
                 </div>
-                <MiniBar value={count} max={staff.total} color="#0d9488" />
+                <MiniBar value={count} max={staff.total} color="var(--c-teal)" />
               </div>
             ))}
           </div>
@@ -200,7 +200,7 @@ export default function KPIPage() {
         {/* Care Quality */}
         <div className="rounded-2xl p-5" style={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)" }}>
           <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={14} style={{ color: "#0d9488" }} />
+            <TrendingUp size={14} style={{ color: "var(--c-teal)" }} />
             <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>Care Quality</p>
           </div>
           <div className="space-y-4">
@@ -221,7 +221,7 @@ export default function KPIPage() {
                 <span style={{ color: "var(--c-teal)" }}>{residents.avg_ai_risk_score}/100</span>
               </div>
               <div className="h-2 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
-                <div className="h-full rounded-full" style={{ width: `${residents.avg_ai_risk_score}%`, background: "linear-gradient(90deg, #0d9488, #10b981)" }} />
+                <div className="h-full rounded-full" style={{ width: `${residents.avg_ai_risk_score}%`, background: "linear-gradient(90deg, #0d9488, #0d9488)" }} />
               </div>
             </div>
           </div>
@@ -230,7 +230,7 @@ export default function KPIPage() {
         {/* Incidents */}
         <div className="rounded-2xl p-5" style={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)" }}>
           <div className="flex items-center gap-2 mb-4">
-            <AlertTriangle size={14} style={{ color: "#0d9488" }} />
+            <AlertTriangle size={14} style={{ color: "var(--c-teal)" }} />
             <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>Incidents</p>
           </div>
           <div className="grid grid-cols-2 gap-3 mb-4">
@@ -238,7 +238,7 @@ export default function KPIPage() {
               { label: "Last 30 days", value: incidents.last_30_days, color: "var(--c-amber)" },
               { label: "Last 90 days", value: incidents.last_90_days, color: "var(--c-teal)" },
               { label: "Currently Open", value: incidents.open, color: "var(--c-red)" },
-              { label: "Critical (30d)", value: incidents.critical_last_30, color: "#ef4444" },
+              { label: "Critical (30d)", value: incidents.critical_last_30, color: "var(--c-red)" },
             ].map(({ label, value, color }) => (
               <div key={label} className="rounded-xl px-3 py-2" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                 <p className="text-lg font-bold" style={{ color }}>{value}</p>
@@ -254,7 +254,7 @@ export default function KPIPage() {
                   <span style={{ color: "var(--text-secondary)" }}>{INCIDENT_TYPE_LABELS[incident_type] ?? incident_type}</span>
                   <span style={{ color: "var(--text-secondary)" }}>{count}</span>
                 </div>
-                <MiniBar value={count} max={incidents.last_90_days || 1} color="#f97316" />
+                <MiniBar value={count} max={incidents.last_90_days || 1} color="var(--c-orange)" />
               </div>
             ))}
           </div>

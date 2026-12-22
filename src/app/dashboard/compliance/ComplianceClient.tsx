@@ -14,20 +14,20 @@ import AccreditationsPanel from "./AccreditationsPanel";
 const DOMAIN_META: Record<string, { label: string; desc: string; color: string }> = {
   safe:       { label: "Safe",       desc: "People are protected from abuse and avoidable harm", color: "var(--c-red)" },
   effective:  { label: "Effective",  desc: "Care, treatment and support achieves good outcomes",  color: "var(--c-teal2)" },
-  caring:     { label: "Caring",     desc: "Staff involve and treat people with compassion",       color: "#f472b6" },
+  caring:     { label: "Caring",     desc: "Staff involve and treat people with compassion",       color: "var(--c-orange)" },
   responsive: { label: "Responsive", desc: "Services meet people's needs",                         color: "var(--c-orange)" },
   well_led:   { label: "Well-Led",   desc: "Leadership, management and governance",                color: "var(--c-teal)" },
 };
 
 const RATING_CONFIG = {
-  outstanding:          { color: "var(--c-green)", bg: "rgba(52,211,153,0.12)",  label: "Outstanding" },
-  good:                 { color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)",  label: "Good" },
+  outstanding:          { color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)",  label: "Outstanding" },
+  good:                 { color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)",  label: "Good" },
   requires_improvement: { color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)",  label: "Requires Improvement" },
   inadequate:           { color: "var(--c-red)", bg: "rgba(239,68,68,0.12)",   label: "Inadequate" },
 } as const;
 
 const ACTION_PRIORITY = {
-  low:      { color: "var(--c-green)", bg: "rgba(52,211,153,0.12)"  },
+  low:      { color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)"  },
   medium:   { color: "var(--c-amber)", bg: "rgba(250,204,21,0.12)"  },
   high:     { color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)"  },
   critical: { color: "var(--c-red)", bg: "rgba(239,68,68,0.12)"   },
@@ -46,7 +46,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
   return (
     <div>
       <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-red-400 ml-0.5">*</span>}
+        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
       </label>
       {children}
     </div>
@@ -60,7 +60,7 @@ function ScoreGauge({ score, color }: { score: number; color: string }) {
   return (
     <div className="relative w-16 h-16 flex-shrink-0">
       <svg className="w-full h-full -rotate-90" viewBox="0 0 64 64">
-        <circle cx="32" cy="32" r={r} fill="none" stroke="rgba(var(--fg-rgb),0.06)" strokeWidth="5" />
+        <circle cx="32" cy="32" r={r} fill="none" stroke="var(--text-muted)" strokeWidth="5" />
         <circle cx="32" cy="32" r={r} fill="none" stroke={color} strokeWidth="5"
           strokeDasharray={`${dash} ${circ}`} strokeLinecap="round"
           style={{ transition: "stroke-dasharray 0.6s ease" }} />
@@ -128,7 +128,7 @@ function NewAuditModal({ onClose, onCreated }: { onClose: () => void; onCreated:
           style={{ borderBottom: "1px solid var(--border)" }}>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg, var(--c-green), #059669)" }}>
+              style={{ background: "linear-gradient(135deg, var(--c-green), #0f766e)" }}>
               <ShieldCheck size={14} className="text-white" />
             </div>
             <h2 className="text-base font-bold text-white">New CQC Audit</h2>
@@ -141,8 +141,8 @@ function NewAuditModal({ onClose, onCreated }: { onClose: () => void; onCreated:
 
         <form ref={formRef} onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           {error && (
-            <div className="px-4 py-3 rounded-xl text-sm text-red-300"
-              style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
+            <div className="px-4 py-3 rounded-xl text-sm text-[var(--c-red)]"
+              style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>
               {error}
             </div>
           )}
@@ -247,7 +247,7 @@ function AddActionModal({ auditId, onClose, onAdded }: { auditId: number; onClos
           </button>
         </div>
         <form ref={formRef} onSubmit={handleSubmit} className="px-5 py-4 space-y-3">
-          {error && <p className="text-xs text-red-400">{error}</p>}
+          {error && <p className="text-xs text-[var(--c-red)]">{error}</p>}
           <Field label="Action Description" required>
             <textarea className={inputCls} style={inputStyle} value={form.description} rows={3}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} required
@@ -334,7 +334,7 @@ function SuggestedActionRow({ action, matchedAudit, onApply }: {
       </div>
       <button onClick={handleApply} disabled={!matchedAudit || applying || applied}
         className="flex-shrink-0 flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg disabled:opacity-50"
-        style={{ background: applied ? "rgba(52,211,153,0.15)" : "rgba(13, 148, 136,0.15)", color: applied ? "var(--c-green)" : "var(--c-teal)" }}>
+        style={{ background: applied ? "rgba(92, 201, 181,0.15)" : "rgba(13, 148, 136,0.15)", color: applied ? "var(--c-green)" : "var(--c-teal)" }}>
         {applied ? <><CheckCircle size={11} /> Added</> : applying ? "Adding…" : <><Plus size={11} /> Add to plan</>}
       </button>
     </div>
@@ -519,7 +519,7 @@ export default function ComplianceClient({ initialAudits }: { initialAudits: Com
         style={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)" }}>
         <div className="relative flex-shrink-0">
           <svg className="-rotate-90 w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(var(--fg-rgb),0.06)" strokeWidth="8" />
+            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--text-muted)" strokeWidth="8" />
             <circle cx="50" cy="50" r="40" fill="none" stroke={overallCfg.color} strokeWidth="8"
               strokeDasharray={`${(avg / 100) * 251} 251`} strokeLinecap="round" />
           </svg>

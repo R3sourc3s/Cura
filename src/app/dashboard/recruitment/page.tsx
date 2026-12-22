@@ -47,20 +47,20 @@ interface Applicant {
 // ─── Config ───────────────────────────────────────────────────────────────────
 
 const JOB_STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
-  open:   { label: "Open",   color: "var(--c-green)", bg: "rgba(52,211,153,0.12)" },
+  open:   { label: "Open",   color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)" },
   draft:  { label: "Draft",  color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" },
-  closed: { label: "Closed", color: "#94a3b8", bg: "rgba(148,163,184,0.12)" },
-  filled: { label: "Filled", color: "#c084fc", bg: "rgba(192,132,252,0.12)" },
+  closed: { label: "Closed", color: "var(--text-muted)", bg: "rgba(148,163,184,0.12)" },
+  filled: { label: "Filled", color: "var(--c-violet)", bg: "rgba(192,132,252,0.12)" },
 };
 
 const APP_STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
-  applied:     { label: "Applied",     color: "var(--c-teal2)", bg: "rgba(45, 212, 191,0.12)" },
+  applied:     { label: "Applied",     color: "var(--c-teal2)", bg: "rgba(92, 201, 181,0.12)" },
   shortlisted: { label: "Shortlisted", color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" },
   interviewed: { label: "Interviewed", color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)" },
-  offered:     { label: "Offered",     color: "#c084fc", bg: "rgba(192,132,252,0.12)" },
-  hired:       { label: "Hired",       color: "var(--c-green)", bg: "rgba(52,211,153,0.12)" },
+  offered:     { label: "Offered",     color: "var(--c-violet)", bg: "rgba(192,132,252,0.12)" },
+  hired:       { label: "Hired",       color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)" },
   rejected:    { label: "Rejected",    color: "var(--c-red)", bg: "rgba(248,113,113,0.12)" },
-  withdrawn:   { label: "Withdrawn",   color: "#94a3b8", bg: "rgba(148,163,184,0.12)" },
+  withdrawn:   { label: "Withdrawn",   color: "var(--text-muted)", bg: "rgba(148,163,184,0.12)" },
 };
 
 const CONTRACT_LABELS: Record<string, string> = {
@@ -73,10 +73,10 @@ const CONTRACT_LABELS: Record<string, string> = {
 const FIELD_STYLE = {
   background: "rgba(var(--fg-rgb),0.05)",
   border: "1px solid rgba(var(--fg-rgb),0.1)",
-  color: "rgba(var(--fg-rgb),0.8)",
+  color: "var(--text-primary)",
 } as const;
 
-const LABEL_STYLE = { color: "rgba(var(--fg-rgb),0.5)" } as const;
+const LABEL_STYLE = { color: "var(--text-muted)" } as const;
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
@@ -294,7 +294,7 @@ export default function RecruitmentPage() {
           { label: "Open Positions",  value: openCount,       color: "var(--c-green)", icon: <Building2 size={14} /> },
           { label: "Total Applicants", value: totalApplicants, color: "var(--c-teal2)", icon: <Users size={14} /> },
           { label: "Shortlisted",     value: shortlistedCount, color: "var(--c-amber)", icon: <Filter size={14} /> },
-          { label: "Hired This Month", value: hiredThisMonth,  color: "#c084fc", icon: <UserCheck size={14} /> },
+          { label: "Hired This Month", value: hiredThisMonth,  color: "var(--c-violet)", icon: <UserCheck size={14} /> },
         ].map(({ label, value, color, icon }) => (
           <div key={label} className="rounded-2xl p-4 text-center"
             style={{ background: "var(--bg-card)", border: "1px solid var(--bg-card-hover)" }}>
@@ -307,13 +307,13 @@ export default function RecruitmentPage() {
 
       {/* Tabs */}
       <div className="flex gap-1 p-1 rounded-xl w-fit"
-        style={{ background: "rgba(var(--fg-rgb),0.04)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}>
+        style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
         {(["jobs", "applicants"] as const).map(t => (
           <button key={t} onClick={() => setTab(t)}
             className="px-5 py-2 text-sm font-semibold rounded-lg transition-all"
             style={tab === t
               ? { background: "#0d9488", color: "#fff" }
-              : { color: "rgba(var(--fg-rgb),0.45)" }}>
+              : { color: "var(--text-muted)" }}>
             {t === "jobs" ? "Job Postings" : "Applicants"}
           </button>
         ))}
@@ -336,13 +336,13 @@ export default function RecruitmentPage() {
               { value: jobContractFilter, set: setJobContractFilter, opts: [["", "All Contracts"], ["full_time", "Full Time"], ["part_time", "Part Time"], ["bank", "Bank"], ["agency", "Agency"]] },
             ].map((f, i) => (
               <div key={i} className="relative">
-                <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+                <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
                 <select value={f.value} onChange={e => f.set(e.target.value)}
                   className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-                  style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}>
+                  style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                   {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
-                <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+                <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
               </div>
             ))}
           </div>
@@ -362,7 +362,7 @@ export default function RecruitmentPage() {
                 const sc = JOB_STATUS_CFG[job.status] ?? JOB_STATUS_CFG.draft;
                 return (
                   <div key={job.id} className="rounded-2xl p-4 cursor-pointer transition-colors"
-                    style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}
+                    style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
                     onClick={() => { setSelectedJob(job.id); setTab("applicants"); }}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
@@ -371,28 +371,28 @@ export default function RecruitmentPage() {
                           <span className="text-xs px-2 py-0.5 rounded-full font-medium"
                             style={{ background: sc.bg, color: sc.color }}>{sc.label}</span>
                           <span className="text-xs px-2 py-0.5 rounded-full"
-                            style={{ background: "rgba(var(--fg-rgb),0.05)", color: "rgba(var(--fg-rgb),0.45)" }}>
+                            style={{ background: "rgba(var(--fg-rgb),0.05)", color: "var(--text-muted)" }}>
                             {CONTRACT_LABELS[job.contract_type] ?? job.contract_type}
                           </span>
                           {job.department && (
                             <span className="text-xs px-2 py-0.5 rounded-full"
-                              style={{ background: "rgba(var(--fg-rgb),0.05)", color: "rgba(var(--fg-rgb),0.4)" }}>
+                              style={{ background: "rgba(var(--fg-rgb),0.05)", color: "var(--text-muted)" }}>
                               {job.department}
                             </span>
                           )}
                         </div>
                         {job.description && (
                           <p className="text-sm leading-relaxed line-clamp-2 mt-1"
-                            style={{ color: "rgba(var(--fg-rgb),0.55)" }}>{job.description}</p>
+                            style={{ color: "var(--text-secondary)" }}>{job.description}</p>
                         )}
                         <div className="flex flex-wrap gap-3 mt-2">
                           {job.salary_range && (
-                            <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                            <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                               Salary: {job.salary_range}
                             </span>
                           )}
                           {job.closing_date && (
-                            <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+                            <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                               Closes: {new Date(job.closing_date).toLocaleDateString("en-GB")}
                             </span>
                           )}
@@ -404,8 +404,8 @@ export default function RecruitmentPage() {
                           <Users size={13} />
                           <span className="text-sm font-bold">{job.applicant_count}</span>
                         </div>
-                        <div className="text-xs mt-0.5" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>applicants</div>
-                        <div className="text-xs mt-2" style={{ color: "rgba(var(--fg-rgb),0.25)" }}>
+                        <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>applicants</div>
+                        <div className="text-xs mt-2" style={{ color: "var(--text-muted)" }}>
                           {new Date(job.created_at).toLocaleDateString("en-GB")}
                         </div>
                       </div>
@@ -431,8 +431,8 @@ export default function RecruitmentPage() {
                   className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
                   style={{
                     background: appStatusFilter === key ? cfg.bg : "rgba(var(--fg-rgb),0.04)",
-                    border: `1px solid ${appStatusFilter === key ? cfg.color + "40" : "rgba(var(--fg-rgb),0.07)"}`,
-                    color: appStatusFilter === key ? cfg.color : "rgba(var(--fg-rgb),0.45)",
+                    border: `1px solid ${appStatusFilter === key ? `color-mix(in srgb, ${cfg.color} 25%, transparent)` : "rgba(var(--fg-rgb),0.07)"}`,
+                    color: appStatusFilter === key ? cfg.color : "var(--text-muted)",
                   }}>
                   {cfg.label}
                   <span className="font-bold">{count}</span>
@@ -451,14 +451,14 @@ export default function RecruitmentPage() {
                 style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
             </div>
             <div className="relative">
-              <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+              <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
               <select value={selectedJob} onChange={e => setSelectedJob(e.target.value === "" ? "" : Number(e.target.value))}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-                style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}>
+                style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
                 <option value="">All Jobs</option>
                 {jobs.map(j => <option key={j.id} value={j.id}>{j.title}</option>)}
               </select>
-              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
             </div>
           </div>
 
@@ -479,7 +479,7 @@ export default function RecruitmentPage() {
                 return (
                   <div key={app.id}
                     className="rounded-2xl p-4 cursor-pointer transition-colors"
-                    style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}
+                    style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
                     onClick={() => openEditApp(app)}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
@@ -491,7 +491,7 @@ export default function RecruitmentPage() {
                             style={{ background: sc.bg, color: sc.color }}>{sc.label}</span>
                           {app.right_to_work_verified && (
                             <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full"
-                              style={{ background: "rgba(52,211,153,0.1)", color: "var(--c-green)" }}>
+                              style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-green)" }}>
                               <CheckCircle size={10} /> RTW
                             </span>
                           )}
@@ -503,11 +503,11 @@ export default function RecruitmentPage() {
                           )}
                         </div>
                         <div className="flex flex-wrap gap-3 mt-0.5">
-                          <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>{app.email}</span>
-                          {app.phone && <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>{app.phone}</span>}
+                          <span className="text-xs" style={{ color: "var(--text-muted)" }}>{app.email}</span>
+                          {app.phone && <span className="text-xs" style={{ color: "var(--text-muted)" }}>{app.phone}</span>}
                         </div>
                         {job && (
-                          <div className="mt-1 text-xs" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>
+                          <div className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
                             {job.title}
                           </div>
                         )}
@@ -518,7 +518,7 @@ export default function RecruitmentPage() {
                         )}
                       </div>
                       <div className="text-right flex-shrink-0">
-                        <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>
+                        <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                           {new Date(app.applied_at).toLocaleDateString("en-GB")}
                         </div>
                       </div>
@@ -539,7 +539,7 @@ export default function RecruitmentPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Job Posting</h3>
-              <button onClick={() => setShowJobModal(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <button onClick={() => setShowJobModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
@@ -611,7 +611,7 @@ export default function RecruitmentPage() {
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowJobModal(false)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
                 Cancel
               </button>
               <button onClick={handleSaveJob} disabled={saving || !jobForm.title}
@@ -634,7 +634,7 @@ export default function RecruitmentPage() {
               <h3 className="text-base font-bold text-white">
                 {editingApp ? "Edit Applicant" : "Add Applicant"}
               </h3>
-              <button onClick={closeAppModal} style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <button onClick={closeAppModal} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
@@ -714,7 +714,7 @@ export default function RecruitmentPage() {
                     <input type="checkbox" checked={appForm[key]}
                       onChange={e => setAppForm(f => ({ ...f, [key]: e.target.checked }))}
                       className="rounded" />
-                    <span className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.6)" }}>{label}</span>
+                    <span className="text-xs" style={{ color: "var(--text-secondary)" }}>{label}</span>
                   </label>
                 ))}
               </div>
@@ -722,7 +722,7 @@ export default function RecruitmentPage() {
             <div className="flex gap-3 mt-5">
               <button onClick={closeAppModal}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>
                 Cancel
               </button>
               <button

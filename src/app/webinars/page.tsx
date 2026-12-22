@@ -1,11 +1,10 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import {
   Play,
   Calendar,
   Clock,
   Users,
-  Video,
   Eye,
   Mail,
   Mic,
@@ -20,7 +19,7 @@ const upcoming = [
     speaker: "Sarah Chen",
     role: "Head of Compliance, Cura",
     tag: "Compliance",
-    tagColor: "#f59e0b",
+    tagColor: "#b7791f",
     spots: 142,
   },
   {
@@ -31,7 +30,7 @@ const upcoming = [
     speaker: "Dr. James Okoro",
     role: "Clinical Lead, Cura",
     tag: "AI & Innovation",
-    tagColor: "#7c3aed",
+    tagColor: "#6d4fd1",
     spots: 89,
   },
   {
@@ -42,7 +41,7 @@ const upcoming = [
     speaker: "Fiona Clarke",
     role: "Pharmacist Partner",
     tag: "Medications",
-    tagColor: "#10b981",
+    tagColor: "#0d9488",
     spots: 230,
   },
 ];
@@ -54,7 +53,7 @@ const past = [
     views: "847",
     duration: "38 min",
     tag: "Compliance",
-    tagColor: "#f59e0b",
+    tagColor: "#b7791f",
   },
   {
     title: "eMAR Best Practices for Nursing Homes",
@@ -62,7 +61,7 @@ const past = [
     views: "1,203",
     duration: "52 min",
     tag: "Medications",
-    tagColor: "#10b981",
+    tagColor: "#0d9488",
   },
   {
     title: "Digital Transformation in UK Care",
@@ -70,7 +69,7 @@ const past = [
     views: "2,104",
     duration: "44 min",
     tag: "Strategy",
-    tagColor: "#14b8a6",
+    tagColor: "#0d9488",
   },
   {
     title: "Setting Up Your First Rota",
@@ -78,48 +77,28 @@ const past = [
     views: "678",
     duration: "29 min",
     tag: "Staff Management",
-    tagColor: "#ec4899",
+    tagColor: "#f2694b",
   },
 ];
 
 export default function WebinarsPage() {
   return (
-    <main id="main-content" style={{ background: "#050914", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
       {/* Hero */}
-      <section className="pt-32 pb-20 relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,58,237,0.18), transparent)",
-          }}
-        />
-        <div className="dot-grid absolute inset-0 opacity-25 pointer-events-none" />
+      <PageHero
+        eyebrow="Live & On-Demand"
+        title={<>Learn from{" "}<em className="italic" style={{ color: "var(--teal)" }}>care home experts</em></>}
+        lead={<>Free live webinars and on-demand recordings covering compliance, medication safety, digital transformation, and everything Cura.</>}
+        align="center"
+      />
+
+      <section className="pt-2 pb-20 relative overflow-hidden">
 
         <div className="max-w-4xl mx-auto px-6 text-center relative">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-purple-300 mb-6"
-            style={{
-              border: "1px solid rgba(124,58,237,0.35)",
-              background: "rgba(124,58,237,0.1)",
-            }}
-          >
-            <Video size={12} />
-            Live & On-Demand
-          </div>
+          
 
-          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-            Learn from{" "}
-            <span className="gradient-text">care home experts</span>
-          </h1>
-          <p className="text-gray-400 text-xl mb-8 max-w-2xl mx-auto">
-            Free live webinars and on-demand recordings covering compliance, medication safety, digital
-            transformation, and everything Cura.
-          </p>
-
-          <div className="flex items-center justify-center gap-8 text-sm text-gray-500">
+          <div className="flex items-center justify-center gap-8 text-sm text-[var(--ink-2)]">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               <span>3 upcoming sessions</span>
@@ -140,7 +119,7 @@ export default function WebinarsPage() {
       <section className="pb-20 max-w-7xl mx-auto px-6">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          <h2 className="text-white font-semibold text-xl">Upcoming Webinars</h2>
+          <h2 className="text-[var(--navy)] font-semibold text-xl">Upcoming Webinars</h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -148,7 +127,7 @@ export default function WebinarsPage() {
             <div
               key={w.title}
               className="glass glass-hover rounded-2xl p-6 flex flex-col"
-              style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ border: "1px solid var(--line)" }}
             >
               <div className="flex items-start justify-between mb-4">
                 <span
@@ -167,28 +146,28 @@ export default function WebinarsPage() {
                 </span>
               </div>
 
-              <h3 className="text-white font-semibold text-lg mb-4 leading-snug flex-1">
+              <h3 className="text-[var(--navy)] font-semibold text-lg mb-4 leading-snug flex-1">
                 {w.title}
               </h3>
 
               <div className="space-y-2 mb-6">
-                <div className="flex items-center gap-2 text-sm text-gray-400">
-                  <Calendar size={14} className="text-gray-500 shrink-0" />
+                <div className="flex items-center gap-2 text-sm text-[var(--ink-2)]">
+                  <Calendar size={14} className="text-[var(--ink-2)] shrink-0" />
                   {w.date} at {w.time}
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-400">
-                  <Clock size={14} className="text-gray-500 shrink-0" />
+                <div className="flex items-center gap-2 text-sm text-[var(--ink-2)]">
+                  <Clock size={14} className="text-[var(--ink-2)] shrink-0" />
                   {w.duration}
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-400">
-                  <Mic size={14} className="text-gray-500 shrink-0" />
+                <div className="flex items-center gap-2 text-sm text-[var(--ink-2)]">
+                  <Mic size={14} className="text-[var(--ink-2)] shrink-0" />
                   {w.speaker} &mdash; {w.role}
                 </div>
               </div>
 
               <button
                 className="w-full py-3 rounded-xl text-white font-semibold text-sm transition-all hover:opacity-90"
-                style={{ background: "linear-gradient(135deg, #7c3aed, #14b8a6)" }}
+                style={{ background: "var(--navy)" }}
               >
                 Register Free
               </button>
@@ -199,19 +178,19 @@ export default function WebinarsPage() {
 
       {/* Past webinars */}
       <section className="pb-24 max-w-7xl mx-auto px-6">
-        <h2 className="text-white font-semibold text-xl mb-8">Past Recordings</h2>
+        <h2 className="text-[var(--navy)] font-semibold text-xl mb-8">Past Recordings</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {past.map((w) => (
             <div
               key={w.title}
               className="glass glass-hover rounded-2xl p-6 flex items-center gap-5 group"
-              style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ border: "1px solid var(--line)" }}
             >
               {/* Thumbnail placeholder */}
               <div
                 className="w-20 h-14 rounded-xl shrink-0 flex items-center justify-center relative overflow-hidden"
-                style={{ background: "rgba(124,58,237,0.15)" }}
+                style={{ background: "rgba(109, 79, 209,0.15)" }}
               >
                 <Play size={22} className="text-purple-300 group-hover:scale-110 transition-transform" fill="rgba(167,139,250,0.7)" />
               </div>
@@ -228,10 +207,10 @@ export default function WebinarsPage() {
                     {w.tag}
                   </span>
                 </div>
-                <h3 className="text-white text-sm font-medium leading-snug mb-1 truncate">
+                <h3 className="text-[var(--navy)] text-sm font-medium leading-snug mb-1 truncate">
                   {w.title}
                 </h3>
-                <div className="flex items-center gap-3 text-xs text-gray-500">
+                <div className="flex items-center gap-3 text-xs text-[var(--ink-2)]">
                   <span>{w.date}</span>
                   <span>·</span>
                   <span>{w.duration}</span>
@@ -244,8 +223,8 @@ export default function WebinarsPage() {
               </div>
 
               <button
-                className="shrink-0 flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg text-purple-300 hover:text-white transition-colors"
-                style={{ border: "1px solid rgba(124,58,237,0.3)" }}
+                className="shrink-0 flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg text-purple-300 hover:text-[var(--teal)] transition-colors"
+                style={{ border: "1px solid rgba(109, 79, 209,0.3)" }}
               >
                 <Play size={11} fill="currentColor" />
                 Watch
@@ -259,21 +238,14 @@ export default function WebinarsPage() {
       <section className="pb-24 max-w-7xl mx-auto px-6">
         <div
           className="glass rounded-3xl p-10 md:p-14 relative overflow-hidden text-center"
-          style={{ border: "1px solid rgba(124,58,237,0.25)" }}
+          style={{ border: "1px solid rgba(109, 79, 209,0.25)" }}
         >
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(ellipse 80% 80% at 50% 120%, rgba(124,58,237,0.12), transparent)",
-            }}
-          />
           <div className="relative max-w-xl mx-auto">
             <Mail size={32} className="text-purple-400 mx-auto mb-4" />
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
+            <h3 className="text-2xl md:text-3xl font-bold text-[var(--navy)] mb-3">
               Never miss a session
             </h3>
-            <p className="text-gray-400 mb-8">
+            <p className="text-[var(--ink-2)] mb-8">
               Get notified when new webinars are announced — plus exclusive early-access links for
               subscribers.
             </p>
@@ -281,27 +253,26 @@ export default function WebinarsPage() {
               <input
                 type="email"
                 placeholder="your@email.com"
-                className="flex-1 px-5 py-3 rounded-xl text-white placeholder-gray-500 outline-none text-sm focus:ring-2 focus:ring-purple-500/50 transition-all"
+                className="flex-1 px-5 py-3 rounded-xl text-[var(--navy)] placeholder:text-[var(--ink-3)] outline-none text-sm focus:ring-2 focus:ring-[var(--teal)]/30 transition-all"
                 style={{
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  background: "#ffffff",
+                  border: "1px solid var(--line)",
                 }}
               />
               <button
                 className="px-6 py-3 rounded-xl text-white font-semibold text-sm glow-button shrink-0"
-                style={{ background: "linear-gradient(135deg, #7c3aed, #14b8a6)" }}
+                style={{ background: "var(--navy)" }}
               >
                 Subscribe
               </button>
             </div>
-            <p className="text-gray-600 text-xs mt-4">
+            <p className="text-[var(--ink-3)] text-xs mt-4">
               No spam. Unsubscribe at any time.
             </p>
           </div>
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

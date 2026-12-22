@@ -18,8 +18,8 @@ const CATEGORIES: Record<string,string> = { physical:"Physical Abuse", emotional
 const STATUS_CFG: Record<string,{label:string;color:string;bg:string}> = {
   open:          { label:"Open",                color:"var(--c-red)", bg:"rgba(239,68,68,0.12)" },
   investigating: { label:"Under Investigation", color:"var(--c-amber)", bg:"rgba(251,191,36,0.12)" },
-  referred:      { label:"Referred",            color:"var(--c-teal2)", bg:"rgba(45, 212, 191,0.12)" },
-  closed:        { label:"Closed",              color:"var(--c-green)", bg:"rgba(52,211,153,0.12)" },
+  referred:      { label:"Referred",            color:"var(--c-teal2)", bg:"rgba(92, 201, 181,0.12)" },
+  closed:        { label:"Closed",              color:"var(--c-green)", bg:"rgba(92, 201, 181,0.12)" },
 };
 
 const inputStyle = { background:"var(--input-bg)", border:"1px solid var(--border-strong)", color:"var(--text-primary)" };
@@ -125,7 +125,7 @@ export default function SafeguardingPage() {
                       <span className="text-sm font-semibold text-white">{c.resident_name ?? `Resident #${c.resident}`}</span>
                       <span className="text-xs px-2 py-0.5 rounded" style={{ background:"var(--border)", color:"var(--text-secondary)" }}>{CATEGORIES[c.category] ?? c.category}</span>
                       <span className="text-xs px-2 py-0.5 rounded-lg" style={{ background:stCfg.bg, color:stCfg.color }}>{stCfg.label}</span>
-                      {c.referred_to_authority && <span className="text-xs px-2 py-0.5 rounded" style={{ background:"rgba(45, 212, 191,0.1)", color:"var(--c-teal2)" }}>Referred</span>}
+                      {c.referred_to_authority && <span className="text-xs px-2 py-0.5 rounded" style={{ background:"rgba(92, 201, 181,0.1)", color:"var(--c-teal2)" }}>Referred</span>}
                     </div>
                     <div className="text-xs mt-0.5" style={{ color:"var(--text-muted)" }}>
                       {new Date(c.date_raised).toLocaleDateString("en-GB")} · {c.raised_by_name ?? "—"}
@@ -141,8 +141,8 @@ export default function SafeguardingPage() {
                     {c.status !== "closed" && (
                       <div className="flex gap-2 flex-wrap">
                         {c.status === "open" && <button onClick={() => updateStatus(c.id, "investigating")} className="text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(251,191,36,0.1)", color:"var(--c-amber)", border:"1px solid rgba(251,191,36,0.2)" }}>Start Investigation</button>}
-                        {(c.status === "open" || c.status === "investigating") && <button onClick={() => updateStatus(c.id, "referred")} className="text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(45, 212, 191,0.1)", color:"var(--c-teal2)", border:"1px solid rgba(45, 212, 191,0.2)" }}>Refer to Authority</button>}
-                        <button onClick={() => updateStatus(c.id, "closed")} className="text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(52,211,153,0.1)", color:"var(--c-green)", border:"1px solid rgba(52,211,153,0.2)" }}>Close</button>
+                        {(c.status === "open" || c.status === "investigating") && <button onClick={() => updateStatus(c.id, "referred")} className="text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(92, 201, 181,0.1)", color:"var(--c-teal2)", border:"1px solid rgba(92, 201, 181,0.2)" }}>Refer to Authority</button>}
+                        <button onClick={() => updateStatus(c.id, "closed")} className="text-xs px-3 py-1.5 rounded-lg" style={{ background:"rgba(92, 201, 181,0.1)", color:"var(--c-green)", border:"1px solid rgba(92, 201, 181,0.2)" }}>Close</button>
                       </div>
                     )}
                   </div>

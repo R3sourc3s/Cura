@@ -22,12 +22,12 @@ function StatCard({ label, value, sub, icon: Icon, color, trend }: {
       style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}>
       <div className="flex items-center justify-between mb-5">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center"
-          style={{ background: `${color}18`, border: `1px solid ${color}28` }}>
+          style={{ background: `color-mix(in srgb, ${color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 16%, transparent)` }}>
           <Icon size={16} style={{ color }} />
         </div>
         {trend && (
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full"
-            style={{ background: "rgba(22,163,74,0.12)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.2)" }}>
+            style={{ background: "rgba(22, 160, 106, 0.10)", color: "var(--c-green)" }}>
             {trend}
           </span>
         )}
@@ -43,7 +43,7 @@ const RISK_COLOR: Record<string, { bg: string; text: string; label: string }> = 
   critical: { bg: "rgba(239,68,68,0.15)", text: "var(--c-red)", label: "Critical" },
   high:     { bg: "rgba(251,146,60,0.15)", text: "var(--c-orange)", label: "High" },
   medium:   { bg: "rgba(250,204,21,0.12)", text: "var(--c-amber)", label: "Medium" },
-  low:      { bg: "rgba(52,211,153,0.12)", text: "var(--c-green)", label: "Low" },
+  low:      { bg: "rgba(92, 201, 181,0.12)", text: "var(--c-green)", label: "Low" },
 };
 
 const DOMAIN_LABELS: Record<string, string> = {
@@ -85,7 +85,7 @@ export default async function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total Residents" value={resData.count} sub="Currently active" icon={Users} color="#0d9488" trend="+2 this week" />
+        <StatCard label="Total Residents" value={resData.count} sub="Currently active" icon={Users} color="var(--c-teal)" trend="+2 this week" />
         <StatCard label="High Risk" value={highRisk.length} sub="Needs attention" icon={AlertTriangle} color="#dc2626" />
         <StatCard label="Meds Pending" value={marData.count} sub="Awaiting administration" icon={Pill} color="#d97706" />
         <StatCard label="Compliance" value={`${avgScore}%`} sub="Average CQC score" icon={ShieldCheck} color="#16a34a" trend="Good" />
@@ -132,7 +132,7 @@ export default async function DashboardPage() {
               <Activity size={16} style={{ color: "var(--c-red)" }} />
               <h2 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>High Risk Residents</h2>
             </div>
-            <Link href="/dashboard/residents" className="text-xs" style={{ color: "#0d9488" }}>View all →</Link>
+            <Link href="/dashboard/residents" className="text-xs" style={{ color: "var(--c-teal)" }}>View all →</Link>
           </div>
           {highRisk.length === 0 ? (
             <p className="text-sm" style={{ color: "var(--text-muted)" }}>No high-risk residents.</p>
@@ -176,7 +176,7 @@ export default async function DashboardPage() {
               <Pill size={16} style={{ color: "var(--c-orange)" }} />
               <h2 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>Medications Pending</h2>
             </div>
-            <a href="/dashboard/medications" className="text-xs" style={{ color: "#0d9488" }}>View all →</a>
+            <a href="/dashboard/medications" className="text-xs" style={{ color: "var(--c-teal)" }}>View all →</a>
           </div>
           {pendingMeds.length === 0 ? (
             <p className="text-sm" style={{ color: "var(--text-muted)" }}>No pending medications.</p>

@@ -1,5 +1,5 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import {
   ShieldCheck, Globe, Lock, Users, Award, Target,
   FileSearch, Eye, AlertCircle, ArrowRight, CheckCircle,
@@ -15,7 +15,7 @@ const pillars = [
   {
     icon: Globe,
     title: "UK Data Residency",
-    color: "#10b981",
+    color: "#0d9488",
     desc: "All resident data is stored and processed exclusively within UK data centres. We never transfer personal data outside of England and Wales without explicit consent and legal basis.",
   },
   {
@@ -27,7 +27,7 @@ const pillars = [
   {
     icon: Users,
     title: "Role-Based Access Control",
-    color: "#10b981",
+    color: "#0d9488",
     desc: "Granular permissions ensure staff only see what they need. 46 distinct roles, from care assistant to registered manager, each with a tailored permission set. Full SSO support including NHS Identity.",
   },
   {
@@ -39,7 +39,7 @@ const pillars = [
   {
     icon: Target,
     title: "Penetration Tested Annually",
-    color: "#10b981",
+    color: "#0d9488",
     desc: "CREST-accredited penetration testers conduct adversarial testing every year. All critical and high findings are remediated within 30 days. Summaries available to enterprise customers on request.",
   },
 ];
@@ -54,7 +54,7 @@ const complianceBadges = [
   {
     label: "Cyber Essentials+",
     sublabel: "Certified",
-    color: "#10b981",
+    color: "#0d9488",
     desc: "Government-backed Cyber Essentials Plus certification, including independent technical testing of firewalls, secure configuration, access control, and malware protection.",
   },
   {
@@ -76,27 +76,15 @@ const auditItems = [
 
 export default function SecurityPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-24">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8"
-            style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "#0d9488" }}>
-            <ShieldCheck size={14} />
-            Enterprise-grade security
-          </div>
-          <h1 className="lp-serif text-5xl lg:text-6xl font-extrabold mb-6 leading-tight" style={{ color: "var(--text-primary)" }}>
-            Bank-grade security for the<br />
-            <span style={{ color: "#0d9488" }}>UK&apos;s most sensitive data</span>
-          </h1>
-          <p className="text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            Resident health records, medication histories, financial data. This is among the most
-            sensitive personal information in existence. We protect it with the same rigour as a
-            Tier 1 financial institution — and we can prove it.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Enterprise-grade security"
+        title={<>Bank-grade security for the <em className="italic" style={{ color: "var(--teal)" }}>UK&apos;s most sensitive data</em></>}
+        lead={<>Resident health records, medication histories, financial data. This is among the most sensitive personal information in existence. We protect it with the same rigour as a Tier 1 financial institution — and we can prove it.</>}
+      />
+
+      
 
       <section className="pb-28">
         <div className="max-w-7xl mx-auto px-6">
@@ -159,7 +147,7 @@ export default function SecurityPage() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#10b981" }}>
+              <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>
                 Audit Trail
               </p>
               <h2 className="lp-serif text-4xl font-bold mb-5" style={{ color: "var(--text-primary)" }}>
@@ -178,15 +166,15 @@ export default function SecurityPage() {
             <div className="lp-card rounded-3xl p-7">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-9 h-9 rounded-xl flex items-center justify-center"
-                  style={{ background: "rgba(16, 185, 129,0.12)", border: "1px solid rgba(16, 185, 129,0.25)" }}>
-                  <FileSearch size={16} style={{ color: "#10b981" }} />
+                  style={{ background: "rgba(13, 148, 136,0.12)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
+                  <FileSearch size={16} style={{ color: "#0d9488" }} />
                 </div>
                 <span className="font-semibold" style={{ color: "var(--text-primary)" }}>What gets logged</span>
               </div>
               <ul className="space-y-3">
                 {auditItems.map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm" style={{ color: "var(--text-muted)" }}>
-                    <div className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ background: "#10b981" }} />
+                    <div className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ background: "#0d9488" }} />
                     {item}
                   </li>
                 ))}
@@ -200,14 +188,14 @@ export default function SecurityPage() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="lp-card rounded-3xl p-8 md:p-10 flex flex-col md:flex-row gap-8 items-start">
             <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(16, 185, 129,0.1)", border: "1px solid rgba(16, 185, 129,0.25)" }}>
-              <AlertCircle size={22} style={{ color: "#10b981" }} />
+              style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
+              <AlertCircle size={22} style={{ color: "#0d9488" }} />
             </div>
             <div>
               <div className="flex items-center gap-3 mb-3">
                 <h3 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Responsible Disclosure</h3>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full"
-                  style={{ background: "rgba(16, 185, 129,0.1)", border: "1px solid rgba(16, 185, 129,0.25)", color: "#10b981" }}>
+                  style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "#0d9488" }}>
                   Security Researchers Welcome
                 </span>
               </div>
@@ -282,7 +270,6 @@ export default function SecurityPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

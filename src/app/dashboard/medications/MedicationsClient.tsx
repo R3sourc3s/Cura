@@ -15,7 +15,7 @@ import { useSafetyCheck } from "@/components/medications/SafetyCheck";
 import MedicationInsights from "./MedicationInsights";
 
 const STATUS_CONFIG = {
-  given:    { icon: CheckCircle, color: "var(--c-green)", bg: "rgba(52,211,153,0.12)", label: "Given" },
+  given:    { icon: CheckCircle, color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)", label: "Given" },
   pending:  { icon: Clock,       color: "var(--c-orange)", bg: "rgba(251,146,60,0.12)",  label: "Pending" },
   refused:  { icon: XCircle,     color: "var(--c-red)", bg: "rgba(239,68,68,0.12)",   label: "Refused" },
   omitted:  { icon: XCircle,     color: "var(--c-teal)", bg: "rgba(13, 148, 136,0.12)",  label: "Omitted" },
@@ -47,7 +47,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
   return (
     <div>
       <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-red-400 ml-0.5">*</span>}
+        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
       </label>
       {children}
     </div>
@@ -162,7 +162,7 @@ function MedModal({ initial, residents, onClose, onSaved }: { initial?: Medicati
           style={{ borderBottom: "1px solid var(--border)" }}>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg, var(--c-teal2), #10b981)" }}>
+              style={{ background: "linear-gradient(135deg, var(--c-teal2), #0d9488)" }}>
               <Pill size={14} className="text-white" />
             </div>
             <h2 className="text-base font-bold text-white">
@@ -177,31 +177,31 @@ function MedModal({ initial, residents, onClose, onSaved }: { initial?: Medicati
 
         <form ref={formRef} onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
           {error && (
-            <div className="px-4 py-3 rounded-xl text-sm text-red-300"
-              style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
+            <div className="px-4 py-3 rounded-xl text-sm text-[var(--c-red)]"
+              style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>
               {error}
             </div>
           )}
 
           {!initial && (
-            <div className="rounded-xl p-3.5" style={{ background: "rgba(139,92,246,0.06)", border: "1px dashed rgba(139,92,246,0.3)" }}>
+            <div className="rounded-xl p-3.5" style={{ background: "rgba(109, 79, 209,0.06)", border: "1px dashed rgba(109, 79, 209,0.3)" }}>
               <input ref={fileInputRef} type="file" accept="image/*" capture="environment" className="hidden"
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) handleScanPrescription(f); e.target.value = ""; }} />
               <button type="button" onClick={() => fileInputRef.current?.click()} disabled={scanning}
                 className="w-full flex items-center justify-center gap-2 py-2 text-sm font-semibold rounded-lg disabled:opacity-60"
-                style={{ background: "rgba(139,92,246,0.15)", color: "#a78bfa" }}>
+                style={{ background: "rgba(109, 79, 209,0.15)", color: "var(--c-violet)" }}>
                 {scanning ? (
                   <><div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" /> Reading prescription…</>
                 ) : (
                   <><ScanLine size={14} /> Scan Prescription with AI</>
                 )}
               </button>
-              <p className="text-xs mt-1.5 text-center" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <p className="text-xs mt-1.5 text-center" style={{ color: "var(--text-muted)" }}>
                 Photograph a label or prescription — Cura AI will pre-fill the form below.
               </p>
-              {scanError && <p className="text-xs mt-2 text-center text-red-300">{scanError}</p>}
+              {scanError && <p className="text-xs mt-2 text-center text-[var(--c-red)]">{scanError}</p>}
               {scanResult && !scanError && (
-                <div className="mt-2 flex items-center justify-center gap-1.5 text-xs" style={{ color: "#a78bfa" }}>
+                <div className="mt-2 flex items-center justify-center gap-1.5 text-xs" style={{ color: "var(--c-violet)" }}>
                   <Sparkles size={11} />
                   Filled from scan · confidence: {scanResult.confidence ?? "unknown"} — please verify before saving.
                 </div>
@@ -404,9 +404,9 @@ export default function MedicationsClient({ initialMeds, initialMar, initialResi
 
       {lowStock.length > 0 && (
         <div className="flex items-center gap-3 px-4 py-3 rounded-xl"
-          style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
-          <AlertTriangle size={16} className="text-red-400 flex-shrink-0" />
-          <p className="text-sm text-red-300">
+          style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>
+          <AlertTriangle size={16} className="text-[var(--c-red)] flex-shrink-0" />
+          <p className="text-sm text-[var(--c-red)]">
             <strong>{lowStock.length}</strong> medication{lowStock.length !== 1 ? "s" : ""} low on stock: {lowStock.map(m => m.drug_name).join(", ")}
           </p>
         </div>
@@ -446,7 +446,7 @@ export default function MedicationsClient({ initialMeds, initialMar, initialResi
                     {entry.status === "pending" && can("medications.administer") ? (
                       <button onClick={() => administer(entry.id)} disabled={administeringId === entry.id}
                         className="text-xs font-semibold px-3 py-1.5 rounded-lg text-white disabled:opacity-50"
-                        style={{ background: "linear-gradient(135deg,#0d9488,#10b981)" }}>
+                        style={{ background: "linear-gradient(135deg,#0d9488,#0d9488)" }}>
                         {administeringId === entry.id ? "…" : "Administer"}
                       </button>
                     ) : (
@@ -483,7 +483,7 @@ export default function MedicationsClient({ initialMeds, initialMar, initialResi
                         <span className="text-xs px-1.5 py-0.5 rounded font-medium"
                           style={{ background: "rgba(13, 148, 136,0.15)", color: "var(--c-teal)" }}>CD</span>
                       )}
-                      {med.is_low_stock && <AlertTriangle size={12} className="text-red-400" />}
+                      {med.is_low_stock && <AlertTriangle size={12} className="text-[var(--c-red)]" />}
                     </div>
                     <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
                       {med.dose} · {med.route} · {med.frequency.toUpperCase()}
@@ -509,7 +509,7 @@ export default function MedicationsClient({ initialMeds, initialMar, initialResi
                     {can("medications.edit") && (
                       <button onClick={() => { setEditMed(med); setShowModal(true); }}
                         className="w-7 h-7 rounded-lg flex items-center justify-center"
-                        style={{ background: "rgba(45, 212, 191,0.1)", color: "var(--c-teal2)" }}>
+                        style={{ background: "rgba(92, 201, 181,0.1)", color: "var(--c-teal2)" }}>
                         <Edit2 size={12} />
                       </button>
                     )}

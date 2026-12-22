@@ -1,25 +1,28 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import { Eye, Keyboard, Volume2, MousePointerClick } from "lucide-react";
 
 const pillars = [
   { icon: Keyboard,          title: "Full Keyboard Navigation",    desc: "Every workflow — from charting a MAR round to raising an incident — can be operated without a mouse, with a visible focus indicator throughout.", color: "#0d9488" },
-  { icon: Volume2,           title: "Screen Reader Support",       desc: "Dialogs, live notifications, and icon-only controls carry the ARIA roles and labels assistive technology needs to announce them correctly.",   color: "#10b981" },
+  { icon: Volume2,           title: "Screen Reader Support",       desc: "Dialogs, live notifications, and icon-only controls carry the ARIA roles and labels assistive technology needs to announce them correctly.",   color: "#0d9488" },
   { icon: Eye,               title: "Colour & Contrast",           desc: "Text and interface colours are chosen to meet WCAG 2.1 AA contrast ratios in both our light and dark themes.",                                   color: "#0d9488" },
-  { icon: MousePointerClick, title: "Predictable, Skippable Layout", desc: "A skip-to-content link on every page lets keyboard and screen reader users bypass repeated navigation.",                                       color: "#10b981" },
+  { icon: MousePointerClick, title: "Predictable, Skippable Layout", desc: "A skip-to-content link on every page lets keyboard and screen reader users bypass repeated navigation.",                                       color: "#0d9488" },
 ];
 
 export default function AccessibilityPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-20 px-6">
+      <PageHero
+        eyebrow="Accessibility"
+        title={<>Accessibility Statement</>}
+        meta={<>Last updated: August 2026 &nbsp;·&nbsp; Applies to the Cura web application and marketing site</>}
+      />
+
+      <section className="pt-2 pb-20 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="mb-12">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>Accessibility</p>
-            <h1 className="lp-serif text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>Accessibility Statement</h1>
-            <p className="text-sm" style={{ color: "var(--text-muted)" }}>Last updated: August 2026 &nbsp;·&nbsp; Applies to the Cura web application and marketing site</p>
+            
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
@@ -74,7 +77,6 @@ export default function AccessibilityPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

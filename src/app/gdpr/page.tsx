@@ -1,12 +1,12 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 import { Shield, Server, UserCheck, Bell } from "lucide-react";
 
 const pillars = [
   { icon: Shield,    title: "Data Protection by Design",   desc: "Privacy is embedded into every feature from the start, not bolted on afterwards.",                                          color: "#0d9488" },
-  { icon: Server,    title: "UK Data Residency",            desc: "All data is stored and processed in the UK. No transfers to third countries without adequate safeguards.",                  color: "#10b981" },
+  { icon: Server,    title: "UK Data Residency",            desc: "All data is stored and processed in the UK. No transfers to third countries without adequate safeguards.",                  color: "#0d9488" },
   { icon: UserCheck, title: "Lawful Basis for Every Process", desc: "Every processing activity has a documented lawful basis under Article 6 or Article 9 UK GDPR.",                       color: "#0d9488" },
-  { icon: Bell,      title: "72-Hour Breach Notification",  desc: "We notify the ICO within 72 hours of becoming aware of a personal data breach, as required.",                              color: "#10b981" },
+  { icon: Bell,      title: "72-Hour Breach Notification",  desc: "We notify the ICO within 72 hours of becoming aware of a personal data breach, as required.",                              color: "#0d9488" },
 ];
 
 const subProcessors = [
@@ -18,15 +18,18 @@ const subProcessors = [
 
 export default function GDPRPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      <section className="pt-32 pb-20 px-6">
+      <PageHero
+        eyebrow="Legal"
+        title={<>GDPR Statement</>}
+        meta={<>Last updated: May 2025 &nbsp;·&nbsp; Cura Ltd, registered in England &amp; Wales (Company No. 14XXXXXX)</>}
+      />
+
+      <section className="pt-2 pb-20 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="mb-12">
-            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#0d9488" }}>Legal</p>
-            <h1 className="lp-serif text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>GDPR Statement</h1>
-            <p className="text-sm" style={{ color: "var(--text-muted)" }}>Last updated: May 2025 &nbsp;·&nbsp; Cura Ltd, registered in England &amp; Wales (Company No. 14XXXXXX)</p>
+            
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
@@ -56,7 +59,7 @@ export default function GDPRPage() {
                   <p className="font-semibold text-sm mb-1" style={{ color: "var(--text-primary)" }}>Data Controller — Staff &amp; Account Data</p>
                   <p className="text-sm">When we process personal data of care home managers, administrators, and staff members for the purposes of operating and improving the Cura platform, we act as a <strong style={{ color: "var(--text-secondary)" }}>data controller</strong>.</p>
                 </div>
-                <div className="lp-card rounded-xl p-4" style={{ borderLeft: "3px solid #10b981" }}>
+                <div className="lp-card rounded-xl p-4" style={{ borderLeft: "3px solid #0d9488" }}>
                   <p className="font-semibold text-sm mb-1" style={{ color: "var(--text-primary)" }}>Data Processor — Resident &amp; Patient Data</p>
                   <p className="text-sm">When we process personal data of care home residents (including special category health data) on behalf of our care home customers, we act as a <strong style={{ color: "var(--text-secondary)" }}>data processor</strong>. The care home operator is the data controller and Cura processes this data solely on their instructions under our Data Processing Agreement (DPA).</p>
                 </div>
@@ -167,7 +170,6 @@ export default function GDPRPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }

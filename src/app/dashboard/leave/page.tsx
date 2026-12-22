@@ -33,15 +33,15 @@ interface LeaveRequest {
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
   pending:   { label: "Pending",   color: "var(--c-amber)", bg: "rgba(251,191,36,0.12)" },
-  approved:  { label: "Approved",  color: "var(--c-green)", bg: "rgba(52,211,153,0.12)" },
+  approved:  { label: "Approved",  color: "var(--c-green)", bg: "rgba(92, 201, 181,0.12)" },
   declined:  { label: "Declined",  color: "var(--c-red)", bg: "rgba(239,68,68,0.12)" },
-  cancelled: { label: "Cancelled", color: "#6b7280", bg: "rgba(107,114,128,0.12)" },
+  cancelled: { label: "Cancelled", color: "var(--text-muted)", bg: "rgba(110, 113, 137,0.12)" },
 };
 
 const inputStyle = {
   background: "rgba(var(--fg-rgb),0.05)",
   border: "1px solid rgba(var(--fg-rgb),0.1)",
-  color: "rgba(var(--fg-rgb),0.8)",
+  color: "var(--text-primary)",
 } as const;
 
 function formatDate(d: string) {
@@ -74,7 +74,7 @@ export default function LeavePage() {
   const [typeForm, setTypeForm] = useState({
     name: "",
     days_entitlement: "28",
-    color: "#0d9488",
+    color: "var(--c-teal)",
   });
 
   // Review notes modal
@@ -150,7 +150,7 @@ export default function LeavePage() {
         const created = await res.json();
         setLeaveTypes(p => [...p, created]);
         setShowTypeModal(false);
-        setTypeForm({ name: "", days_entitlement: "28", color: "#0d9488" });
+        setTypeForm({ name: "", days_entitlement: "28", color: "var(--c-teal)" });
         toast("Leave type added.", "success");
       } else { toast("Could not add leave type.", "error"); }
     } catch { toast("Network error — please try again.", "error"); }
@@ -259,12 +259,12 @@ export default function LeavePage() {
           {/* Filters */}
           <div className="flex flex-wrap gap-3">
             <div className="relative">
-              <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+              <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
               <select
                 value={filterStatus}
                 onChange={e => setFilterStatus(e.target.value)}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-                style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}
+                style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}
               >
                 <option value="">All Statuses</option>
                 <option value="pending">Pending</option>
@@ -272,29 +272,29 @@ export default function LeavePage() {
                 <option value="declined">Declined</option>
                 <option value="cancelled">Cancelled</option>
               </select>
-              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
             </div>
             <div className="relative">
-              <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "rgba(var(--fg-rgb),0.25)" }} />
+              <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
               <select
                 value={filterType}
                 onChange={e => setFilterType(e.target.value)}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
-                style={{ background: "rgba(var(--fg-rgb),0.05)", border: "1px solid rgba(var(--fg-rgb),0.08)", color: "rgba(var(--fg-rgb),0.6)" }}
+                style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}
               >
                 <option value="">All Types</option>
                 {leaveTypes.map(lt => (
                   <option key={lt.id} value={lt.id}>{lt.name}</option>
                 ))}
               </select>
-              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "rgba(var(--fg-rgb),0.3)" }} />
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
             </div>
           </div>
 
           {/* Requests List */}
           {loading ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+              <div className="w-6 h-6 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
             </div>
           ) : requests.length === 0 ? (
             <EmptyState
@@ -311,7 +311,7 @@ export default function LeavePage() {
                   <div
                     key={req.id}
                     className="rounded-2xl p-4"
-                    style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}
+                    style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
@@ -334,23 +334,23 @@ export default function LeavePage() {
                             </span>
                           )}
                         </div>
-                        <div className="text-sm" style={{ color: "rgba(var(--fg-rgb),0.55)" }}>
+                        <div className="text-sm" style={{ color: "var(--text-secondary)" }}>
                           {formatDate(req.start_date)} — {formatDate(req.end_date)}
-                          <span className="ml-2 text-xs" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>
+                          <span className="ml-2 text-xs" style={{ color: "var(--text-muted)" }}>
                             ({req.days_requested} {req.days_requested === 1 ? "day" : "days"})
                           </span>
                         </div>
                         {req.reason && (
-                          <p className="text-xs mt-1" style={{ color: "rgba(var(--fg-rgb),0.4)" }}>{req.reason}</p>
+                          <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>{req.reason}</p>
                         )}
                         {req.reviewed_by_name && req.reviewed_at && (
-                          <p className="text-xs mt-1" style={{ color: "rgba(var(--fg-rgb),0.3)" }}>
+                          <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
                             Reviewed by {req.reviewed_by_name} on {formatDate(req.reviewed_at)}
                           </p>
                         )}
                       </div>
                       <div className="flex flex-col items-end gap-2 flex-shrink-0">
-                        <div className="text-xs" style={{ color: "rgba(var(--fg-rgb),0.35)" }}>
+                        <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                           {formatDate(req.created_at)}
                         </div>
                         {req.status === "pending" && (
@@ -358,7 +358,7 @@ export default function LeavePage() {
                             <button
                               onClick={() => { setReviewTarget({ id: req.id, action: "approved" }); setReviewNotes(""); }}
                               className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg"
-                              style={{ background: "rgba(52,211,153,0.15)", color: "var(--c-green)", border: "1px solid rgba(52,211,153,0.25)" }}
+                              style={{ background: "rgba(92, 201, 181,0.15)", color: "var(--c-green)", border: "1px solid rgba(92, 201, 181,0.25)" }}
                             >
                               <Check size={11} /> Approve
                             </button>
@@ -407,7 +407,7 @@ export default function LeavePage() {
                 <div
                   key={lt.id}
                   className="rounded-2xl p-4 flex items-center justify-between"
-                  style={{ background: "rgba(var(--fg-rgb),0.03)", border: "1px solid rgba(var(--fg-rgb),0.07)" }}
+                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -443,13 +443,13 @@ export default function LeavePage() {
           >
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Request Leave</h3>
-              <button onClick={() => setShowRequestModal(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <button onClick={() => setShowRequestModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Leave Type *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Leave Type *</label>
                 <select
                   value={requestForm.leave_type}
                   onChange={e => setRequestForm(f => ({ ...f, leave_type: e.target.value }))}
@@ -464,7 +464,7 @@ export default function LeavePage() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Start Date *</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Start Date *</label>
                   <input
                     type="date"
                     value={requestForm.start_date}
@@ -474,7 +474,7 @@ export default function LeavePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>End Date *</label>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>End Date *</label>
                   <input
                     type="date"
                     value={requestForm.end_date}
@@ -485,7 +485,7 @@ export default function LeavePage() {
                 </div>
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Days Requested *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Days Requested *</label>
                 <input
                   type="number"
                   min="1"
@@ -497,7 +497,7 @@ export default function LeavePage() {
                 />
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Reason (optional)</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Reason (optional)</label>
                 <textarea
                   rows={3}
                   placeholder="Briefly describe the reason for your leave…"
@@ -512,7 +512,7 @@ export default function LeavePage() {
               <button
                 onClick={() => setShowRequestModal(false)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
               >
                 Cancel
               </button>
@@ -541,13 +541,13 @@ export default function LeavePage() {
           >
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Leave Type</h3>
-              <button onClick={() => setShowTypeModal(false)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <button onClick={() => setShowTypeModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Name *</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Name *</label>
                 <input
                   type="text"
                   placeholder="e.g. Annual Leave"
@@ -558,7 +558,7 @@ export default function LeavePage() {
                 />
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Days Entitlement per Year</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Days Entitlement per Year</label>
                 <input
                   type="number"
                   min="1"
@@ -569,7 +569,7 @@ export default function LeavePage() {
                 />
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Colour</label>
+                <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Colour</label>
                 <div className="flex items-center gap-3">
                   <input
                     type="color"
@@ -578,7 +578,7 @@ export default function LeavePage() {
                     className="w-10 h-10 rounded-lg cursor-pointer"
                     style={{ background: "none", border: "1px solid rgba(var(--fg-rgb),0.1)", padding: "2px" }}
                   />
-                  <span className="text-sm font-mono" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>{typeForm.color}</span>
+                  <span className="text-sm font-mono" style={{ color: "var(--text-muted)" }}>{typeForm.color}</span>
                 </div>
               </div>
             </div>
@@ -586,7 +586,7 @@ export default function LeavePage() {
               <button
                 onClick={() => setShowTypeModal(false)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
               >
                 Cancel
               </button>
@@ -617,12 +617,12 @@ export default function LeavePage() {
               <h3 className="text-base font-bold text-white capitalize">
                 {reviewTarget.action === "approved" ? "Approve" : "Decline"} Leave Request
               </h3>
-              <button onClick={() => setReviewTarget(null)} style={{ color: "rgba(var(--fg-rgb),0.4)" }}>
+              <button onClick={() => setReviewTarget(null)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div>
-              <label className="block text-xs mb-1" style={{ color: "rgba(var(--fg-rgb),0.5)" }}>Review Notes (optional)</label>
+              <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Review Notes (optional)</label>
               <textarea
                 rows={4}
                 placeholder="Add any notes for the staff member…"
@@ -636,7 +636,7 @@ export default function LeavePage() {
               <button
                 onClick={() => setReviewTarget(null)}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl"
-                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "rgba(var(--fg-rgb),0.7)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
+                style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}
               >
                 Cancel
               </button>
@@ -646,7 +646,7 @@ export default function LeavePage() {
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
                 style={
                   reviewTarget.action === "approved"
-                    ? { background: "linear-gradient(135deg, #059669, var(--c-green))" }
+                    ? { background: "linear-gradient(135deg, #0f766e, var(--c-green))" }
                     : { background: "linear-gradient(135deg, #dc2626, var(--c-red))" }
                 }
               >

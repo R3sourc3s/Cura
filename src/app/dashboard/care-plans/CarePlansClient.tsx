@@ -8,7 +8,7 @@ import { ClipboardList, Bot, Calendar, Filter, Plus, X, Save, Sparkles } from "l
 import { useToast } from "@/components/Toast";
 
 const STATUS = {
-  active:       { bg: "rgba(52,211,153,0.12)",  text: "var(--c-green)",  label: "Active" },
+  active:       { bg: "rgba(92, 201, 181,0.12)",  text: "var(--c-green)",  label: "Active" },
   draft:        { bg: "var(--bg-card)",            text: "var(--text-secondary)", label: "Draft" },
   under_review: { bg: "rgba(251,146,60,0.12)",   text: "var(--c-orange)",  label: "Under Review" },
   archived:     { bg: "rgba(13, 148, 136,0.12)",   text: "var(--c-teal)",  label: "Archived" },
@@ -21,7 +21,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
   return (
     <div>
       <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-red-400 ml-0.5">*</span>}
+        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
       </label>
       {children}
     </div>
@@ -83,8 +83,8 @@ function NewPlanModal({ residents, onClose, onCreated }: {
         </div>
         <form ref={formRef} onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           {error && (
-            <div className="px-4 py-3 rounded-xl text-sm text-red-300"
-              style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)" }}>
+            <div className="px-4 py-3 rounded-xl text-sm text-[var(--c-red)]"
+              style={{ background: "rgba(197, 48, 48, 0.07)", border: "1px solid rgba(197, 48, 48, 0.2)" }}>
               {error}
             </div>
           )}
@@ -233,7 +233,7 @@ export default function CarePlansClient({ initialPlans, initialResidents }: Prop
 
       {loading ? (
         <div className="flex items-center justify-center h-48">
-          <div className="w-8 h-8 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
+          <div className="w-8 h-8 rounded-full border-2 border-[#0d9488] border-t-transparent animate-spin" />
         </div>
       ) : plans.length === 0 ? (
         <div className="text-center py-16 rounded-2xl"
@@ -271,7 +271,7 @@ export default function CarePlansClient({ initialPlans, initialResidents }: Prop
                 </div>
 
                 {plan.ai_summary ? (
-                  <div className="rounded-xl p-3" style={{ background: "rgba(13, 148, 136,0.08)", border: "1px solid rgba(13, 148, 136,0.15)" }}>
+                  <div className="rounded-xl p-3" style={{ background: "var(--bg-secondary)" }}>
                     <div className="flex items-center gap-1.5 mb-1.5">
                       <Bot size={11} style={{ color: "var(--c-teal)" }} />
                       <span className="text-xs font-medium" style={{ color: "var(--c-teal)" }}>AI Summary</span>
@@ -330,7 +330,7 @@ export default function CarePlansClient({ initialPlans, initialResidents }: Prop
                       finally { setSummaryLoading(null); }
                     }}
                     className="flex-1 py-2 text-xs font-semibold rounded-xl flex items-center justify-center gap-1"
-                    style={{ background: "rgba(13, 148, 136,0.15)", color: "var(--c-teal)", border: "1px solid rgba(13, 148, 136,0.2)" }}>
+                    style={{ background: "transparent", color: "var(--c-teal)", border: "1px solid var(--border)" }}>
                     <Bot size={11} />
                     {summaryLoading === plan.id ? "Generating…" : "AI Summary"}
                   </button>

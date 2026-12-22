@@ -2,11 +2,11 @@
 
 import { motion } from "framer-motion";
 import { Heart, Eye, CheckCircle, TrendingUp, ArrowRight, Users, ShieldCheck } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
+import PageHero from "@/components/site/PageHero";
 
 const GREEN = "#0d9488";
-const GOLD = "#10b981";
+const GOLD = "#0d9488";
 
 const stats = [
   { value: "500+",   label: "Care Homes",          color: GREEN },
@@ -37,42 +37,33 @@ const fadeUp = {
 
 export default function AboutPage() {
   return (
-    <main id="main-content" style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      <Navbar />
+    <SiteShell>
 
-      {/* Hero */}
-      <section className="pt-32 pb-24 px-6">
-        <div className="max-w-7xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 text-sm font-medium"
-            style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: GREEN }}>
-            Our Story
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="lp-serif text-5xl lg:text-6xl font-bold leading-tight mb-6" style={{ color: "var(--text-primary)" }}>
-            Built by people who&apos;ve
-            <br /><span style={{ color: GREEN }}>worked in care</span>
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            className="text-xl max-w-2xl mx-auto leading-relaxed mb-14" style={{ color: "var(--text-muted)" }}>
-            We didn&apos;t set out to build software. We set out to solve a problem we experienced first-hand — and the only way to do that properly was to build something new entirely.
-          </motion.p>
+      <PageHero
+        eyebrow="Our story"
+        title={<>Built by people who&apos;ve <em className="italic" style={{ color: "var(--teal)" }}>worked in care</em></>}
+        lead={<>We didn&apos;t set out to build software. We set out to solve a problem we experienced first-hand — and the only way to do that properly was to build something new entirely.</>}
+        align="center"
+      />
 
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="grid grid-cols-3 gap-3 max-w-4xl mx-auto">
-            {[
-              { src: "https://images.unsplash.com/photo-1765896387387-0538bc9f997e?w=600&h=400&fit=crop&crop=faces&auto=format&q=80", alt: "Care home nurse smiling with a resident", label: "Person-centred care" },
-              { src: "https://images.unsplash.com/photo-1773227059780-5e865ce7fb13?w=600&h=400&fit=crop&crop=center&auto=format&q=80", alt: "Residents and carers laughing together", label: "Community & connection" },
-              { src: "https://images.unsplash.com/photo-1762955913084-96ea3f986468?w=600&h=400&fit=crop&crop=center&auto=format&q=80", alt: "Young carer helping elderly residents", label: "Skilled, caring teams" },
-            ].map((img) => (
-              <div key={img.label} className="relative rounded-2xl overflow-hidden group" style={{ height: "200px", border: "1px solid var(--border)" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img.src} alt={img.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(15,23,42,0.7) 0%, transparent 55%)" }} />
-                <span className="absolute bottom-3 left-4 text-xs font-medium text-white">{img.label}</span>
+      <section className="pb-20">
+        <div className="lx-wrap grid grid-cols-3 gap-4 md:gap-8 max-w-[1000px] mx-auto items-end">
+          {[
+            { src: "https://images.unsplash.com/photo-1765896387387-0538bc9f997e?w=600&h=800&fit=crop&crop=faces&auto=format&q=80", alt: "Care home nurse smiling with a resident", label: "Person-centred care", bg: "var(--mint)", h: "h-[220px] md:h-[380px]" },
+            { src: "https://images.unsplash.com/photo-1773227059780-5e865ce7fb13?w=600&h=800&fit=crop&crop=center&auto=format&q=80", alt: "Residents and carers laughing together", label: "Community & connection", bg: "#fde3c4", h: "h-[260px] md:h-[440px]" },
+            { src: "https://images.unsplash.com/photo-1762955913084-96ea3f986468?w=600&h=800&fit=crop&crop=center&auto=format&q=80", alt: "Young carer helping elderly residents", label: "Skilled, caring teams", bg: "var(--lilac)", h: "h-[220px] md:h-[380px]" },
+          ].map((img) => (
+            <figure key={img.label}>
+              <div className={`relative ${img.h}`}>
+                <div className="absolute -inset-2 md:-inset-3 lx-arch" style={{ background: img.bg }} aria-hidden="true" />
+                <div className="relative lx-arch h-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.src} alt={img.alt} className="lx-photo" />
+                </div>
               </div>
-            ))}
-          </motion.div>
+              <figcaption className="text-center text-[13px] md:text-[14px] font-medium mt-5" style={{ color: "var(--ink-2)" }}>{img.label}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -105,7 +96,7 @@ export default function AboutPage() {
                   <div className="flex items-center gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=faces&auto=format&q=80"
-                      alt="James Owusu" className="w-9 h-9 rounded-full object-cover" style={{ border: "2px solid rgba(16, 185, 129,0.6)" }} />
+                      alt="James Owusu" className="w-9 h-9 rounded-full object-cover" style={{ border: "2px solid rgba(13, 148, 136,0.6)" }} />
                     <div>
                       <div className="text-sm font-semibold text-white">James Owusu</div>
                       <div className="text-xs" style={{ color: "rgba(255,255,255,0.6)" }}>CEO &amp; Co-Founder</div>
@@ -218,7 +209,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+      </SiteShell>
   );
 }
