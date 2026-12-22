@@ -121,8 +121,8 @@ const modules: {
 
 const statusStyle: Record<Status, { label: string; bg: string; fg: string }> = {
   done: { label: "Done", bg: "var(--mint)", fg: "var(--teal)" },
-  pending: { label: "Needs attention", bg: "#fde6df", fg: "#c2410c" },
-  upcoming: { label: "Upcoming", bg: "#eceaf3", fg: "var(--ink-3)" },
+  pending: { label: "Needs attention", bg: "#fde6df", fg: "#b83d0b" },
+  upcoming: { label: "Upcoming", bg: "#eceaf3", fg: "var(--ink-2)" },
 };
 
 const navItems = ["Home", "Residents", "Medication", "Rota", "Tasks", "Compliance", "Staff"];

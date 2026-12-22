@@ -189,7 +189,7 @@ export default function DocumentsPage() {
         </div>
         <div className="flex items-center gap-3">
           {expired > 0 && <div className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl" style={{ background: "rgba(239,68,68,0.12)", color: "var(--c-red)" }}><AlertTriangle size={12} />{expired} expired</div>}
-          <button onClick={openCreate} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0d9488" }}><Plus size={14} /> Upload</button>
+          <button onClick={openCreate} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0f766e" }}><Plus size={14} /> Upload</button>
         </div>
       </div>
 
@@ -325,7 +325,7 @@ export default function DocumentsPage() {
                   {([["none","None"],["resident","Resident"],["staff","Staff member"]] as const).map(([v,l]) => (
                     <button key={v} type="button" onClick={()=>setLinkType(v)}
                       className="flex-1 text-xs font-medium py-1.5 rounded-lg transition-all"
-                      style={ linkType===v ? { background:"#0d9488", color:"#fff" } : { background:"transparent", color:"var(--text-secondary)" }}>
+                      style={ linkType===v ? { background: "#0f766e", color:"#fff" } : { background:"transparent", color:"var(--text-secondary)" }}>
                       {l}
                     </button>
                   ))}
@@ -392,7 +392,7 @@ export default function DocumentsPage() {
             {error && <p className="mt-3 text-xs px-3 py-2 rounded-lg" style={{ background: "rgba(225,29,72,0.1)", color: "var(--c-red)" }}>{error}</p>}
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--border)",color:"var(--text-secondary)",border:"1px solid var(--border-strong)"}}>Cancel</button>
-              <button onClick={handleSaveClick} disabled={saving||!form.title.trim()||(!editDoc&&files.length===0)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?(editDoc?"Saving…":`Uploading…`):(editDoc?"Save Changes":(files.length>1?`Upload ${files.length} files`:"Upload"))}</button>
+              <button onClick={handleSaveClick} disabled={saving||!form.title.trim()||(!editDoc&&files.length===0)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg, #0f766e, #0f766e)"}}>{saving?(editDoc?"Saving…":`Uploading…`):(editDoc?"Save Changes":(files.length>1?`Upload ${files.length} files`:"Upload"))}</button>
             </div>
           </div>
         </Modal>

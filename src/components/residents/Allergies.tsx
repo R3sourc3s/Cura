@@ -153,7 +153,7 @@ export function AllergiesCard({ residentId, allergies, canEdit, onChange }: {
               style={{ background: "var(--input-bg)", color: "var(--text-secondary)" }}>Cancel</button>
             <button onClick={save} disabled={saving || !form.allergen.trim()}
               className="px-3 py-1.5 rounded-lg text-sm font-semibold text-white disabled:opacity-50"
-              style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Save allergy"}</button>
+              style={{ background: "#0f766e" }}>{saving ? "Saving…" : "Save allergy"}</button>
           </div>
         </div>
       )}

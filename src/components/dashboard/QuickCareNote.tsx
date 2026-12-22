@@ -95,7 +95,7 @@ export default function QuickCareNote() {
       <button
         onClick={() => { setOpen(true); setSaved(false); }}
         className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl font-medium text-sm transition-all hover:scale-105 active:scale-95"
-        style={{ background: "#0d9488", color: "#fff", boxShadow: "0 8px 32px rgba(13, 148, 136,0.45)" }}>
+        style={{ background: "#0f766e", color: "#fff", boxShadow: "0 8px 32px rgba(13, 148, 136,0.45)" }}>
         <NotebookPen size={15} />
         <span className="hidden sm:inline">Quick Note</span>
       </button>

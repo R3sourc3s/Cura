@@ -286,7 +286,7 @@ export default function FamilyPage() {
         <button
           onClick={() => activeTab === "members" ? setShowMemberModal(true) : setShowMessageModal(true)}
           className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-          style={{ background: "#0d9488" }}>
+          style={{ background: "#0f766e" }}>
           <Plus size={14} />
           {activeTab === "members" ? "Add Family Member" : "New Message"}
         </button>
@@ -318,7 +318,7 @@ export default function FamilyPage() {
           <button key={tab} onClick={() => setActiveTab(tab)}
             className="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors"
             style={activeTab === tab
-              ? { background: "#0d9488", color: "#fff" }
+              ? { background: "#0f766e", color: "#fff" }
               : { color: "var(--text-muted)" }}>
             {tab === "members" ? "Family Members" : "Messages"}
           </button>
@@ -633,7 +633,7 @@ export default function FamilyPage() {
               <button onClick={handleSaveMember}
                 disabled={saving || !memberForm.resident || !memberForm.first_name || !memberForm.last_name}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {saving ? "Saving…" : "Save"}
               </button>
             </div>
@@ -702,7 +702,7 @@ export default function FamilyPage() {
               <button onClick={handleSaveMessage}
                 disabled={saving || !messageForm.resident || !messageForm.subject || !messageForm.body}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {saving ? "Sending…" : "Send Message"}
               </button>
             </div>

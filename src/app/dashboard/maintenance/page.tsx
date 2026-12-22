@@ -91,7 +91,7 @@ export default function MaintenancePage() {
           </div>
           <div><h1 className="text-lg font-bold text-white">Maintenance</h1><p className="text-xs" style={{ color: "var(--text-muted)" }}>Issue tracker</p></div>
         </div>
-        <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0d9488" }}>
+        <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0f766e" }}>
           <Plus size={14} /> Report Issue
         </button>
       </div>
@@ -170,7 +170,7 @@ export default function MaintenancePage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "var(--bg-card-hover)", color: "var(--text-secondary)", border: "1px solid var(--bg-card-hover)" }}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving || !form.title} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Report"}</button>
+              <button onClick={handleCreate} disabled={saving || !form.title} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0f766e" }}>{saving ? "Saving…" : "Report"}</button>
             </div>
           </div>
         </Modal>
@@ -191,7 +191,7 @@ export default function MaintenancePage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setEditIssue(null)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "var(--bg-card-hover)", color: "var(--text-secondary)", border: "1px solid var(--bg-card-hover)" }}>Cancel</button>
-              <button onClick={handleUpdate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Update"}</button>
+              <button onClick={handleUpdate} disabled={saving} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0f766e" }}>{saving ? "Saving…" : "Update"}</button>
             </div>
           </div>
         </Modal>

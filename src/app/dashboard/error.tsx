@@ -26,7 +26,7 @@ export default function DashboardError({ error, reset }: { error: Error & { dige
           </Link>
           <button onClick={reset}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <RefreshCw size={14} /> Retry
           </button>
         </div>

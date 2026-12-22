@@ -164,8 +164,8 @@ export default function PrivacyPage() {
                   <li><span className="font-semibold" style={{ color: "var(--text-primary)" }}>Right to object (Article 21):</span> Object to processing based on legitimate interests or for direct marketing purposes.</li>
                   <li><span className="font-semibold" style={{ color: "var(--text-primary)" }}>Right to withdraw consent:</span> Withdraw consent at any time without affecting the lawfulness of prior processing.</li>
                 </ul>
-                <p>To exercise any of these rights, please contact our Data Protection Officer at <a href="mailto:dpo@curacareplatform.co.uk" className="underline underline-offset-2" style={{ color: "#0d9488" }}>dpo@curacareplatform.co.uk</a>. We will respond within one calendar month.</p>
-                <p>You also have the right to lodge a complaint with the Information Commissioner&rsquo;s Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#0d9488" }}>ico.org.uk</a> or by calling 0303 123 1113.</p>
+                <p>To exercise any of these rights, please contact our Data Protection Officer at <a href="mailto:dpo@curacareplatform.co.uk" className="underline underline-offset-2" style={{ color: "var(--c-teal)" }}>dpo@curacareplatform.co.uk</a>. We will respond within one calendar month.</p>
+                <p>You also have the right to lodge a complaint with the Information Commissioner&rsquo;s Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "var(--c-teal)" }}>ico.org.uk</a> or by calling 0303 123 1113.</p>
               </div>
             </div>
 
@@ -189,7 +189,7 @@ export default function PrivacyPage() {
               <h2 className="lp-serif text-xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>10. Cookies</h2>
               <div className="space-y-4 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
                 <p>We use strictly necessary cookies to operate the Service (such as session authentication cookies), functional cookies to remember your preferences, and analytics cookies to understand how our website is used. We do not use advertising or tracking cookies for third-party marketing purposes.</p>
-                <p>You can manage your cookie preferences at any time via the cookie banner on our website, or by adjusting your browser settings. Our full Cookie Policy is available at <a href="/cookies" className="underline underline-offset-2" style={{ color: "#0d9488" }}>/cookies</a>.</p>
+                <p>You can manage your cookie preferences at any time via the cookie banner on our website, or by adjusting your browser settings. Our full Cookie Policy is available at <a href="/cookies" className="underline underline-offset-2" style={{ color: "var(--c-teal)" }}>/cookies</a>.</p>
               </div>
             </div>
 
@@ -219,13 +219,13 @@ export default function PrivacyPage() {
                   <p className="font-semibold mb-1" style={{ color: "var(--text-primary)" }}>Data Protection Officer — Cura Ltd</p>
                   <p className="mt-2">
                     Email:{" "}
-                    <a href="mailto:dpo@curacareplatform.co.uk" className="underline underline-offset-2" style={{ color: "#0d9488" }}>
+                    <a href="mailto:dpo@curacareplatform.co.uk" className="underline underline-offset-2" style={{ color: "var(--c-teal)" }}>
                       dpo@curacareplatform.co.uk
                     </a>
                   </p>
                   <p className="mt-3">
                     ICO:{" "}
-                    <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#0d9488" }}>
+                    <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "var(--c-teal)" }}>
                       ico.org.uk
                     </a>{" "}
                     &nbsp;&middot;&nbsp; 0303 123 1113

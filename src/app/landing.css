@@ -11,13 +11,14 @@
   --navy-2:  #232a5c;
   --ink:     #15193f;
   --ink-2:   #4b4f6b;
-  --ink-3:   #7c7f95;
+  --ink-3:   #606274;
   --line:    #e6dfd1;
 
-  --teal:    #0f766e;
+  --teal:    #0e6f68;
   --teal-2:  #0d9488;
   --mint:    #cdeee6;
   --coral:   #f2694b;
+  --coral-ink: #b54e38; /* coral dark enough for text on cream and white */
   --sun:     #f6b740;
   --lilac:   #c8b8f5;
   --sage:    #2f7d4f;
@@ -43,7 +44,6 @@
   padding: 5px 12px; border-radius: 999px;
   border: 1px solid currentColor;
   font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  opacity: 0.85;
 }
 
 /* Buttons */

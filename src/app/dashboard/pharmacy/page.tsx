@@ -364,28 +364,28 @@ export default function PharmacyPage() {
         {tab === "stock" && (
           <button onClick={() => setShowStockModal(true)}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Plus size={14} /> Add Stock
           </button>
         )}
         {tab === "controlled" && (
           <button onClick={() => setShowCdModal(true)}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Plus size={14} /> Add Entry
           </button>
         )}
         {tab === "suppliers" && (
           <button onClick={() => setShowSupplierModal(true)}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Plus size={14} /> Add Supplier
           </button>
         )}
         {tab === "orders" && (
           <button onClick={generateFromLowStock} disabled={generatingOrder}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Zap size={14} /> {generatingOrder ? "Generating…" : "Generate from Low Stock"}
           </button>
         )}
@@ -413,7 +413,7 @@ export default function PharmacyPage() {
           <button key={key} onClick={() => setTab(key)}
             className="flex items-center gap-2 flex-1 justify-center py-2 text-sm font-medium rounded-lg transition-colors"
             style={tab === key
-              ? { background: "#0d9488", color: "#fff" }
+              ? { background: "#0f766e", color: "#fff" }
               : { color: "var(--text-muted)" }}>
             <Icon size={13} />
             {label}
@@ -629,7 +629,7 @@ export default function PharmacyPage() {
                         {nextStatus && (
                           <button onClick={() => advanceOrderStatus(order)} disabled={updatingOrderId === order.id}
                             className="text-xs font-semibold px-3 py-1.5 rounded-lg text-white disabled:opacity-50"
-                            style={{ background: "#0d9488" }}>
+                            style={{ background: "#0f766e" }}>
                             {updatingOrderId === order.id ? "…" : `Mark ${ORDER_STATUS_CFG[nextStatus].label}`}
                           </button>
                         )}
@@ -765,7 +765,7 @@ export default function PharmacyPage() {
               </button>
               <button onClick={handleSaveStock} disabled={savingStock || !stockForm.medication_name}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {savingStock ? "Saving…" : "Save"}
               </button>
             </div>
@@ -861,7 +861,7 @@ export default function PharmacyPage() {
               <button onClick={handleSaveCd}
                 disabled={savingCd || !cdForm.medication_name || !cdForm.quantity || !cdForm.balance_after || !cdWitness}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {savingCd ? "Saving…" : "Save Entry"}
               </button>
             </div>
@@ -921,7 +921,7 @@ export default function PharmacyPage() {
               </button>
               <button onClick={handleSaveSupplier} disabled={savingSupplier || !supplierForm.name}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {savingSupplier ? "Saving…" : "Save Supplier"}
               </button>
             </div>

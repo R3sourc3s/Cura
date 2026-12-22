@@ -94,7 +94,7 @@ export default function ProfileClient({ initialUser }: { initialUser: User }) {
       <div className="rounded-2xl p-5 flex items-center gap-5"
         style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
         <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-bold flex-shrink-0 text-white"
-          style={{ background: "#0d9488" }}>
+          style={{ background: "#0f766e" }}>
           {user.avatar
             ? <img src={user.avatar} alt={user.full_name} className="w-full h-full rounded-2xl object-cover" />
             : initials}
@@ -136,7 +136,7 @@ export default function ProfileClient({ initialUser }: { initialUser: User }) {
           </Field>
           <button type="submit" disabled={savingProfile}
             className="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Save size={14} />{savingProfile ? "Saving…" : "Save Changes"}
           </button>
         </form>
@@ -164,7 +164,7 @@ export default function ProfileClient({ initialUser }: { initialUser: User }) {
           </Field>
           <button type="submit" disabled={savingPw}
             className="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Lock size={14} />{savingPw ? "Updating…" : "Change Password"}
           </button>
         </form>

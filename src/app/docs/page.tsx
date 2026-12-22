@@ -47,21 +47,21 @@ const quickStart = [
     label: "API Reference",
     desc: "Full REST & GraphQL API docs",
     badge: "Reference",
-    color: "#0d9488",
+    color: "#0f766e",
   },
   {
     icon: Plug,
     label: "Integrations Guide",
     desc: "Connect your existing tools",
     badge: "Guide",
-    color: "#0d9488",
+    color: "#0f766e",
   },
   {
     icon: Database,
     label: "Data Import",
     desc: "Migrate from your current system",
     badge: "Migration",
-    color: "#b7791f",
+    color: "#8f5c10",
   },
 ];
 
@@ -78,7 +78,7 @@ const categories = [
   },
   {
     title: "Resident Management",
-    color: "#0d9488",
+    color: "#0f766e",
     items: [
       { icon: UserCircle,    label: "Resident Profiles" },
       { icon: ClipboardList, label: "Care Plans" },
@@ -89,7 +89,7 @@ const categories = [
   },
   {
     title: "Staff & HR",
-    color: "#0d9488",
+    color: "#0f766e",
     items: [
       { icon: UserCheck,     label: "Staff Profiles" },
       { icon: Calendar,      label: "Rota Management" },
@@ -99,7 +99,7 @@ const categories = [
   },
   {
     title: "Compliance",
-    color: "#b7791f",
+    color: "#8f5c10",
     items: [
       { icon: ShieldCheck,    label: "CQC Readiness" },
       { icon: FileSearch,     label: "Audit Trail" },

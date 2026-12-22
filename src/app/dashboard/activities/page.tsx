@@ -76,7 +76,7 @@ export default function ActivitiesPage() {
             <span className="text-sm px-3" style={{ color: "var(--text-secondary)" }}>{isoDate(weekStart)} – {isoDate(addDays(weekStart, 6))}</span>
             <button onClick={() => setWeekStart(d => addDays(d, 7))} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)" }}><ChevronRight size={14} style={{ color: "var(--text-secondary)" }} /></button>
           </div>
-          <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0d9488" }}><Plus size={14} /> Add Activity</button>
+          <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0f766e" }}><Plus size={14} /> Add Activity</button>
         </div>
       </div>
 
@@ -130,7 +130,7 @@ export default function ActivitiesPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "var(--bg-card-hover)", color: "var(--text-secondary)", border: "1px solid var(--bg-card-hover)" }}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving || !form.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Create"}</button>
+              <button onClick={handleCreate} disabled={saving || !form.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0f766e" }}>{saving ? "Saving…" : "Create"}</button>
             </div>
           </div>
         </Modal>

@@ -15,7 +15,7 @@ export default function Testimonial() {
               </div>
             </div>
             <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-5" style={{ color: "var(--coral)" }}>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-5" style={{ color: "var(--coral-ink)" }}>
                 Founding Homes · 10 places
               </p>
               <h2 className="lx-serif text-[32px] md:text-[44px] leading-[1.1]" style={{ color: "var(--navy)" }}>

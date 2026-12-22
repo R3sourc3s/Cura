@@ -169,7 +169,7 @@ function AddShiftModal({ users, onClose, onAdded }: { users: User[]; onClose: ()
           </button>
           <button onClick={() => formRef.current?.requestSubmit()} disabled={saving}
             className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Save size={14} />{saving ? "Adding…" : "Add Shift"}
           </button>
         </div>
@@ -250,7 +250,7 @@ function LeaveModal({ onClose, onAdded }: { onClose: () => void; onAdded: (l: Le
           </button>
           <button onClick={() => formRef.current?.requestSubmit()} disabled={saving}
             className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Save size={14} />{saving ? "Submitting…" : "Submit Request"}
           </button>
         </div>
@@ -361,7 +361,7 @@ function AddTrainingModal({ users, onClose, onAdded }: { users: User[]; onClose:
           </button>
           <button onClick={() => formRef.current?.requestSubmit()} disabled={saving}
             className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Save size={14} />{saving ? "Saving…" : "Add Record"}
           </button>
         </div>
@@ -436,7 +436,7 @@ export default function StaffClient({ initialShifts, initialLeave, initialTraini
           {can("staff.manage") && (
             <button onClick={() => setShowShift(true)}
               className="flex items-center gap-1.5 px-3 sm:px-4 py-2 text-sm font-semibold rounded-xl text-white"
-              style={{ background: "#0d9488" }}>
+              style={{ background: "#0f766e" }}>
               <Plus size={14} /> <span className="hidden sm:inline">Add Shift</span><span className="sm:hidden">Shift</span>
             </button>
           )}
@@ -591,7 +591,7 @@ export default function StaffClient({ initialShifts, initialLeave, initialTraini
               {can("staff.manage") && (
                 <button onClick={() => setShowAddTraining(true)}
                   className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl text-white ml-3 flex-shrink-0"
-                  style={{ background: "#0d9488" }}>
+                  style={{ background: "#0f766e" }}>
                   <Plus size={12} /> Add Record
                 </button>
               )}

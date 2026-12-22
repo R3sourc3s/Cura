@@ -215,7 +215,7 @@ export default function SkillsPage() {
         <button
           onClick={() => tab === "library" ? setShowAddSkill(true) : setShowAddStaffSkill(true)}
           className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-          style={{ background: "#0d9488" }}>
+          style={{ background: "#0f766e" }}>
           <Plus size={14} /> {tab === "library" ? "Add Skill" : "Add Staff Skill"}
         </button>
       </div>
@@ -524,7 +524,7 @@ export default function SkillsPage() {
               </button>
               <button onClick={handleAddSkill} disabled={savingSkill || !skillForm.name}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {savingSkill ? "Saving…" : "Add Skill"}
               </button>
             </div>
@@ -616,7 +616,7 @@ export default function SkillsPage() {
               <button onClick={handleAddStaffSkill}
                 disabled={savingStaffSkill || !staffSkillForm.staff_member || !staffSkillForm.skill}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {savingStaffSkill ? "Saving…" : "Add Staff Skill"}
               </button>
             </div>

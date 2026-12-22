@@ -72,7 +72,7 @@ function NewPlanModal({ residents, onClose, onCreated }: {
           style={{ borderBottom: "1px solid var(--border)" }}>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "#0d9488" }}>
+              style={{ background: "#0f766e" }}>
               <ClipboardList size={14} className="text-white" />
             </div>
             <h2 className="text-base font-bold text-white">New Care Plan</h2>
@@ -137,7 +137,7 @@ function NewPlanModal({ residents, onClose, onCreated }: {
           </button>
           <button onClick={() => formRef.current?.requestSubmit()} disabled={saving}
             className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             {useAI ? <Sparkles size={14} /> : <Save size={14} />}
             {saving ? (useAI ? "Drafting… (up to a minute)" : "Creating…") : useAI ? "Draft Plan" : "Create Plan"}
           </button>
@@ -211,7 +211,7 @@ export default function CarePlansClient({ initialPlans, initialResidents }: Prop
         </div>
         <button onClick={() => setShowNew(true)}
           className="flex-shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 text-sm font-semibold rounded-xl text-white"
-          style={{ background: "#0d9488" }}>
+          style={{ background: "#0f766e" }}>
           <Plus size={14} /> <span className="hidden sm:inline">New Plan</span><span className="sm:hidden">New</span>
         </button>
       </div>
@@ -243,7 +243,7 @@ export default function CarePlansClient({ initialPlans, initialResidents }: Prop
           <p className="text-sm" style={{ color: "var(--text-muted)" }}>No care plans found.</p>
           <button onClick={() => setShowNew(true)}
             className="mt-4 px-4 py-2 text-sm font-semibold rounded-xl text-white inline-flex items-center gap-2"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Plus size={14} /> Create First Plan
           </button>
         </div>

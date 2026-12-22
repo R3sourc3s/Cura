@@ -26,21 +26,21 @@ const mediaAssets = [
     title: "Brand Guidelines",
     description: "Colours, typography, voice, and usage rules for all Cura brand assets.",
     fileType: "On request",
-    color: "#0d9488",
+    color: "#0f766e",
   },
   {
     icon: FileText,
     title: "Product Screenshots",
     description: "Dashboard, care plans, eMAR, and compliance view screenshots at 2x resolution.",
     fileType: "On request",
-    color: "#0d9488",
+    color: "#0f766e",
   },
 ];
 
 const companyFacts = [
   { label: "Founded", value: "2022", icon: Calendar, color: "#6d4fd1" },
-  { label: "HQ", value: "London, UK", icon: Building2, color: "#0d9488" },
-  { label: "Stage", value: "Early access", icon: Building2, color: "#0d9488" },
+  { label: "HQ", value: "London, UK", icon: Building2, color: "#0f766e" },
+  { label: "Stage", value: "Early access", icon: Building2, color: "#0f766e" },
 ];
 
 const fadeUp = {

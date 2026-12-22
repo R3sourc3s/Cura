@@ -504,7 +504,7 @@ export default function BodyMapPage() {
             )}
             <div className="flex gap-3 mt-5">
               <button onClick={() => { setShowAddWound(false); setPendingClick(null); setFormError(null); }} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card)",color:"var(--text-secondary)",border:"1px solid var(--border)"}}>Cancel</button>
-              <button onClick={handleCreateWound} disabled={saving||!woundForm.first_observed||!woundForm.description.trim()} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Add Wound"}</button>
+              <button onClick={handleCreateWound} disabled={saving||!woundForm.first_observed||!woundForm.description.trim()} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg, #0f766e, #0f766e)"}}>{saving?"Saving…":"Add Wound"}</button>
             </div>
           </div>
         </Modal>
@@ -538,7 +538,7 @@ export default function BodyMapPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowAddAssessment(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card)",color:"var(--text-secondary)",border:"1px solid var(--border)"}}>Cancel</button>
-              <button onClick={handleCreateAssessment} disabled={saving||!assessForm.assessment_date} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Save Assessment"}</button>
+              <button onClick={handleCreateAssessment} disabled={saving||!assessForm.assessment_date} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg, #0f766e, #0f766e)"}}>{saving?"Saving…":"Save Assessment"}</button>
             </div>
           </div>
         </Modal>

@@ -139,7 +139,7 @@ export default function LoginPage() {
               {errorBox}
               {primaryButton("Verify", "Checking…")}
               <button type="button" onClick={() => { setUseRecovery(!useRecovery); setCode(""); setError(""); }}
-                className="text-sm w-full text-center" style={{ color: "#0d9488" }}>
+                className="text-sm w-full text-center" style={{ color: "var(--c-teal)" }}>
                 {useRecovery ? "Use my authenticator app instead" : "Lost your phone? Use a recovery code"}
               </button>
               {backLink}
@@ -188,7 +188,7 @@ export default function LoginPage() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="block text-sm font-medium" style={{ color: "var(--text-secondary)" }}>Password</label>
-                <Link href="/forgot-password" className="text-xs transition-colors" style={{ color: "#0d9488" }}>
+                <Link href="/forgot-password" className="text-xs transition-colors" style={{ color: "var(--c-teal)" }}>
                   Forgot password?
                 </Link>
               </div>
@@ -225,7 +225,7 @@ export default function LoginPage() {
 
           <p className="text-center text-sm mt-8" style={{ color: "var(--text-muted)" }}>
             No account?{" "}
-            <a href="mailto:hello@curacareplatform.co.uk" style={{ color: "#0d9488" }}>
+            <a href="mailto:hello@curacareplatform.co.uk" style={{ color: "var(--c-teal)" }}>
               Contact your administrator
             </a>
           </p>
@@ -240,7 +240,7 @@ function TwoStepHeading({ title, text }: { title: string; text: string }) {
   return (
     <div>
       <div className="w-10 h-10 rounded-full flex items-center justify-center mb-4" style={{ background: "rgba(13,148,136,0.12)" }}>
-        <ShieldCheck size={20} style={{ color: "#0d9488" }} />
+        <ShieldCheck size={20} style={{ color: "var(--c-teal)" }} />
       </div>
       <h1 className="lp-serif text-2xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>{title}</h1>
       <p className="text-sm" style={{ color: "var(--text-muted)" }}>{text}</p>

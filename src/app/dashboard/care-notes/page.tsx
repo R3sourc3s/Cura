@@ -110,7 +110,7 @@ export default function CareNotesPage() {
         </div>
         <button onClick={() => setShowModal(true)}
           className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-          style={{ background: "#0d9488" }}>
+          style={{ background: "#0f766e" }}>
           <Plus size={14} /> Add Note
         </button>
       </div>
@@ -218,7 +218,7 @@ export default function CareNotesPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
-              <button onClick={handleSave} disabled={saving || !form.resident || !form.content} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Save Note"}</button>
+              <button onClick={handleSave} disabled={saving || !form.resident || !form.content} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0f766e" }}>{saving ? "Saving…" : "Save Note"}</button>
             </div>
           </div>
         </Modal>

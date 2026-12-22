@@ -107,7 +107,7 @@ export default function RotaPage() {
             <span className="text-sm px-3 font-medium" style={{ color:"var(--text-secondary)" }}>{isoDate(weekStart)} – {isoDate(addDays(weekStart,6))}</span>
             <button onClick={()=>setWeekStart(d=>addDays(d,7))} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background:"var(--bg-card)", border:"1px solid var(--border)" }}><ChevronRight size={14} style={{ color:"var(--text-secondary)" }} /></button>
           </div>
-          <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}><Plus size={14} /> Add Shift</button>
+          <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background:"linear-gradient(135deg, #0f766e, #0f766e)" }}><Plus size={14} /> Add Shift</button>
         </div>
       </div>
 
@@ -237,7 +237,7 @@ export default function RotaPage() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowCreate(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"var(--bg-card)",color:"var(--text-secondary)",border:"1px solid var(--border)"}}>Cancel</button>
-              <button onClick={handleCreate} disabled={saving||!form.staff_member} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg,#0d9488,#0d9488)"}}>{saving?"Saving…":"Add Shift"}</button>
+              <button onClick={handleCreate} disabled={saving||!form.staff_member} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{background:"linear-gradient(135deg, #0f766e, #0f766e)"}}>{saving?"Saving…":"Add Shift"}</button>
             </div>
           </div>
         </Modal>

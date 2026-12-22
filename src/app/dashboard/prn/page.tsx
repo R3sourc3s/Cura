@@ -332,7 +332,7 @@ export default function PRNPage() {
               <button onClick={() => setShowForm(false)} className="flex-1 py-2.5 rounded-xl text-sm" style={{ background: "rgba(var(--fg-rgb),0.05)", color: "var(--text-muted)" }}>Cancel</button>
               <button onClick={submit} disabled={saving || !form.medication || !form.reason || !form.dose_given}
                 className="flex-1 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-40"
-                style={{ background: "linear-gradient(135deg,#0d9488,#0d9488)", color: "#fff" }}>
+                style={{ background: "linear-gradient(135deg, #0f766e, #0f766e)", color: "#fff" }}>
                 {saving ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : "Save"}
               </button>
             </div>

@@ -23,7 +23,7 @@ export default function WebinarsPage() {
             <ul className="space-y-3">
               {planned.map((title) => (
                 <li key={title} className="flex items-start gap-3 text-[15px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                  <span className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style={{ background: "#0d9488" }} />
+                  <span className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style={{ background: "#0f766e" }} />
                   {title}
                 </li>
               ))}
@@ -31,7 +31,7 @@ export default function WebinarsPage() {
             <a
               href="mailto:hello@curacareplatform.co.uk?subject=Cura%20webinars"
               className="inline-flex mt-8 px-6 py-3 rounded-full text-sm font-semibold text-white"
-              style={{ background: "#0d9488" }}
+              style={{ background: "#0f766e" }}
             >
               Invite me when dates are set
             </a>

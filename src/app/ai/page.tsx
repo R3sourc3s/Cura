@@ -108,7 +108,7 @@ export default function AIPage() {
               </ul>
             </div>
             <div className="rounded-3xl p-7 md:p-9" style={{ background: "var(--paper)", border: "1px solid var(--line)" }}>
-              <h3 className="text-[13px] font-semibold uppercase tracking-[0.1em] mb-5" style={{ color: "var(--coral)" }}>It doesn&apos;t</h3>
+              <h3 className="text-[13px] font-semibold uppercase tracking-[0.1em] mb-5" style={{ color: "var(--coral-ink)" }}>It doesn&apos;t</h3>
               <ul className="space-y-3">
                 {doesNot.map((d) => (
                   <li key={d} className="flex gap-3 text-[16px]" style={{ color: "var(--navy)" }}>

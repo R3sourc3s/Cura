@@ -5,8 +5,8 @@ import { Heart, Eye, CheckCircle, TrendingUp, ArrowRight, ShieldCheck } from "lu
 import SiteShell from "@/components/site/SiteShell";
 import PageHero from "@/components/site/PageHero";
 
-const GREEN = "#0d9488";
-const GOLD = "#0d9488";
+const GREEN = "#0f766e";
+const GOLD = "#0f766e";
 
 const values = [
   { icon: Heart,        title: "Care First",              description: "Every product decision starts with one question: does this make life better for residents and the people who care for them?", color: GREEN },
@@ -79,7 +79,7 @@ export default function AboutPage() {
                   <p className="text-sm leading-relaxed italic mb-4" style={{ color: "rgba(255,255,255,0.85)" }}>
                     We want to give every care professional time back, so they can focus on what matters: the people in their care.
                   </p>
-                  <div className="text-xs font-semibold" style={{ color: "rgba(255,255,255,0.7)" }}>Our mission</div>
+                  <div className="text-xs font-semibold" style={{ color: "rgba(255,255,255,0.85)" }}>Our mission</div>
                 </div>
               </div>
             </motion.div>
@@ -118,14 +118,14 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             className="rounded-3xl p-16 relative overflow-hidden"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <h2 className="lp-serif text-4xl font-bold text-white mb-4">Want to shape the future of care?</h2>
-            <p className="text-lg mb-10 max-w-lg mx-auto" style={{ color: "rgba(255,255,255,0.75)" }}>
+            <p className="text-lg mb-10 max-w-lg mx-auto" style={{ color: "rgba(255,255,255,0.92)" }}>
               We&apos;re a remote-first team building software that helps care teams and the people they look after. Come build it with us.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/careers" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-base transition-all"
-                style={{ background: "#ffffff", color: "#0d9488" }}>
+                style={{ background: "#ffffff", color: "var(--c-teal)" }}>
                 Join the team <ArrowRight size={16} />
               </a>
               <a href="/contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-white text-base transition-all"

@@ -10,7 +10,7 @@ const values = [
     title: "Inspection-ready by default",
     body: "Audit trails write themselves as your team works. Evidence is organised by CQC key question, so preparing for an inspection takes minutes, not an afternoon of photocopying.",
     bg: "var(--coral)",
-    fg: "#ffffff",
+    fg: "var(--navy)",
   },
   {
     title: "AI that stays in the background",

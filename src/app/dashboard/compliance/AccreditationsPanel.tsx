@@ -95,7 +95,7 @@ export default function AccreditationsPanel() {
         {can("compliance.manage") && (
           <button onClick={() => setShowModal(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-white"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Plus size={12} /> Add
           </button>
         )}
@@ -185,7 +185,7 @@ export default function AccreditationsPanel() {
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowModal(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{ background: "rgba(var(--fg-rgb),0.06)", color: "var(--text-secondary)", border: "1px solid rgba(var(--fg-rgb),0.08)" }}>Cancel</button>
-              <button onClick={handleSave} disabled={saving || !form.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0d9488" }}>{saving ? "Saving…" : "Save"}</button>
+              <button onClick={handleSave} disabled={saving || !form.name} className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50" style={{ background: "#0f766e" }}>{saving ? "Saving…" : "Save"}</button>
             </div>
           </div>
         </Modal>

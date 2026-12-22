@@ -283,7 +283,7 @@ export default function RecruitmentPage() {
         <button
           onClick={() => tab === "jobs" ? setShowJobModal(true) : setShowAppModal(true)}
           className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white"
-          style={{ background: "#0d9488" }}>
+          style={{ background: "#0f766e" }}>
           <Plus size={14} />
           {tab === "jobs" ? "Add Job" : "Add Applicant"}
         </button>
@@ -313,7 +313,7 @@ export default function RecruitmentPage() {
           <button key={t} onClick={() => setTab(t)}
             className="px-5 py-2 text-sm font-semibold rounded-lg transition-all"
             style={tab === t
-              ? { background: "#0d9488", color: "#fff" }
+              ? { background: "#0f766e", color: "#fff" }
               : { color: "var(--text-muted)" }}>
             {t === "jobs" ? "Job Postings" : "Applicants"}
           </button>
@@ -617,7 +617,7 @@ export default function RecruitmentPage() {
               </button>
               <button onClick={handleSaveJob} disabled={saving || !jobForm.title}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {saving ? "Saving…" : "Create Posting"}
               </button>
             </div>
@@ -730,7 +730,7 @@ export default function RecruitmentPage() {
                 onClick={handleSaveApplicant}
                 disabled={saving || !appForm.job_posting || !appForm.first_name || !appForm.last_name || !appForm.email}
                 className="flex-1 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-                style={{ background: "#0d9488" }}>
+                style={{ background: "#0f766e" }}>
                 {saving ? "Saving…" : editingApp ? "Save Changes" : "Add Applicant"}
               </button>
             </div>

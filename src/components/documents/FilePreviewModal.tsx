@@ -51,7 +51,7 @@ export default function FilePreviewModal({ file, onClose }: { file: PreviewFile;
             <div className="text-center py-12">
               <FileText size={32} className="mx-auto mb-3" style={{ color: "var(--text-muted)" }} />
               <p className="text-sm mb-4" style={{ color: "var(--text-muted)" }}>Preview isn&apos;t available for this file type.</p>
-              <a href={downloadUrl} download className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-xl text-white" style={{ background: "#0d9488" }}><Download size={14} /> Download instead</a>
+              <a href={downloadUrl} download className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-xl text-white" style={{ background: "#0f766e" }}><Download size={14} /> Download instead</a>
             </div>
           )}
         </div>

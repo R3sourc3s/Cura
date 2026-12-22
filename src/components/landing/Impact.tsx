@@ -82,7 +82,7 @@ export default function Impact() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className={`${tile} justify-end`} style={{ background: "var(--coral)", color: "#fff" }}>
+            <div className={`${tile} justify-end`} style={{ background: "var(--coral)", color: "var(--navy)" }}>
               <p className="lx-serif text-[52px] md:text-[60px] leading-[0.9]"><CountUp to={5} /> questions</p>
               <p className="text-[15px] leading-snug mt-4 max-w-[30ch] opacity-90">
                 CQC asks of every home, each with a readiness score built from the evidence already in Cura

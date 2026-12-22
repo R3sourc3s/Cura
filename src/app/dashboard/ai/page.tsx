@@ -72,7 +72,7 @@ export default function AIPage() {
       {/* Header */}
       <div className="flex items-center gap-3 mb-4">
         <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-          style={{ background: "#0d9488" }}>
+          style={{ background: "#0f766e" }}>
           <Bot size={18} className="text-white" />
         </div>
         <div>
@@ -129,7 +129,7 @@ export default function AIPage() {
         {loading && (
           <div className="flex gap-3">
             <div className="w-7 h-7 rounded-lg flex-shrink-0 flex items-center justify-center"
-              style={{ background: "#0d9488" }}>
+              style={{ background: "#0f766e" }}>
               <Sparkles size={12} className="text-white" />
             </div>
             <div className="rounded-2xl rounded-tl-sm px-4 py-3"
@@ -185,7 +185,7 @@ export default function AIPage() {
           onClick={() => send()}
           disabled={!input.trim() || loading}
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-all disabled:opacity-40"
-          style={{ background: "#0d9488" }}
+          style={{ background: "#0f766e" }}
         >
           <Send size={14} className="text-white" />
         </button>

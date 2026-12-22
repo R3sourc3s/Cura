@@ -12,7 +12,7 @@ const roles = [
     department: "Engineering",
     type: "Full-time",
     description: "Own and ship core features across the Cura platform. TypeScript, React, Node.js, and PostgreSQL at scale. You'll work closely with product and design to build things that care professionals actually use every day.",
-    departmentColor: "#0d9488",
+    departmentColor: "#0f766e",
   },
   {
     title: "Product Designer",
@@ -20,7 +20,7 @@ const roles = [
     department: "Design",
     type: "Full-time",
     description: "Shape the experience of a platform built for care professionals. You understand that great design in regulated environments must balance clarity, speed, and compliance — and you&apos;re excited by that constraint.",
-    departmentColor: "#0d9488",
+    departmentColor: "#0f766e",
   },
   {
     title: "Customer Success Manager",
@@ -28,7 +28,7 @@ const roles = [
     department: "Customer Success",
     type: "Full-time",
     description: "Partner with our care home customers to drive adoption, deliver value, and build long-term relationships. You know how to translate complex software into practical operational improvement.",
-    departmentColor: "#0d9488",
+    departmentColor: "#0f766e",
   },
   {
     title: "Sales Development Representative",
@@ -36,7 +36,7 @@ const roles = [
     department: "Sales",
     type: "Full-time",
     description: "Generate and qualify pipeline for our growing enterprise sales team. You'll become an expert in the care sector and open doors with care home operators, group managers, and procurement leads.",
-    departmentColor: "#0d9488",
+    departmentColor: "#0f766e",
   },
   {
     title: "Implementation Consultant",
@@ -44,7 +44,7 @@ const roles = [
     department: "Implementation",
     type: "Full-time",
     description: "Lead the onboarding and go-live of new care home customers. You&apos;ll combine project management rigour with deep product knowledge to get homes live and running quickly.",
-    departmentColor: "#0d9488",
+    departmentColor: "#0f766e",
   },
   {
     title: "Clinical Informatics Lead",
@@ -52,17 +52,17 @@ const roles = [
     department: "Clinical",
     type: "Full-time",
     description: "Bridge clinical practice and digital systems. You'll advise on care record standards, support CQC readiness features, and help our product team build tools that earn the trust of registered managers and nurses.",
-    departmentColor: "#0d9488",
+    departmentColor: "#0f766e",
   },
 ];
 
 const perks = [
-  { icon: Laptop,     title: "Remote-first",      description: "Work from anywhere in the UK. We have offices in London for when you want them.",              color: "#0d9488" },
-  { icon: TrendingUp, title: "Meaningful equity",  description: "Everyone gets options. We're building something ambitious and you should share in it.",          color: "#0d9488" },
-  { icon: Sun,        title: "35 days holiday",    description: "25 days annual leave plus UK bank holidays and an extra week we close over Christmas.",          color: "#0d9488" },
-  { icon: Heart,      title: "Private healthcare", description: "Full private medical and dental cover for you and your dependants from day one.",                color: "#0d9488" },
-  { icon: BookOpen,   title: "L&D budget",         description: "£1,500 per year to spend on courses, conferences, books, and certifications.",                  color: "#0d9488" },
-  { icon: PiggyBank,  title: "Enhanced pension",   description: "5% employer contribution on top of the statutory minimum, because the future matters.",          color: "#0d9488" },
+  { icon: Laptop,     title: "Remote-first",      description: "Work from anywhere in the UK. We have offices in London for when you want them.",              color: "#0f766e" },
+  { icon: TrendingUp, title: "Meaningful equity",  description: "Everyone gets options. We're building something ambitious and you should share in it.",          color: "#0f766e" },
+  { icon: Sun,        title: "35 days holiday",    description: "25 days annual leave plus UK bank holidays and an extra week we close over Christmas.",          color: "#0f766e" },
+  { icon: Heart,      title: "Private healthcare", description: "Full private medical and dental cover for you and your dependants from day one.",                color: "#0f766e" },
+  { icon: BookOpen,   title: "L&D budget",         description: "£1,500 per year to spend on courses, conferences, books, and certifications.",                  color: "#0f766e" },
+  { icon: PiggyBank,  title: "Enhanced pension",   description: "5% employer contribution on top of the statutory minimum, because the future matters.",          color: "#0f766e" },
 ];
 
 const fadeUp = {
@@ -88,11 +88,11 @@ export default function CareersPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-6"
-                style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "#0d9488" }}>
+                style={{ background: "rgba(13, 148, 136,0.1)", border: "1px solid rgba(13, 148, 136,0.25)", color: "var(--c-teal)" }}>
                 Why Cura?
               </div>
               <h2 className="lp-serif text-4xl font-bold mb-6 leading-tight" style={{ color: "var(--text-primary)" }}>
-                Mission-driven work with <span style={{ color: "#0d9488" }}>real impact</span>
+                Mission-driven work with <span style={{ color: "var(--c-teal)" }}>real impact</span>
               </h2>
               <div className="space-y-4 leading-relaxed" style={{ color: "var(--text-muted)" }}>
                 <p>Cura is onboarding its first care homes. Every feature you build, every bug you fix, and every customer conversation you have will shape the care that elderly and vulnerable people receive.</p>
@@ -102,8 +102,8 @@ export default function CareersPage() {
             </motion.div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { value: "Early stage",  label: "Company stage",  color: "#0d9488" },
-                { value: "UK care",      label: "Who we build for", color: "#0d9488" },
+                { value: "Early stage",  label: "Company stage",  color: "#0f766e" },
+                { value: "UK care",      label: "Who we build for", color: "#0f766e" },
               ].map((item, i) => (
                 <motion.div key={item.label} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
                   className="lp-card rounded-2xl p-5">
@@ -144,7 +144,7 @@ export default function CareersPage() {
                 </div>
                 <p className="text-sm leading-relaxed flex-1 mb-5" style={{ color: "var(--text-muted)" }}>{role.description}</p>
                 <button className="w-full py-3 rounded-xl font-semibold text-sm text-white transition-all"
-                  style={{ background: "#0d9488" }}>
+                  style={{ background: "#0f766e" }}>
                   Apply for this role
                 </button>
               </motion.div>
@@ -181,19 +181,19 @@ export default function CareersPage() {
       <section className="py-24">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            className="rounded-3xl p-12 relative overflow-hidden" style={{ background: "#0d9488" }}>
+            className="rounded-3xl p-12 relative overflow-hidden" style={{ background: "#0f766e" }}>
             <div className="relative">
               <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-6"
                 style={{ background: "rgba(255,255,255,0.15)" }}>
                 <Send size={24} className="text-white" />
               </div>
               <h2 className="lp-serif text-3xl font-bold text-white mb-4">Don&apos;t see your role?</h2>
-              <p className="text-lg mb-8 max-w-lg mx-auto" style={{ color: "rgba(255,255,255,0.8)" }}>
+              <p className="text-lg mb-8 max-w-lg mx-auto" style={{ color: "rgba(255,255,255,0.92)" }}>
                 We&apos;re always interested in exceptional people. Send us your CV and tell us how you&apos;d contribute to Cura&apos;s mission.
               </p>
               <a href="mailto:careers@curacareplatform.co.uk"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-lg transition-all"
-                style={{ background: "#ffffff", color: "#0d9488" }}>
+                style={{ background: "#ffffff", color: "var(--c-teal)" }}>
                 Send us your CV <ArrowRight size={18} />
               </a>
             </div>

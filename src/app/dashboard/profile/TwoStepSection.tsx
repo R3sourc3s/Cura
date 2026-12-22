@@ -55,7 +55,7 @@ export default function TwoStepSection() {
         <QrSetup setup={setup} />
         <CodeInput value={code} onChange={setCode} autoFocus={false} />
         <div className="flex gap-2">
-          <button type="submit" disabled={busy} className={`${btn} text-white`} style={{ background: "#0d9488" }}>
+          <button type="submit" disabled={busy} className={`${btn} text-white`} style={{ background: "#0f766e" }}>
             {busy ? "Checking…" : "Turn on"}
           </button>
           <button type="button" onClick={reset} className={btn} style={{ color: "var(--text-muted)" }}>Cancel</button>
@@ -108,7 +108,7 @@ export default function TwoStepSection() {
           Two-step login is off. Turn it on so that a stolen password alone can&apos;t open residents&apos; records:
           you&apos;ll enter a code from an app on your phone each time you sign in.
         </p>
-        <button disabled={busy} className={`${btn} text-white`} style={{ background: "#0d9488" }}
+        <button disabled={busy} className={`${btn} text-white`} style={{ background: "#0f766e" }}
           onClick={() => act(async () => { setSetup(await authApi.mfaSetup()); setMode("setup"); })}>
           {busy ? "Starting…" : "Set up two-step login"}
         </button>

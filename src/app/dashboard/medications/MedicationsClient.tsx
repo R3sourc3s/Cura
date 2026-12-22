@@ -312,7 +312,7 @@ function MedModal({ initial, residents, onClose, onSaved }: { initial?: Medicati
           </button>
           <button onClick={() => formRef.current?.requestSubmit()} disabled={saving}
             className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl text-white disabled:opacity-50"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Save size={14} />{saving ? "Saving…" : "Save Medication"}
           </button>
         </div>
@@ -395,7 +395,7 @@ export default function MedicationsClient({ initialMeds, initialMar, initialResi
         {can("medications.create") && (
           <button onClick={() => { setEditMed(null); setShowModal(true); }}
             className="flex-shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 text-sm font-semibold rounded-xl text-white"
-            style={{ background: "#0d9488" }}>
+            style={{ background: "#0f766e" }}>
             <Plus size={14} /> <span className="hidden sm:inline">Add Medication</span><span className="sm:hidden">Add</span>
           </button>
         )}
@@ -447,7 +447,7 @@ export default function MedicationsClient({ initialMeds, initialMar, initialResi
                     {entry.status === "pending" && can("medications.administer") ? (
                       <button onClick={() => administer(entry.id)} disabled={administeringId === entry.id}
                         className="text-xs font-semibold px-3 py-1.5 rounded-lg text-white disabled:opacity-50"
-                        style={{ background: "linear-gradient(135deg,#0d9488,#0d9488)" }}>
+                        style={{ background: "linear-gradient(135deg, #0f766e, #0f766e)" }}>
                         {administeringId === entry.id ? "…" : "Administer"}
                       </button>
                     ) : (

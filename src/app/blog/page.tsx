@@ -24,14 +24,14 @@ export default function BlogPage() {
             <ul className="space-y-3">
               {upcoming.map((title) => (
                 <li key={title} className="flex items-start gap-3 text-[15px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                  <span className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style={{ background: "#0d9488" }} />
+                  <span className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style={{ background: "#0f766e" }} />
                   {title}
                 </li>
               ))}
             </ul>
             <p className="text-sm mt-8" style={{ color: "var(--text-muted)" }}>
               Want one of these when it&apos;s ready, or have a topic you&apos;d like covered?{" "}
-              <a href="mailto:hello@curacareplatform.co.uk?subject=Cura%20guides" style={{ color: "#0d9488" }}>
+              <a href="mailto:hello@curacareplatform.co.uk?subject=Cura%20guides" style={{ color: "var(--c-teal)" }}>
                 Email us
               </a>
               .
