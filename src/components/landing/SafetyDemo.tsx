@@ -42,7 +42,7 @@ function DoseRow({ name, dose, time, state }: { name: string; dose: string; time
 export default function SafetyDemo() {
   const [step, setStep] = useState<Step>("idle");
 
-  const aspirinState = step === "held" ? "held" : step === "overridden" ? "override" : "due";
+  const doseState = step === "held" ? "held" : step === "overridden" ? "override" : "due";
 
   return (
     <section id="safety" className="py-20 md:py-28">
@@ -55,11 +55,11 @@ export default function SafetyDemo() {
             It speaks up <em className="italic" style={{ color: "var(--teal)" }}>before</em> the dose, not after.
           </h2>
           <p className="text-[17px] leading-[1.65] mt-6 max-w-[46ch]" style={{ color: "var(--ink-2)" }}>
-            Every dose is checked against everything else the resident takes, at the moment a carer goes to give it.
+            Every dose is checked against the resident&rsquo;s recorded allergies and the doses already given, at the moment a carer goes to give it.
             Busy shifts are when mistakes happen, so that&rsquo;s when Cura is most careful.
           </p>
           <ol className="mt-8 space-y-3 text-[15px]" style={{ color: "var(--ink-2)" }}>
-            {["Press “Give” on Mary’s aspirin", "See the interaction warning", "Choose what happens next"].map((t, i) => (
+            {["Press “Give” on Mary’s amoxicillin", "See the allergy warning", "Choose what happens next"].map((t, i) => (
               <li key={t} className="flex items-center gap-3">
                 <span className="w-7 h-7 rounded-full flex items-center justify-center text-[13px] font-semibold" style={{ background: "var(--navy)", color: "#fff" }}>{i + 1}</span>
                 {t}
@@ -79,15 +79,15 @@ export default function SafetyDemo() {
                   <span className="w-10 h-10 rounded-full flex items-center justify-center text-[13px] font-bold" style={{ background: "#ece6fd", color: "#6d4fd1" }}>MS</span>
                   <div>
                     <p className="text-[15px] font-semibold" style={{ color: "var(--navy)" }}>Mary Shaw</p>
-                    <p className="text-[12px]" style={{ color: "var(--ink-3)" }}>Room 7 · Morning round</p>
+                    <p className="text-[12px]" style={{ color: "var(--ink-3)" }}>Room 7 · Allergy: penicillin (rash)</p>
                   </div>
                 </div>
                 <Pill size={18} style={{ color: "var(--teal)" }} />
               </div>
 
               <div className="space-y-2">
-                <DoseRow name="Warfarin" dose="3mg tablet" time="08:00" state="given" />
-                <DoseRow name="Aspirin" dose="75mg tablet" time="08:15" state={aspirinState} />
+                <DoseRow name="Paracetamol" dose="500mg tablet" time="08:00" state="given" />
+                <DoseRow name="Amoxicillin" dose="500mg capsule" time="08:15" state={doseState} />
               </div>
 
               <div className="mt-4 min-h-[156px]">
@@ -98,7 +98,7 @@ export default function SafetyDemo() {
                         onClick={() => setStep("warning")}
                         className="w-full lx-btn lx-btn-teal !rounded-xl !py-4"
                       >
-                        Give Aspirin 75mg
+                        Give Amoxicillin 500mg
                       </button>
                       <p className="text-[12px] text-center mt-3" style={{ color: "var(--ink-3)" }}>
                         Go on, press it.
@@ -128,9 +128,9 @@ export default function SafetyDemo() {
                           <AlertTriangle size={16} color="#fff" />
                         </motion.span>
                         <div>
-                          <p className="text-[14px] font-semibold" style={{ color: "var(--navy)" }}>Stop: possible interaction</p>
+                          <p className="text-[14px] font-semibold" style={{ color: "var(--navy)" }}>Stop: allergy recorded</p>
                           <p className="text-[13px] leading-snug mt-1" style={{ color: "var(--ink-2)" }}>
-                            Aspirin with warfarin raises the risk of bleeding. Hold this dose and check with the prescriber.
+                            Mary is allergic to penicillin, and amoxicillin is a penicillin. Hold this dose and check with the prescriber.
                           </p>
                         </div>
                       </div>

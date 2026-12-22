@@ -2,13 +2,13 @@ import { Reveal } from "./motion";
 const values = [
   {
     title: "Safety at the point of care",
-    body: "Every dose is checked against what the resident already takes before it's given. Missed or late doses are flagged in real time, while there's still time to act.",
+    body: "Every dose is checked against recorded allergies and doses already given before it's recorded. Missed or late doses are flagged in real time, while there's still time to act.",
     bg: "var(--teal)",
     fg: "#ffffff",
   },
   {
     title: "Inspection-ready by default",
-    body: "Audit trails write themselves as your team works. Evidence is organised by CQC key question, so an inspection pack is an export, not an afternoon of photocopying.",
+    body: "Audit trails write themselves as your team works. Evidence is organised by CQC key question, so preparing for an inspection takes minutes, not an afternoon of photocopying.",
     bg: "var(--coral)",
     fg: "#ffffff",
   },

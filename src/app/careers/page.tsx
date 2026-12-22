@@ -19,7 +19,7 @@ const roles = [
     location: "Remote UK",
     department: "Design",
     type: "Full-time",
-    description: "Shape the experience of a platform used by thousands of care professionals. You understand that great design in regulated environments must balance clarity, speed, and compliance — and you&apos;re excited by that constraint.",
+    description: "Shape the experience of a platform built for care professionals. You understand that great design in regulated environments must balance clarity, speed, and compliance — and you&apos;re excited by that constraint.",
     departmentColor: "#0d9488",
   },
   {
@@ -95,17 +95,15 @@ export default function CareersPage() {
                 Mission-driven work with <span style={{ color: "#0d9488" }}>real impact</span>
               </h2>
               <div className="space-y-4 leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                <p>Cura is used by over 500 care homes across the UK. Every feature you build, every bug you fix, and every customer conversation you have directly affects the quality of care that thousands of elderly and vulnerable people receive.</p>
+                <p>Cura is onboarding its first care homes. Every feature you build, every bug you fix, and every customer conversation you have will shape the care that elderly and vulnerable people receive.</p>
                 <p>We move fast, but thoughtfully. We&apos;re a team of people who care deeply about both the craft and the mission — and we believe the two aren&apos;t in conflict.</p>
-                <p>We&apos;re Series A funded with strong growth, a clear path to profitability, and a product that customers genuinely love.</p>
+                <p>We&apos;re early, which means the people who join now shape the product, the team and the way we work.</p>
               </div>
             </motion.div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { value: "60+",          label: "Team members",   color: "#0d9488" },
-                { value: "Remote-first", label: "Working style",  color: "#0d9488" },
-                { value: "Series A",     label: "Funding stage",  color: "#0d9488" },
-                { value: "4.8★",         label: "Glassdoor rating", color: "#0d9488" },
+                { value: "Early stage",  label: "Company stage",  color: "#0d9488" },
+                { value: "UK care",      label: "Who we build for", color: "#0d9488" },
               ].map((item, i) => (
                 <motion.div key={item.label} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
                   className="lp-card rounded-2xl p-5">

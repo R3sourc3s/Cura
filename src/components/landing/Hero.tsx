@@ -150,7 +150,7 @@ export default function Hero() {
             <Arch src={photos.nurse.src(500, 700)} alt={photos.nurse.alt} bg="#fde3c4" className="h-[400px] w-[260px] ml-auto" delay={0.25} />
             <Floating delay={0.9} className="top-[190px] -left-10" drift="b"><ReviewChip /></Floating>
             <Floating delay={1.3} className="bottom-2 right-4" drift="a">
-              <SmallChip icon={ShieldCheck} tint="#ece6fd" color="#6d4fd1" title="Inspection pack" sub="Ready to share" />
+              <SmallChip icon={ShieldCheck} tint="#ece6fd" color="#6d4fd1" title="CQC readiness" sub="Updated as you record" />
             </Floating>
           </div>
         </div>

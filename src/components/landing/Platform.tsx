@@ -19,7 +19,7 @@ const modules: {
     key: "meds",
     icon: Pill,
     title: "Medication & eMAR",
-    body: "Prompts each dose as its window opens, checks it against everything else the resident takes, and flags missed or late doses while there's still time to act. Stock alerts and pharmacy audit trails are built in.",
+    body: "Prompts each dose as its window opens, checks it against recorded allergies, doses already given and PRN limits, and flags missed or late doses while there's still time to act. Stock alerts and pharmacy audit trails are built in.",
     screen: {
       nav: "Medication",
       title: "Today's medication round",
@@ -36,7 +36,7 @@ const modules: {
     key: "care",
     icon: HeartHandshake,
     title: "Care plans",
-    body: "Plans that change when the resident does. Cura prompts reviews at the right time, drafts updates from recent notes for a nurse to check, and uses CQC-aligned templates.",
+    body: "Plans that change when the resident does. Cura prompts reviews at the right time, writes a plain-English summary for staff to check, and uses CQC-aligned templates.",
     screen: {
       nav: "Residents",
       title: "Edith K. · Care plan",
@@ -87,7 +87,7 @@ const modules: {
     key: "compliance",
     icon: ShieldCheck,
     title: "Compliance & CQC",
-    body: "Audit trails are written as you work and mapped to the CQC key questions, so you always know where you stand and can share evidence in one click.",
+    body: "Audit trails are written as you work and mapped to the CQC key questions, so you always know where you stand and can find the evidence fast.",
     screen: {
       nav: "Compliance",
       title: "Compliance overview",

@@ -5,15 +5,15 @@ import { Reveal, CountUp } from "./motion";
 
 const tile = "rounded-3xl p-7 md:p-8 flex flex-col aspect-[5/4] sm:aspect-square";
 
-function InteractionChip() {
+function AllergyChip() {
   return (
     <div className="rounded-2xl bg-white/80 p-3.5 flex gap-3 items-start" style={{ color: "var(--navy)" }}>
       <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0" style={{ background: "var(--coral)" }}>
         <AlertTriangle size={14} color="#fff" />
       </span>
       <div>
-        <p className="text-[13px] font-semibold">Possible interaction</p>
-        <p className="text-[12px] opacity-70">Aspirin 75mg + Warfarin 3mg</p>
+        <p className="text-[13px] font-semibold">Allergy recorded: penicillin</p>
+        <p className="text-[12px] opacity-70">Amoxicillin 500mg stopped</p>
       </div>
     </div>
   );
@@ -25,7 +25,7 @@ function PackChip() {
     <div className="rounded-2xl bg-white/80 p-3.5" style={{ color: "var(--navy)" }}>
       <div className="flex items-center gap-2 mb-2.5">
         <FileCheck2 size={15} style={{ color: "var(--teal)" }} />
-        <p className="text-[13px] font-semibold">Inspection pack ready</p>
+        <p className="text-[13px] font-semibold">Evidence in one place</p>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {sections.map((s) => (
@@ -45,28 +45,27 @@ export default function Impact() {
             Less time on paperwork. More time with the <em className="italic" style={{ color: "var(--teal)" }}>people</em> who matter.
           </h2>
           <p className="text-[17px] leading-[1.6] md:pb-2" style={{ color: "var(--ink-2)" }}>
-            What changes when the records look after themselves, in the words of the people doing the work.
+            What changes when the records look after themselves.
           </p>
         </Reveal>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <Reveal delay={0}>
             <div className={`${tile} justify-end`} style={{ background: "var(--teal)", color: "#fff" }}>
-              <p className="lx-serif text-[80px] md:text-[96px] leading-[0.85]"><CountUp to={4} /> hrs</p>
+              <p className="lx-serif text-[80px] md:text-[96px] leading-[0.85]"><CountUp to={1} /> place</p>
               <p className="text-[15px] leading-snug mt-4 max-w-[30ch] opacity-90">
-                back every day for care managers, spent on the floor instead of on paperwork
+                for care plans, medication records, incidents and rotas, instead of paper files and spreadsheets
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={0.08}>
             <div className={`${tile} justify-between`} style={{ background: "var(--lilac)", color: "var(--navy)" }}>
-              <p className="lx-serif text-[30px] md:text-[34px] leading-[1.05]">&ldquo;A safety net&rdquo;</p>
-              <InteractionChip />
-              <div>
-                <p className="text-[15px] leading-[1.5]">&ldquo;It flagged an interaction I&rsquo;d missed during a busy shift.&rdquo;</p>
-                <p className="text-[13px] mt-3 opacity-75">Priya Mehta · Lead Nurse, Maple Gardens</p>
-              </div>
+              <p className="lx-serif text-[30px] md:text-[34px] leading-[1.05]">A safety net on every round</p>
+              <AllergyChip />
+              <p className="text-[15px] leading-[1.5]">
+                Doses that clash with a recorded allergy, or that were already given, are stopped before anyone gives them.
+              </p>
             </div>
           </Reveal>
 
@@ -84,21 +83,20 @@ export default function Impact() {
 
           <Reveal delay={0.08}>
             <div className={`${tile} justify-end`} style={{ background: "var(--coral)", color: "#fff" }}>
-              <p className="lx-serif text-[64px] md:text-[80px] leading-[0.85]"><CountUp to={1} /> click</p>
+              <p className="lx-serif text-[52px] md:text-[60px] leading-[0.9]"><CountUp to={5} /> questions</p>
               <p className="text-[15px] leading-snug mt-4 max-w-[30ch] opacity-90">
-                to build a CQC inspection pack: audit trails, care plans, incidents and staff records
+                CQC asks of every home, each with a readiness score built from the evidence already in Cura
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={0.16}>
             <div className={`${tile} justify-between`} style={{ background: "var(--sun)", color: "var(--navy)" }}>
-              <p className="lx-serif text-[30px] md:text-[34px] leading-[1.05]">&ldquo;Our best inspection yet&rdquo;</p>
+              <p className="lx-serif text-[30px] md:text-[34px] leading-[1.05]">Ready when the inspector is</p>
               <PackChip />
-              <div>
-                <p className="text-[15px] leading-[1.5]">&ldquo;The inspector commented on how well-organised our records were.&rdquo;</p>
-                <p className="text-[13px] mt-3 opacity-75">David Hargreaves · Registered Manager, Thornbury House</p>
-              </div>
+              <p className="text-[15px] leading-[1.5]">
+                Care plans, medication records, incidents and staff training sit together, so answers take minutes, not days.
+              </p>
             </div>
           </Reveal>
         </div>
