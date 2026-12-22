@@ -124,7 +124,7 @@ export default function CommandPalette() {
         {/* Search input */}
         <div className="flex items-center gap-3 px-4 py-3.5" style={{ borderBottom: "1px solid var(--border-strong)" }}>
           <Search size={16} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
-          <input
+          <input aria-label="Search pages and features"
             ref={inputRef}
             value={query}
             onChange={e => setQuery(e.target.value)}

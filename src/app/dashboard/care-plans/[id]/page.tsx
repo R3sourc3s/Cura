@@ -84,9 +84,9 @@ function SectionEditor({
       {error && (
         <p className="text-xs text-[var(--c-red)]">{error}</p>
       )}
-      <input placeholder="Section title" className={inputCls} style={inputStyle}
+      <input aria-label="Section title" placeholder="Section title" className={inputCls} style={inputStyle}
         value={title} onChange={(e) => setTitle(e.target.value)} />
-      <textarea placeholder="Section content…" className={inputCls} style={inputStyle}
+      <textarea aria-label="Section content" placeholder="Section content…" className={inputCls} style={inputStyle}
         value={content} onChange={(e) => setContent(e.target.value)} rows={4} />
       <div className="flex items-center gap-2">
         <span className="text-xs" style={{ color: "var(--text-muted)" }}>Risk:</span>
@@ -108,7 +108,7 @@ function SectionEditor({
           Cancel
         </button>
         {section && onDeleted && (
-          <button onClick={del} disabled={saving} className="py-2 px-3 text-xs rounded-xl"
+          <button aria-label="Delete section" onClick={del} disabled={saving} className="py-2 px-3 text-xs rounded-xl"
             style={{ background: "rgba(239,68,68,0.1)", color: "var(--c-red)" }}>
             <Trash2 size={12} />
           </button>
@@ -327,7 +327,7 @@ export default function CarePlanDetailPage({ params }: { params: Promise<{ id: s
                         <span className="text-xs px-2 py-0.5 rounded-full capitalize"
                           style={{ background: rs.bg, color: rs.text }}>{sec.risk_level}</span>
                       </div>
-                      <button onClick={() => setEditSection(sec.id)}
+                      <button aria-label="Edit section" onClick={() => setEditSection(sec.id)}
                         className="w-7 h-7 rounded-lg flex items-center justify-center"
                         style={{ background: "var(--bg-card)", color: "var(--text-muted)" }}>
                         <Edit2 size={12} />
@@ -360,7 +360,7 @@ export default function CarePlanDetailPage({ params }: { params: Promise<{ id: s
             {/* Add note */}
             <div className="rounded-2xl p-4 space-y-3"
               style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-              <textarea ref={noteRef} placeholder="Add a progress note…"
+              <textarea aria-label="Progress note" ref={noteRef} placeholder="Add a progress note…"
                 className={inputCls} style={inputStyle}
                 value={noteBody} onChange={(e) => setNoteBody(e.target.value)} rows={3} />
               <div className="flex justify-end">

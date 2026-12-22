@@ -166,7 +166,7 @@ export default function FaceWitnessCapture({ candidates, onVerified }: Props) {
         <span className="text-xs font-semibold" style={{ color: "var(--text-secondary)" }}>Second-signature witness</span>
       </div>
 
-      <select
+      <select aria-label="Witness"
         value={witnessId}
         onChange={(e) => { setWitnessId(e.target.value ? Number(e.target.value) : ""); setStage("idle"); setErrorMsg(""); }}
         className="w-full text-sm px-3 py-2 rounded-xl outline-none"

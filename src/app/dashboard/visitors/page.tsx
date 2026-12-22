@@ -154,11 +154,11 @@ export default function VisitorsPage() {
       <div className="flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-48">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <input type="text" placeholder="Search visitor or resident…" value={search} onChange={e => setSearch(e.target.value)}
+          <input aria-label="Search visitor or resident" type="text" placeholder="Search visitor or resident…" value={search} onChange={e => setSearch(e.target.value)}
             className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none" style={{ ...inputStyle, border: "1px solid var(--bg-card-hover)" }} />
         </div>
-        <input type="date" value={filterDate} onChange={e => setFilterDate(e.target.value)} className="text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
-        <select value={filterResident} onChange={e => setFilterResident(e.target.value)} className="text-sm px-3 py-2 rounded-xl outline-none appearance-none" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }}>
+        <input aria-label="Filter by date" type="date" value={filterDate} onChange={e => setFilterDate(e.target.value)} className="text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
+        <select aria-label="Filter by resident" value={filterResident} onChange={e => setFilterResident(e.target.value)} className="text-sm px-3 py-2 rounded-xl outline-none appearance-none" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }}>
           <option value="">All Residents</option>
           {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
         </select>
@@ -212,16 +212,16 @@ export default function VisitorsPage() {
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Log Visitor</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
-                { label: "Resident *", el: <select value={form.resident} onChange={e => setForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}><option value="">Select…</option>{residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
-                { label: "Visitor Name *", el: <input value={form.visitor_name} onChange={e => setForm(f => ({ ...f, visitor_name: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Full name" /> },
-                { label: "Relationship", el: <input value={form.relationship} onChange={e => setForm(f => ({ ...f, relationship: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="e.g. Daughter" /> },
-                { label: "Phone", el: <input value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Optional" /> },
-                { label: "Purpose", el: <input value={form.purpose} onChange={e => setForm(f => ({ ...f, purpose: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Social visit, medical…" /> },
-                { label: "Signed In *", el: <input type="datetime-local" value={form.signed_in} onChange={e => setForm(f => ({ ...f, signed_in: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
+                { label: "Resident *", el: <select aria-label="Resident" value={form.resident} onChange={e => setForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}><option value="">Select…</option>{residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
+                { label: "Visitor Name *", el: <input aria-label="Visitor Name" value={form.visitor_name} onChange={e => setForm(f => ({ ...f, visitor_name: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Full name" /> },
+                { label: "Relationship", el: <input aria-label="Relationship" value={form.relationship} onChange={e => setForm(f => ({ ...f, relationship: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="e.g. Daughter" /> },
+                { label: "Phone", el: <input aria-label="Phone" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Optional" /> },
+                { label: "Purpose", el: <input aria-label="Purpose" value={form.purpose} onChange={e => setForm(f => ({ ...f, purpose: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Social visit, medical…" /> },
+                { label: "Signed In *", el: <input aria-label="Signed In" type="datetime-local" value={form.signed_in} onChange={e => setForm(f => ({ ...f, signed_in: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
               ].map(({ label, el }) => (
                 <div key={label}><label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>{label}</label>{el}</div>
               ))}
@@ -231,7 +231,7 @@ export default function VisitorsPage() {
               </div>
               {!form.health_screening_passed && (
                 <div><label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Screening Notes</label>
-                <textarea rows={2} value={form.screening_notes} onChange={e => setForm(f => ({ ...f, screening_notes: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} /></div>
+                <textarea aria-label="Screening Notes" rows={2} value={form.screening_notes} onChange={e => setForm(f => ({ ...f, screening_notes: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} /></div>
               )}
             </div>
             <div className="flex gap-3 mt-5">

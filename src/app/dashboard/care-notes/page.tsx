@@ -135,7 +135,7 @@ export default function CareNotesPage() {
       <div className="flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-48">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <input type="text" placeholder="Search resident or content…" value={search} onChange={e => setSearch(e.target.value)}
+          <input aria-label="Search resident or content" type="text" placeholder="Search resident or content…" value={search} onChange={e => setSearch(e.target.value)}
             className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
             style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
         </div>
@@ -145,7 +145,7 @@ export default function CareNotesPage() {
         ].map((f, i) => (
           <div key={i} className="relative">
             <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-            <select value={f.value} onChange={e => f.set(e.target.value)}
+            <select value={f.value} onChange={e => f.set(e.target.value)} aria-label={`Filter: ${String(f.opts[0][1]).replace(/^All /, "")}`}
               className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
               style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
               {f.opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -153,7 +153,7 @@ export default function CareNotesPage() {
             <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text-muted)" }} />
           </div>
         ))}
-        <input type="date" value={filterDate} onChange={e => setFilterDate(e.target.value)}
+        <input aria-label="Filter by date" type="date" value={filterDate} onChange={e => setFilterDate(e.target.value)}
           className="text-sm px-3 py-2 rounded-xl outline-none"
           style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }} />
       </div>
@@ -202,16 +202,16 @@ export default function CareNotesPage() {
           <div className="rounded-2xl p-6 w-full max-w-lg" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Care Note</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
-                { label: "Resident *", el: <select value={form.resident} onChange={e => setForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}><option value="">Select resident…</option>{residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
-                { label: "Shift *", el: <select value={form.shift} onChange={e => setForm(f => ({ ...f, shift: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>{["day","evening","night"].map(s => <option key={s} value={s}>{s.charAt(0).toUpperCase()+s.slice(1)}</option>)}</select> },
-                { label: "Category", el: <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>{CATEGORIES.map(c => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}</select> },
-                { label: "Mood", el: <select value={form.mood} onChange={e => setForm(f => ({ ...f, mood: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}><option value="">Not recorded</option>{["good","okay","low","agitated","distressed"].map(m => <option key={m} value={m}>{m.charAt(0).toUpperCase()+m.slice(1)}</option>)}</select> },
-                { label: "Date & Time *", el: <input type="datetime-local" value={form.recorded_at} onChange={e => setForm(f => ({ ...f, recorded_at: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }} /> },
-                { label: "Note *", el: <textarea rows={4} placeholder="Describe the care provided…" value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }} /> },
+                { label: "Resident *", el: <select aria-label="Resident" value={form.resident} onChange={e => setForm(f => ({ ...f, resident: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}><option value="">Select resident…</option>{residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}</select> },
+                { label: "Shift *", el: <select aria-label="Shift" value={form.shift} onChange={e => setForm(f => ({ ...f, shift: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>{["day","evening","night"].map(s => <option key={s} value={s}>{s.charAt(0).toUpperCase()+s.slice(1)}</option>)}</select> },
+                { label: "Category", el: <select aria-label="Category" value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>{CATEGORIES.map(c => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}</select> },
+                { label: "Mood", el: <select aria-label="Mood" value={form.mood} onChange={e => setForm(f => ({ ...f, mood: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}><option value="">Not recorded</option>{["good","okay","low","agitated","distressed"].map(m => <option key={m} value={m}>{m.charAt(0).toUpperCase()+m.slice(1)}</option>)}</select> },
+                { label: "Date & Time *", el: <input aria-label="Date & Time" type="datetime-local" value={form.recorded_at} onChange={e => setForm(f => ({ ...f, recorded_at: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }} /> },
+                { label: "Note *", el: <textarea aria-label="Note" rows={4} placeholder="Describe the care provided…" value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }} /> },
               ].map(({ label, el }) => (
                 <div key={label}><label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>{label}</label>{el}</div>
               ))}

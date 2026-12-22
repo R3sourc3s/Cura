@@ -116,7 +116,7 @@ export default function QuickCareNote() {
                 </div>
                 <span className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>Quick Care Note</span>
               </div>
-              <button onClick={() => setOpen(false)} className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "var(--input-bg)" }}>
+              <button aria-label="Close" onClick={() => setOpen(false)} className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "var(--input-bg)" }}>
                 <X size={14} style={{ color: "var(--text-secondary)" }} />
               </button>
             </div>
@@ -125,7 +125,7 @@ export default function QuickCareNote() {
             <div>
               <label className="text-xs mb-1.5 block" style={{ color: "var(--text-muted)" }}>Resident *</label>
               <div className="relative">
-                <select value={residentId} onChange={e => setResidentId(e.target.value)}
+                <select aria-label="Resident" value={residentId} onChange={e => setResidentId(e.target.value)}
                   className="w-full text-sm px-3 py-2.5 rounded-xl appearance-none outline-none pr-8"
                   style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: residentId ? "var(--text-primary)" : "var(--text-muted)" }}>
                   <option value="">Select resident…</option>
@@ -144,7 +144,7 @@ export default function QuickCareNote() {
               <div>
                 <label className="text-xs mb-1.5 block" style={{ color: "var(--text-muted)" }}>Shift</label>
                 <div className="relative">
-                  <select value={shift} onChange={e => setShift(e.target.value)}
+                  <select aria-label="Shift" value={shift} onChange={e => setShift(e.target.value)}
                     className="w-full text-sm px-3 py-2 rounded-xl appearance-none outline-none pr-8"
                     style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>
                     {SHIFTS.map(s => <option key={s.value} value={s.value} style={{ background: "var(--bg-elevated)" }}>{s.label}</option>)}
@@ -155,7 +155,7 @@ export default function QuickCareNote() {
               <div>
                 <label className="text-xs mb-1.5 block" style={{ color: "var(--text-muted)" }}>Category</label>
                 <div className="relative">
-                  <select value={category} onChange={e => setCategory(e.target.value)}
+                  <select aria-label="Category" value={category} onChange={e => setCategory(e.target.value)}
                     className="w-full text-sm px-3 py-2 rounded-xl appearance-none outline-none pr-8"
                     style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>
                     {CATEGORIES.map(c => <option key={c.value} value={c.value} style={{ background: "var(--bg-elevated)" }}>{c.label}</option>)}
@@ -200,7 +200,7 @@ export default function QuickCareNote() {
             {/* Note content */}
             <div>
               <label className="text-xs mb-1.5 block" style={{ color: "var(--text-muted)" }}>Note *</label>
-              <textarea ref={textRef} value={content} onChange={e => setContent(e.target.value)}
+              <textarea aria-label="Note" ref={textRef} value={content} onChange={e => setContent(e.target.value)}
                 placeholder="Describe the care provided, observations, or any concerns…"
                 rows={4}
                 className="w-full text-sm px-3 py-2.5 rounded-xl outline-none resize-none"

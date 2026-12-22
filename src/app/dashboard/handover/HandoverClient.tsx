@@ -6,6 +6,7 @@ import { useUser } from "@/context/UserContext";
 import { useToast } from "@/components/Toast";
 import type { HandoverNote, Resident } from "@/types";
 import { ClipboardList, Plus, X, Save, CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
+import Field from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
 
 const SHIFT_CONFIG = {
@@ -30,14 +31,6 @@ function addDays(date: string, n: number) {
   return d.toISOString().slice(0, 10);
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>{label}</label>
-      {children}
-    </div>
-  );
-}
 
 function CreateNoteModal({ residents, date, onClose, onCreated }: {
   residents: Resident[];
@@ -89,7 +82,7 @@ function CreateNoteModal({ residents, date, onClose, onCreated }: {
             </div>
             <h2 className="text-base font-bold text-white">Add Handover Note</h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -233,15 +226,15 @@ export default function HandoverClient({ initialNotes, residents }: Props) {
 
       {/* Date nav */}
       <div className="flex items-center gap-3">
-        <button onClick={() => loadDate(addDays(date, -1))} disabled={loadingDate}
+        <button aria-label="Previous day" onClick={() => loadDate(addDays(date, -1))} disabled={loadingDate}
           className="w-8 h-8 rounded-lg flex items-center justify-center"
           style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)" }}>
           <ChevronLeft size={14} style={{ color: "var(--text-secondary)" }} />
         </button>
-        <input type="date" value={date} onChange={(e) => loadDate(e.target.value)}
+        <input aria-label="Handover date" type="date" value={date} onChange={(e) => loadDate(e.target.value)}
           className="text-sm px-3 py-2 rounded-xl outline-none"
           style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }} />
-        <button onClick={() => loadDate(addDays(date, 1))} disabled={loadingDate || date >= today()}
+        <button aria-label="Next day" onClick={() => loadDate(addDays(date, 1))} disabled={loadingDate || date >= today()}
           className="w-8 h-8 rounded-lg flex items-center justify-center disabled:opacity-30"
           style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)" }}>
           <ChevronRight size={14} style={{ color: "var(--text-secondary)" }} />

@@ -426,7 +426,7 @@ export default function PharmacyPage() {
         <>
           <div className="relative">
             <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-            <input type="text" placeholder="Search medications…" value={stockSearch} onChange={e => setStockSearch(e.target.value)}
+            <input aria-label="Search medications" type="text" placeholder="Search medications…" value={stockSearch} onChange={e => setStockSearch(e.target.value)}
               className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
               style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
           </div>
@@ -486,7 +486,7 @@ export default function PharmacyPage() {
         <>
           <div className="flex items-center gap-3">
             <div className="relative">
-              <select value={cdFilterType} onChange={e => setCdFilterType(e.target.value)}
+              <select aria-label="Filter by type" value={cdFilterType} onChange={e => setCdFilterType(e.target.value)}
                 className="text-sm pl-3 pr-8 py-2 rounded-xl outline-none appearance-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }}>
                 <option value="">All Types</option>
@@ -577,7 +577,7 @@ export default function PharmacyPage() {
         <>
           <div className="flex items-center gap-3">
             <div className="relative">
-              <select value={ordersFilterStatus} onChange={e => setOrdersFilterStatus(e.target.value)}
+              <select aria-label="Filter by status" value={ordersFilterStatus} onChange={e => setOrdersFilterStatus(e.target.value)}
                 className="text-sm pl-3 pr-8 py-2 rounded-xl outline-none appearance-none"
                 style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }}>
                 <option value="">All Statuses</option>
@@ -653,7 +653,7 @@ export default function PharmacyPage() {
         <>
           <div className="relative">
             <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-            <input type="text" placeholder="Search suppliers…" value={supplierSearch} onChange={e => setSupplierSearch(e.target.value)}
+            <input aria-label="Search suppliers" type="text" placeholder="Search suppliers…" value={supplierSearch} onChange={e => setSupplierSearch(e.target.value)}
               className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
               style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)", color: "var(--text-secondary)" }} />
           </div>
@@ -714,19 +714,19 @@ export default function PharmacyPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Stock Item</h3>
-              <button onClick={() => setShowStockModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowStockModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
                 {
                   label: "Medication Name *",
-                  el: <input value={stockForm.medication_name} onChange={e => setStockForm(f => ({ ...f, medication_name: e.target.value }))}
+                  el: <input aria-label="Medication Name" value={stockForm.medication_name} onChange={e => setStockForm(f => ({ ...f, medication_name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="e.g. Paracetamol 500mg" />,
                 },
                 {
                   label: "Supplier",
                   el: (
-                    <select value={stockForm.supplier} onChange={e => setStockForm(f => ({ ...f, supplier: e.target.value }))}
+                    <select aria-label="Supplier" value={stockForm.supplier} onChange={e => setStockForm(f => ({ ...f, supplier: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                       <option value="">None</option>
                       {suppliers.filter(s => s.is_active).map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -735,18 +735,18 @@ export default function PharmacyPage() {
                 },
                 {
                   label: "Quantity on Hand *",
-                  el: <input type="number" min="0" step="0.01" value={stockForm.quantity_on_hand}
+                  el: <input aria-label="Quantity on Hand" type="number" min="0" step="0.01" value={stockForm.quantity_on_hand}
                     onChange={e => setStockForm(f => ({ ...f, quantity_on_hand: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />,
                 },
                 {
                   label: "Unit",
-                  el: <input value={stockForm.unit} onChange={e => setStockForm(f => ({ ...f, unit: e.target.value }))}
+                  el: <input aria-label="Unit" value={stockForm.unit} onChange={e => setStockForm(f => ({ ...f, unit: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="tablets, ml, sachets…" />,
                 },
                 {
                   label: "Reorder Threshold",
-                  el: <input type="number" min="0" step="0.01" value={stockForm.reorder_threshold}
+                  el: <input aria-label="Reorder Threshold" type="number" min="0" step="0.01" value={stockForm.reorder_threshold}
                     onChange={e => setStockForm(f => ({ ...f, reorder_threshold: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />,
                 },
@@ -781,19 +781,19 @@ export default function PharmacyPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add CD Register Entry</h3>
-              <button onClick={() => setShowCdModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowCdModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
                 {
                   label: "Medication Name *",
-                  el: <input value={cdForm.medication_name} onChange={e => setCdForm(f => ({ ...f, medication_name: e.target.value }))}
+                  el: <input aria-label="Medication Name" value={cdForm.medication_name} onChange={e => setCdForm(f => ({ ...f, medication_name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="e.g. Morphine 10mg" />,
                 },
                 {
                   label: "Entry Type *",
                   el: (
-                    <select value={cdForm.entry_type} onChange={e => setCdForm(f => ({ ...f, entry_type: e.target.value }))}
+                    <select aria-label="Entry Type" value={cdForm.entry_type} onChange={e => setCdForm(f => ({ ...f, entry_type: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                       <option value="received">Received</option>
                       <option value="administered">Administered</option>
@@ -805,7 +805,7 @@ export default function PharmacyPage() {
                 {
                   label: "Resident",
                   el: (
-                    <select value={cdForm.resident} onChange={e => setCdForm(f => ({ ...f, resident: e.target.value }))}
+                    <select aria-label="Resident" value={cdForm.resident} onChange={e => setCdForm(f => ({ ...f, resident: e.target.value }))}
                       className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                       <option value="">N/A</option>
                       {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
@@ -814,25 +814,25 @@ export default function PharmacyPage() {
                 },
                 {
                   label: "Quantity *",
-                  el: <input type="number" min="0" step="0.01" value={cdForm.quantity}
+                  el: <input aria-label="Quantity" type="number" min="0" step="0.01" value={cdForm.quantity}
                     onChange={e => setCdForm(f => ({ ...f, quantity: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="0.00" />,
                 },
                 {
                   label: "Balance After *",
-                  el: <input type="number" min="0" step="0.01" value={cdForm.balance_after}
+                  el: <input aria-label="Balance After" type="number" min="0" step="0.01" value={cdForm.balance_after}
                     onChange={e => setCdForm(f => ({ ...f, balance_after: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="0.00" />,
                 },
                 {
                   label: "Date & Time *",
-                  el: <input type="datetime-local" value={cdForm.recorded_at}
+                  el: <input aria-label="Date & Time" type="datetime-local" value={cdForm.recorded_at}
                     onChange={e => setCdForm(f => ({ ...f, recorded_at: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />,
                 },
                 {
                   label: "Notes",
-                  el: <textarea rows={3} value={cdForm.notes} onChange={e => setCdForm(f => ({ ...f, notes: e.target.value }))}
+                  el: <textarea aria-label="Notes" rows={3} value={cdForm.notes} onChange={e => setCdForm(f => ({ ...f, notes: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle}
                     placeholder="Additional notes…" />,
                 },
@@ -877,33 +877,33 @@ export default function PharmacyPage() {
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Supplier</h3>
-              <button onClick={() => setShowSupplierModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowSupplierModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               {[
                 {
                   label: "Name *",
-                  el: <input value={supplierForm.name} onChange={e => setSupplierForm(f => ({ ...f, name: e.target.value }))}
+                  el: <input aria-label="Name" value={supplierForm.name} onChange={e => setSupplierForm(f => ({ ...f, name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Supplier name" />,
                 },
                 {
                   label: "Contact Name",
-                  el: <input value={supplierForm.contact_name} onChange={e => setSupplierForm(f => ({ ...f, contact_name: e.target.value }))}
+                  el: <input aria-label="Contact Name" value={supplierForm.contact_name} onChange={e => setSupplierForm(f => ({ ...f, contact_name: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Primary contact" />,
                 },
                 {
                   label: "Phone",
-                  el: <input type="tel" value={supplierForm.phone} onChange={e => setSupplierForm(f => ({ ...f, phone: e.target.value }))}
+                  el: <input aria-label="Phone" type="tel" value={supplierForm.phone} onChange={e => setSupplierForm(f => ({ ...f, phone: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="+44 …" />,
                 },
                 {
                   label: "Email",
-                  el: <input type="email" value={supplierForm.email} onChange={e => setSupplierForm(f => ({ ...f, email: e.target.value }))}
+                  el: <input aria-label="Email" type="email" value={supplierForm.email} onChange={e => setSupplierForm(f => ({ ...f, email: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="orders@supplier.com" />,
                 },
                 {
                   label: "Address",
-                  el: <textarea rows={2} value={supplierForm.address} onChange={e => setSupplierForm(f => ({ ...f, address: e.target.value }))}
+                  el: <textarea aria-label="Address" rows={2} value={supplierForm.address} onChange={e => setSupplierForm(f => ({ ...f, address: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} placeholder="Street, City, Postcode" />,
                 },
               ].map(({ label, el }) => (

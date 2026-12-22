@@ -7,17 +7,8 @@ import { residents as residentsApi } from "@/lib/api";
 import type { Resident } from "@/types";
 import { Save, Upload } from "lucide-react";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import Field from "@/components/ui/Field";
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
-      </label>
-      {children}
-    </div>
-  );
-}
 
 const inputCls = "w-full px-3 py-2.5 text-sm rounded-xl outline-none text-white";
 const inputStyle = { background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" };

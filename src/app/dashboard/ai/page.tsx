@@ -170,7 +170,7 @@ export default function AIPage() {
         <div className="flex items-center gap-1.5 mb-1">
           <Zap size={12} style={{ color: "var(--c-teal)" }} />
         </div>
-        <textarea
+        <textarea aria-label="Ask Cura AI"
           ref={textareaRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -181,7 +181,7 @@ export default function AIPage() {
           className="flex-1 bg-transparent outline-none text-sm resize-none"
           style={{ color: "var(--text-primary)", maxHeight: "120px" }}
         />
-        <button
+        <button aria-label="Send"
           onClick={() => send()}
           disabled={!input.trim() || loading}
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-all disabled:opacity-40"

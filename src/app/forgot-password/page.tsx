@@ -87,7 +87,7 @@ export default function ForgotPasswordPage() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label className="block text-sm font-medium mb-2" style={{ color: "var(--text-secondary)" }}>Email address</label>
-                  <input
+                  <input aria-label="Email address"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}

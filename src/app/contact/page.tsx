@@ -100,29 +100,29 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Full name *</label>
-                      <input required style={inputStyle} value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Jane Smith"
+                      <input aria-label="Full name" required style={inputStyle} value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Jane Smith"
                         onFocus={e => (e.target.style.borderColor = "rgba(13, 148, 136,0.5)")} onBlur={e => (e.target.style.borderColor = "var(--border)")} />
                     </div>
                     <div>
                       <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Work email *</label>
-                      <input required type="email" style={inputStyle} value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} placeholder="jane@carehome.co.uk"
+                      <input aria-label="Work email" required type="email" style={inputStyle} value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} placeholder="jane@carehome.co.uk"
                         onFocus={e => (e.target.style.borderColor = "rgba(13, 148, 136,0.5)")} onBlur={e => (e.target.style.borderColor = "var(--border)")} />
                     </div>
                   </div>
                   <div>
                     <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Company / care home</label>
-                    <input style={inputStyle} value={form.company} onChange={e => setForm(f => ({ ...f, company: e.target.value }))} placeholder="Sunrise Care Group"
+                    <input aria-label="Company / care home" style={inputStyle} value={form.company} onChange={e => setForm(f => ({ ...f, company: e.target.value }))} placeholder="Sunrise Care Group"
                       onFocus={e => (e.target.style.borderColor = "rgba(13, 148, 136,0.5)")} onBlur={e => (e.target.style.borderColor = "var(--border)")} />
                   </div>
                   <div>
                     <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Subject</label>
-                    <select style={inputStyle} value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}>
+                    <select aria-label="Subject" style={inputStyle} value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}>
                       {["Sales enquiry","Technical support","Billing","Press","Partnership","Other"].map(s => <option key={s} value={s}>{s}</option>)}
                     </select>
                   </div>
                   <div>
                     <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Message *</label>
-                    <textarea required rows={5} style={{ ...inputStyle, resize: "none" }} value={form.message}
+                    <textarea aria-label="Message" required rows={5} style={{ ...inputStyle, resize: "none" }} value={form.message}
                       onChange={e => setForm(f => ({ ...f, message: e.target.value }))} placeholder="Tell us how we can help…"
                       onFocus={e => (e.target.style.borderColor = "rgba(13, 148, 136,0.5)")} onBlur={e => (e.target.style.borderColor = "var(--border)")} />
                   </div>
