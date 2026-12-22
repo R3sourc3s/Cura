@@ -339,6 +339,14 @@ label:has(> div > input.toggle-input:focus-visible) {
   border-radius: 10px;
 }
 
+/* ── Accessibility: show/hide password button (WCAG 2.5.8) ──────
+   36×36 hit area around an 18px icon; hover only on real pointers. */
+.pw-toggle { transition: color 150ms ease, background-color 150ms ease; }
+.pw-toggle:focus-visible { outline: 2px solid var(--c-teal2); outline-offset: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .pw-toggle:hover { color: var(--text-primary) !important; background: rgba(var(--fg-rgb), 0.06); }
+}
+
 /* ── Accessibility: links in running text (WCAG 1.4.1) ──────────
    A link inside a sentence must not rely on colour alone. Styled
    links (buttons, nav, cards) carry a class and are left alone. */
