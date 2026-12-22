@@ -143,10 +143,11 @@ export default function CareersPage() {
                   </div>
                 </div>
                 <p className="text-sm leading-relaxed flex-1 mb-5" style={{ color: "var(--text-muted)" }}>{role.description}</p>
-                <button className="w-full py-3 rounded-xl font-semibold text-sm text-white transition-all"
+                <a href={`mailto:careers@curacareplatform.co.uk?subject=${encodeURIComponent(`Application: ${role.title}`)}`}
+                  className="block w-full py-3 rounded-xl font-semibold text-sm text-white text-center transition-all"
                   style={{ background: "#0f766e" }}>
-                  Apply for this role
-                </button>
+                  Apply for this role<span className="sr-only"> ({role.title}) by email</span>
+                </a>
               </motion.div>
             ))}
           </div>

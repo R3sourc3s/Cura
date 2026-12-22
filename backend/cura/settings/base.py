@@ -67,6 +67,7 @@ LOCAL_APPS = [
     "apps.partner_api",
     "apps.devices",
     "apps.backups",
+    "apps.contact",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -163,6 +164,7 @@ REST_FRAMEWORK = {
         "uploads": "20/min",         # per user — heaviest endpoints (file uploads)
         "auth_login": "10/minute",   # brute-force protection on login
         "auth_password_reset": "5/hour",
+        "contact": "60/hour",        # contact form overall cap (requests arrive via the Next server; per-visitor limit is in /api/contact)
         "auth_mfa": "10/minute",     # second sign-in step; per-account lockout in mfa.py as well
         "ai": "30/hour",             # expensive LLM endpoints (defense-in-depth vs proxy limit)
         "partner_api": "1000/hour",  # third-party integration traffic (per API-key-authenticated user)
@@ -247,6 +249,8 @@ EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@curacareplatform.co.uk")
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:3000")
+# Where website contact-form messages are emailed (they are also saved in the admin).
+CONTACT_EMAIL = env("CONTACT_EMAIL", default="hello@curacareplatform.co.uk")
 
 # API docs
 SPECTACULAR_SETTINGS = {

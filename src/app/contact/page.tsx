@@ -17,6 +17,35 @@ const contactOptions = [
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", company: "", subject: "Sales enquiry", message: "" });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  // Hidden from people; bots that fill every field are dropped by the server.
+  const [website, setWebsite] = useState("");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, website }),
+      });
+      if (res.ok) {
+        setSent(true);
+        setForm(f => ({ ...f, message: "" }));
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      const fieldError = Object.values(data).find(v => Array.isArray(v)) as string[] | undefined;
+      setError(data.detail ?? fieldError?.[0] ?? "We couldn't send your message. Please email hello@curacareplatform.co.uk.");
+    } catch {
+      setError("We couldn't send your message. Please check your connection, or email hello@curacareplatform.co.uk.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   const inputStyle: React.CSSProperties = {
     background: "var(--bg-secondary)",
@@ -95,7 +124,7 @@ export default function ContactPage() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <h3 className="lp-serif text-lg font-bold mb-6" style={{ color: "var(--text-primary)" }}>Send us a message</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -126,8 +155,12 @@ export default function ContactPage() {
                       onChange={e => setForm(f => ({ ...f, message: e.target.value }))} placeholder="Tell us how we can help…"
                       onFocus={e => (e.target.style.borderColor = "rgba(13, 148, 136,0.5)")} onBlur={e => (e.target.style.borderColor = "var(--border)")} />
                   </div>
-                  <button type="submit" className="lp-btn-primary w-full py-3 text-sm font-semibold rounded-xl text-white">
-                    Send message
+                  <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                    <label>Leave this empty<input tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} /></label>
+                  </div>
+                  <p role="alert" aria-live="polite" className="text-sm" style={{ color: "var(--c-red)", minHeight: error ? undefined : 0 }}>{error}</p>
+                  <button type="submit" disabled={sending} aria-busy={sending} className="lp-btn-primary w-full py-3 text-sm font-semibold rounded-xl text-white disabled:opacity-70">
+                    {sending ? "Sending…" : "Send message"}
                   </button>
                 </form>
               )}

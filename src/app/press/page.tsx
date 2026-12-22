@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import {
-  Download,
   Image as ImageIcon,
   FileText,
   Mail,
@@ -129,7 +128,7 @@ export default function PressPage() {
                 Media assets
               </h2>
               <p className="text-[var(--ink-2)] mb-8 leading-relaxed">
-                Download approved brand assets for editorial use. Please review
+                Email us for approved brand assets for editorial use. Please review
                 our brand guidelines before publication.
               </p>
               <div className="space-y-4">
@@ -162,7 +161,8 @@ export default function PressPage() {
                       <div className="text-[var(--ink-3)] text-xs mb-1.5">
                         {asset.fileType}
                       </div>
-                      <button
+                      <a
+                        href={`mailto:press@curacareplatform.co.uk?subject=${encodeURIComponent(`Press kit request: ${asset.title}`)}`}
                         className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors"
                         style={{
                           background: `${asset.color}22`,
@@ -170,9 +170,9 @@ export default function PressPage() {
                           border: `1px solid ${asset.color}33`,
                         }}
                       >
-                        <Download size={11} />
-                        Download
-                      </button>
+                        <Mail size={11} aria-hidden="true" />
+                        Request<span className="sr-only"> {asset.title} by email</span>
+                      </a>
                     </div>
                   </motion.div>
                 ))}

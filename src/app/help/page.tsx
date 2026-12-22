@@ -7,7 +7,7 @@ import {
   Search,
   ChevronRight,
   ArrowRight,
-  MessageCircle,
+  Mail,
   BookOpen,
   CreditCard,
   UserCircle,
@@ -193,13 +193,14 @@ export default function HelpPage() {
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <button
+              <a
+                href="mailto:support@curacareplatform.co.uk"
                 className="flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold glow-button"
                 style={{ background: "var(--navy)" }}
               >
-                <MessageCircle size={16} />
-                Chat with Support
-              </button>
+                <Mail size={16} aria-hidden="true" />
+                Email support
+              </a>
               <a
                 href="/contact"
                 className="flex items-center gap-2 px-6 py-3 rounded-full text-[var(--ink-2)] hover:text-[var(--teal)] font-medium transition-colors"
