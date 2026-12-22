@@ -80,7 +80,7 @@ const groups: Group[] = [
       { title: "Billing", desc: "Funding sources (self-funded, local authority, NHS CHC), invoices and payments." },
       { title: "GP and hospital", desc: "GP and hospital contacts, referrals and discharge summaries in one place." },
       { title: "Family portal", desc: "Families sign in to see a care overview, current medicines, active care plans and key contacts." },
-      { title: "AI assistant", desc: "Ask questions about a resident, using their conditions and medicines. Answers are a starting point; staff make the decisions." },
+      { title: "AI assistant", desc: "Ask about the home in plain English, and get draft care plans, summaries and compliance reports. Staff check everything it writes.", href: "/ai" },
       { title: "Wearables and sensors", desc: "A fall alert becomes an incident and vitals go on the resident's record.", href: "/integrations" },
     ],
   },
