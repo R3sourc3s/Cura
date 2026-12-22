@@ -40,6 +40,7 @@ urlpatterns = [
     path("api/v1/leave/", include("apps.leave.urls")),
     path("api/v1/tasks/", include("apps.tasks.urls")),
     path("api/v1/enquiries/", include("apps.enquiries.urls")),
+    path("api/v1/contact/", include("apps.contact.urls")),
     path("api/v1/billing/", include("apps.billing.urls")),
     path("api/v1/gp/", include("apps.gp_integration.urls")),
     path("api/v1/family/", include("apps.family_portal.urls")),

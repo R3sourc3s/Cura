@@ -11,19 +11,19 @@ setInterval(() => {
   }
 }, 10 * 60 * 1000);
 
-export function checkRateLimit(key: string): { ok: boolean; remaining: number; resetAt: number } {
+export function checkRateLimit(key: string, max: number = MAX_REQUESTS): { ok: boolean; remaining: number; resetAt: number } {
   const now = Date.now();
   const entry = store.get(key);
 
   if (!entry || now > entry.resetAt) {
     store.set(key, { count: 1, resetAt: now + WINDOW_MS });
-    return { ok: true, remaining: MAX_REQUESTS - 1, resetAt: now + WINDOW_MS };
+    return { ok: true, remaining: max - 1, resetAt: now + WINDOW_MS };
   }
 
-  if (entry.count >= MAX_REQUESTS) {
+  if (entry.count >= max) {
     return { ok: false, remaining: 0, resetAt: entry.resetAt };
   }
 
   entry.count++;
-  return { ok: true, remaining: MAX_REQUESTS - entry.count, resetAt: entry.resetAt };
+  return { ok: true, remaining: max - entry.count, resetAt: entry.resetAt };
 }
