@@ -10,6 +10,7 @@ import {
   ChevronDown, ChevronUp, AlertTriangle, CheckCircle, Clock, Sparkles, ListChecks,
 } from "lucide-react";
 import AccreditationsPanel from "./AccreditationsPanel";
+import Field from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
 
 const DOMAIN_META: Record<string, { label: string; desc: string; color: string }> = {
@@ -43,16 +44,6 @@ const ACTION_STATUS = {
 const inputCls = "w-full px-3 py-2.5 text-sm rounded-xl outline-none";
 const inputStyle = { background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" };
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
-      </label>
-      {children}
-    </div>
-  );
-}
 
 function ScoreGauge({ score, color }: { score: number; color: string }) {
   const r = 28;
@@ -134,7 +125,7 @@ function NewAuditModal({ onClose, onCreated }: { onClose: () => void; onCreated:
             </div>
             <h2 className="text-base font-bold text-white">New CQC Audit</h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -157,11 +148,11 @@ function NewAuditModal({ onClose, onCreated }: { onClose: () => void; onCreated:
           </Field>
           <Field label={`Score (0–100) — ${ratingCfg.label}`} required>
             <div className="space-y-2">
-              <input type="range" min="0" max="100" value={form.score}
+              <input aria-label="Score (0–100)" type="range" min="0" max="100" value={form.score}
                 onChange={(e) => set("score", e.target.value)}
                 className="w-full accent-purple-500" />
               <div className="flex items-center justify-between">
-                <input type="number" min="0" max="100" className={`${inputCls} w-20`} style={inputStyle}
+                <input aria-label="Score (0–100)" type="number" min="0" max="100" className={`${inputCls} w-20`} style={inputStyle}
                   value={form.score} onChange={(e) => set("score", e.target.value)} />
                 <span className="text-sm font-semibold px-3 py-1 rounded-lg"
                   style={{ background: ratingCfg.bg, color: ratingCfg.color }}>
@@ -242,7 +233,7 @@ function AddActionModal({ auditId, onClose, onAdded }: { auditId: number; onClos
         <div className="flex items-center justify-between px-5 py-4"
           style={{ borderBottom: "1px solid var(--border)" }}>
           <h2 className="text-sm font-bold text-white">Add Remediation Action</h2>
-          <button onClick={onClose} className="w-7 h-7 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-7 h-7 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={14} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -646,7 +637,7 @@ export default function ComplianceClient({ initialAudits }: { initialAudits: Com
                           <div key={action.id} className="flex items-start gap-3 px-3 py-2.5 rounded-xl"
                             style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                             {can("compliance.manage") ? (
-                              <button onClick={() => cycleActionStatus(action, audit.id)}
+                              <button aria-label="Change action status" onClick={() => cycleActionStatus(action, audit.id)}
                                 disabled={updatingAction === action.id}
                                 className="mt-0.5 flex-shrink-0 transition-opacity disabled:opacity-40">
                                 <StatusIcon size={14} style={{ color: status.color }} />

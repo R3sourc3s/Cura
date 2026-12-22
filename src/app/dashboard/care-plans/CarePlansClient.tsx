@@ -6,6 +6,7 @@ import { carePlans } from "@/lib/api";
 import type { CarePlan, Resident } from "@/types";
 import { ClipboardList, Bot, Calendar, Filter, Plus, X, Save, Sparkles } from "lucide-react";
 import { useToast } from "@/components/Toast";
+import Field from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
 
 const STATUS = {
@@ -18,16 +19,6 @@ const STATUS = {
 const inputCls = "w-full px-3 py-2.5 text-sm rounded-xl outline-none";
 const inputStyle = { background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" };
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
-      </label>
-      {children}
-    </div>
-  );
-}
 
 function NewPlanModal({ residents, onClose, onCreated }: {
   residents: Resident[];
@@ -77,7 +68,7 @@ function NewPlanModal({ residents, onClose, onCreated }: {
             </div>
             <h2 className="text-base font-bold text-white">New Care Plan</h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--bg-card)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>

@@ -76,14 +76,14 @@ export default function MARPage() {
           <div><h1 className="text-lg font-bold text-white">MAR Chart</h1><p className="text-xs" style={{ color:"var(--text-muted)" }}>Medication administration record</p></div>
         </div>
         <div className="flex items-center gap-3">
-          <select value={selectedResident} onChange={e => setSelectedResident(e.target.value ? Number(e.target.value) : "")} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+          <select aria-label="Select resident" value={selectedResident} onChange={e => setSelectedResident(e.target.value ? Number(e.target.value) : "")} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
             <option value="">Select resident…</option>
             {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
           </select>
           <div className="flex items-center gap-1">
-            <button onClick={prevDay} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background:"var(--input-bg)", border:"1px solid var(--bg-card-hover)" }}><ChevronLeft size={14} style={{ color:"var(--text-secondary)" }} /></button>
-            <input type="date" value={date} onChange={e => setDate(e.target.value)} className="text-sm px-3 py-1.5 rounded-lg outline-none" style={inputStyle} />
-            <button onClick={nextDay} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background:"var(--input-bg)", border:"1px solid var(--bg-card-hover)" }}><ChevronRight size={14} style={{ color:"var(--text-secondary)" }} /></button>
+            <button aria-label="Previous day" onClick={prevDay} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background:"var(--input-bg)", border:"1px solid var(--bg-card-hover)" }}><ChevronLeft size={14} style={{ color:"var(--text-secondary)" }} /></button>
+            <input aria-label="Date" type="date" value={date} onChange={e => setDate(e.target.value)} className="text-sm px-3 py-1.5 rounded-lg outline-none" style={inputStyle} />
+            <button aria-label="Next day" onClick={nextDay} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background:"var(--input-bg)", border:"1px solid var(--bg-card-hover)" }}><ChevronRight size={14} style={{ color:"var(--text-secondary)" }} /></button>
           </div>
         </div>
       </div>

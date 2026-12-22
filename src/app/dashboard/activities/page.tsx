@@ -72,9 +72,9 @@ export default function ActivitiesPage() {
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1">
-            <button onClick={() => setWeekStart(d => addDays(d, -7))} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)" }}><ChevronLeft size={14} style={{ color: "var(--text-secondary)" }} /></button>
+            <button aria-label="Previous week" onClick={() => setWeekStart(d => addDays(d, -7))} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)" }}><ChevronLeft size={14} style={{ color: "var(--text-secondary)" }} /></button>
             <span className="text-sm px-3" style={{ color: "var(--text-secondary)" }}>{isoDate(weekStart)} – {isoDate(addDays(weekStart, 6))}</span>
-            <button onClick={() => setWeekStart(d => addDays(d, 7))} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)" }}><ChevronRight size={14} style={{ color: "var(--text-secondary)" }} /></button>
+            <button aria-label="Next week" onClick={() => setWeekStart(d => addDays(d, 7))} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--input-bg)", border: "1px solid var(--bg-card-hover)" }}><ChevronRight size={14} style={{ color: "var(--text-secondary)" }} /></button>
           </div>
           <button onClick={() => setShowCreate(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl text-white" style={{ background: "#0d9488" }}><Plus size={14} /> Add Activity</button>
         </div>
@@ -116,16 +116,16 @@ export default function ActivitiesPage() {
       {showCreate && (
         <Modal onClose={() => setShowCreate(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Activity</h3><button onClick={() => setShowCreate(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Activity</h3><button aria-label="Close" onClick={() => setShowCreate(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button></div>
             <div className="space-y-3">
               {[
-                { label: "Name *", el: <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Activity name" /> },
-                { label: "Type", el: <select value={form.activity_type} onChange={e => setForm(f => ({ ...f, activity_type: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>{["group","one_to_one","external","virtual"].map(t => <option key={t} value={t}>{TYPE_CFG[t as keyof typeof TYPE_CFG]?.label}</option>)}</select> },
-                { label: "Date *", el: <input type="date" value={form.scheduled_date} onChange={e => setForm(f => ({ ...f, scheduled_date: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
-                { label: "Time", el: <input type="time" value={form.scheduled_time} onChange={e => setForm(f => ({ ...f, scheduled_time: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
-                { label: "Duration (mins)", el: <input type="number" value={form.duration_minutes} onChange={e => setForm(f => ({ ...f, duration_minutes: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
-                { label: "Location", el: <input value={form.location} onChange={e => setForm(f => ({ ...f, location: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Lounge, garden…" /> },
-                { label: "Description", el: <textarea rows={2} value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} /> },
+                { label: "Name *", el: <input aria-label="Name" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Activity name" /> },
+                { label: "Type", el: <select aria-label="Type" value={form.activity_type} onChange={e => setForm(f => ({ ...f, activity_type: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>{["group","one_to_one","external","virtual"].map(t => <option key={t} value={t}>{TYPE_CFG[t as keyof typeof TYPE_CFG]?.label}</option>)}</select> },
+                { label: "Date *", el: <input aria-label="Date" type="date" value={form.scheduled_date} onChange={e => setForm(f => ({ ...f, scheduled_date: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
+                { label: "Time", el: <input aria-label="Time" type="time" value={form.scheduled_time} onChange={e => setForm(f => ({ ...f, scheduled_time: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
+                { label: "Duration (mins)", el: <input aria-label="Duration (mins)" type="number" value={form.duration_minutes} onChange={e => setForm(f => ({ ...f, duration_minutes: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} /> },
+                { label: "Location", el: <input aria-label="Location" value={form.location} onChange={e => setForm(f => ({ ...f, location: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} placeholder="Lounge, garden…" /> },
+                { label: "Description", el: <textarea aria-label="Description" rows={2} value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} /> },
               ].map(({ label, el }) => <div key={label}><label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>{label}</label>{el}</div>)}
             </div>
             <div className="flex gap-3 mt-5">

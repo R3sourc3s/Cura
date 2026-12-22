@@ -89,7 +89,7 @@ export default function AuditPage() {
       <div className="flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-48">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <input type="text" placeholder="Search by user, record…" value={search}
+          <input aria-label="Search by user, record" type="text" placeholder="Search by user, record…" value={search}
             onChange={e => setSearch(e.target.value)}
             className="w-full text-sm pl-9 pr-4 py-2 rounded-xl outline-none"
             style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }} />
@@ -97,7 +97,7 @@ export default function AuditPage() {
 
         <div className="relative">
           <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <select value={filterAction} onChange={e => setFilterAction(e.target.value)}
+          <select aria-label="Filter by action" value={filterAction} onChange={e => setFilterAction(e.target.value)}
             className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
             style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
             <option value="">All Actions</option>
@@ -110,7 +110,7 @@ export default function AuditPage() {
 
         <div className="relative">
           <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-          <select value={filterModel} onChange={e => setFilterModel(e.target.value)}
+          <select aria-label="Filter by model" value={filterModel} onChange={e => setFilterModel(e.target.value)}
             className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
             style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-secondary)" }}>
             <option value="">All Models</option>

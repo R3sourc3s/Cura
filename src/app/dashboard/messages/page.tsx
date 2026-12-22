@@ -162,12 +162,12 @@ export default function MessagesPage() {
         {/* Input */}
         <div className="px-4 py-3" style={{ borderTop:"1px solid var(--border)" }}>
           <div className="flex gap-2 items-end">
-            <textarea value={content} onChange={e=>setContent(e.target.value)} onKeyDown={handleKey}
+            <textarea aria-label="Message" value={content} onChange={e=>setContent(e.target.value)} onKeyDown={handleKey}
               placeholder={`Message #${channelCfg.label.toLowerCase().replace("🚨 ","")}…`}
               rows={2}
               className="flex-1 text-sm px-3 py-2 rounded-xl outline-none resize-none"
               style={{ background:"var(--input-bg)", border:"1px solid var(--border-strong)", color:"var(--text-primary)" }} />
-            <button onClick={handleSend} disabled={sending||!content.trim()} className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 disabled:opacity-40"
+            <button aria-label="Send message" onClick={handleSend} disabled={sending||!content.trim()} className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 disabled:opacity-40"
               style={{ background:"linear-gradient(135deg,#0d9488,#0d9488)" }}>
               <Send size={14} className="text-white" />
             </button>

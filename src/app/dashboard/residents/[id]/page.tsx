@@ -274,12 +274,12 @@ function VitalsTab({ residentId, canEdit }: { residentId: number; canEdit: boole
             style={{ background: "var(--bg-elevated)", border: "1px solid rgba(13, 148, 136,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Log Vitals</h3>
-              <button onClick={() => setShowForm(false)} style={{ color: "var(--text-muted)" }}><XCircle size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowForm(false)} style={{ color: "var(--text-muted)" }}><XCircle size={18} /></button>
             </div>
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div className="col-span-2">
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Date & Time *</label>
-                <input type="datetime-local" value={form.recorded_at ?? ""}
+                <input aria-label="Date & Time" type="datetime-local" value={form.recorded_at ?? ""}
                   onChange={e => setForm(f => ({ ...f, recorded_at: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none"
                   style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }} />
@@ -287,7 +287,7 @@ function VitalsTab({ residentId, canEdit }: { residentId: number; canEdit: boole
               {VITAL_FIELDS.map(({ key, label, unit }) => (
                 <div key={key as string}>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>{label} <span style={{ color: "var(--text-muted)" }}>({unit})</span></label>
-                  <input type="number" step="any" placeholder="—"
+                  <input aria-label={`${label} (${unit})`} type="number" step="any" placeholder="—"
                     value={form[key as string] ?? ""}
                     onChange={e => setForm(f => ({ ...f, [key as string]: e.target.value }))}
                     className="w-full text-sm px-3 py-2 rounded-xl outline-none"
@@ -296,7 +296,7 @@ function VitalsTab({ residentId, canEdit }: { residentId: number; canEdit: boole
               ))}
               <div className="col-span-2">
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Notes</label>
-                <textarea rows={2} placeholder="Any observations…"
+                <textarea aria-label="Notes" rows={2} placeholder="Any observations…"
                   value={form.notes ?? ""}
                   onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none"
@@ -763,25 +763,25 @@ function CareNotesTab({ residentId }: { residentId: number }) {
       {showForm && (
         <Modal onClose={()=>setShowForm(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-md" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(13, 148, 136,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Care Note</h3><button onClick={()=>setShowForm(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">Add Care Note</h3><button aria-label="Close" onClick={()=>setShowForm(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Shift</label>
-                <select value={form.shift} onChange={e=>setForm(f=>({...f,shift:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputSt}>
+                <select aria-label="Shift" value={form.shift} onChange={e=>setForm(f=>({...f,shift:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputSt}>
                   <option value="day">Day</option><option value="evening">Evening</option><option value="night">Night</option>
                 </select></div>
                 <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Category</label>
-                <select value={form.category} onChange={e=>setForm(f=>({...f,category:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputSt}>
+                <select aria-label="Category" value={form.category} onChange={e=>setForm(f=>({...f,category:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputSt}>
                   {Object.entries(NOTE_CAT_LABEL).map(([k,v])=><option key={k} value={k}>{v}</option>)}
                 </select></div>
               </div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Mood</label>
-              <select value={form.mood} onChange={e=>setForm(f=>({...f,mood:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputSt}>
+              <select aria-label="Mood" value={form.mood} onChange={e=>setForm(f=>({...f,mood:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputSt}>
                 <option value="">Not recorded</option>
                 {Object.entries(MOOD_EMOJI).map(([k,v])=><option key={k} value={k}>{v} {k}</option>)}
               </select></div>
               <div><label className="block text-xs mb-1" style={{color:"var(--text-muted)"}}>Note *</label>
-              <textarea rows={4} value={form.content} onChange={e=>setForm(f=>({...f,content:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputSt} placeholder="Enter care note…"/></div>
+              <textarea aria-label="Note" rows={4} value={form.content} onChange={e=>setForm(f=>({...f,content:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputSt} placeholder="Enter care note…"/></div>
             </div>
             <div className="flex gap-3 mt-5">
               <button onClick={()=>setShowForm(false)} className="flex-1 py-2.5 text-sm font-semibold rounded-xl" style={{background:"rgba(var(--fg-rgb),0.06)",color:"var(--text-secondary)",border:"1px solid rgba(var(--fg-rgb),0.08)"}}>Cancel</button>

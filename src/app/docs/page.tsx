@@ -152,7 +152,7 @@ export default function DocsPage() {
               size={20}
               className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--ink-2)] pointer-events-none"
             />
-            <input
+            <input aria-label="Search documentation"
               type="text"
               placeholder="Search documentation…"
               className="w-full pl-14 pr-6 py-4 rounded-2xl text-[var(--navy)] placeholder:text-[var(--ink-3)] text-lg outline-none focus:ring-2 focus:ring-[var(--teal)]/30 transition-all"

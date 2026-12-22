@@ -9,6 +9,7 @@ import {
   UserCheck, Calendar, Clock, CheckCircle, XCircle,
   Plus, X, Save, GraduationCap, ChevronDown, ChevronUp, BookOpen,
 } from "lucide-react";
+import Field from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
 
 const SHIFT_CONFIG = {
@@ -32,16 +33,6 @@ const TRAINING_STATUS = {
 const inputCls = "w-full px-3 py-2.5 text-sm rounded-xl outline-none";
 const inputStyle = { background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" };
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
-      </label>
-      {children}
-    </div>
-  );
-}
 
 function today() { return new Date().toISOString().slice(0, 10); }
 function dateInDays(n: number) { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
@@ -106,7 +97,7 @@ function AddShiftModal({ users, onClose, onAdded }: { users: User[]; onClose: ()
             </div>
             <h2 className="text-base font-bold text-white">Add Shift</h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -155,7 +146,7 @@ function AddShiftModal({ users, onClose, onAdded }: { users: User[]; onClose: ()
               style={{ background: form.is_agency ? "#0d9488" : "rgba(var(--fg-rgb),0.12)" }}>
               <div className={`w-4 h-4 bg-white rounded-full shadow transition-transform ${form.is_agency ? "translate-x-5" : "translate-x-0"}`} />
             </div>
-            <input type="checkbox" className="hidden" checked={form.is_agency}
+            <input type="checkbox" className="sr-only toggle-input" checked={form.is_agency}
               onChange={(e) => set("is_agency", e.target.checked)} />
             <span className="text-sm font-medium text-white">Agency Staff</span>
           </label>
@@ -211,7 +202,7 @@ function LeaveModal({ onClose, onAdded }: { onClose: () => void; onAdded: (l: Le
         <div className="flex items-center justify-between px-6 py-4"
           style={{ borderBottom: "1px solid var(--border)" }}>
           <h2 className="text-base font-bold text-white">Request Leave</h2>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -308,7 +299,7 @@ function AddTrainingModal({ users, onClose, onAdded }: { users: User[]; onClose:
             </div>
             <h2 className="text-base font-bold text-white">Add Training Record</h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>

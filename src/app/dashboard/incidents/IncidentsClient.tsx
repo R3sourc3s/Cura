@@ -10,6 +10,7 @@ import {
   CheckCircle, Eye,
 } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
+import Field from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
 
 const SEVERITY = {
@@ -33,16 +34,6 @@ const TYPE_LABELS: Record<string, string> = {
 const inputCls = "w-full px-3 py-2.5 text-sm rounded-xl outline-none";
 const inputStyle = { background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" };
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {label}{required && <span className="text-[var(--c-red)] ml-0.5">*</span>}
-      </label>
-      {children}
-    </div>
-  );
-}
 
 function SeverityBadge({ level }: { level: string }) {
   const s = SEVERITY[level as keyof typeof SEVERITY] ?? SEVERITY.low;
@@ -111,7 +102,7 @@ function CreateIncidentModal({
             </div>
             <h2 className="text-base font-bold text-white">Report Incident</h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -183,12 +174,12 @@ function CreateIncidentModal({
                 style={{ background: form.injury_sustained ? "#ef4444" : "rgba(var(--fg-rgb),0.12)" }}>
                 <div className={`w-4 h-4 bg-white rounded-full shadow transition-transform ${form.injury_sustained ? "translate-x-5" : "translate-x-0"}`} />
               </div>
-              <input type="checkbox" className="hidden" checked={form.injury_sustained}
+              <input type="checkbox" className="sr-only toggle-input" checked={form.injury_sustained}
                 onChange={(e) => set("injury_sustained", e.target.checked)} />
               <span className="text-sm text-white">Injury was sustained</span>
             </label>
             {form.injury_sustained && (
-              <textarea className={inputCls} style={inputStyle} rows={2} value={form.injury_description}
+              <textarea aria-label="Injury description" className={inputCls} style={inputStyle} rows={2} value={form.injury_description}
                 onChange={(e) => set("injury_description", e.target.value)}
                 placeholder="Describe the injury…" />
             )}
@@ -204,7 +195,7 @@ function CreateIncidentModal({
                     style={{ background: form[key] ? "#0d9488" : "rgba(var(--fg-rgb),0.12)" }}>
                     <div className={`w-4 h-4 bg-white rounded-full shadow transition-transform ${form[key] ? "translate-x-5" : "translate-x-0"}`} />
                   </div>
-                  <input type="checkbox" className="hidden" checked={form[key]}
+                  <input type="checkbox" className="sr-only toggle-input" checked={form[key]}
                     onChange={(e) => set(key, e.target.checked)} />
                   <span className="text-sm text-white">{labels[key]}</span>
                 </label>
@@ -280,7 +271,7 @@ function IncidentDetail({ incident, onClose, onUpdate }: {
               {new Date(incident.incident_date).toLocaleString("en-GB")}
             </p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
+          <button aria-label="Close" onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ background: "var(--input-bg)" }}>
             <X size={16} style={{ color: "var(--text-secondary)" }} />
           </button>
@@ -363,7 +354,7 @@ function IncidentDetail({ incident, onClose, onUpdate }: {
               </div>
             ))}
             <div className="flex gap-2 mt-3">
-              <input value={followUpText} onChange={(e) => setFollowUpText(e.target.value)}
+              <input aria-label="Follow-up note" value={followUpText} onChange={(e) => setFollowUpText(e.target.value)}
                 className={`flex-1 ${inputCls}`} style={inputStyle}
                 placeholder="Add a follow-up note…"
                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submitFollowUp(); } }} />
@@ -460,7 +451,7 @@ export default function IncidentsClient({ initialIncidents, initialTotal, reside
           { label: "All Status", key: "st", value: filterStatus, set: setFilterStatus, opts: ["open","under_review","closed"] },
           { label: "All Types", key: "ty", value: filterType, set: setFilterType, opts: Object.keys(TYPE_LABELS) },
         ].map(({ label, key, value, set, opts }) => (
-          <select key={key} value={value} onChange={(e) => set(e.target.value)}
+          <select aria-label={`Filter: ${label.replace(/^All /, "")}`} key={key} value={value} onChange={(e) => set(e.target.value)}
             className="text-sm px-3 py-2 rounded-xl outline-none cursor-pointer"
             style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: value ? "var(--text-primary)" : "var(--text-muted)" }}>
             <option value="">{label}</option>

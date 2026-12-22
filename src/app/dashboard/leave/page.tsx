@@ -261,7 +261,7 @@ export default function LeavePage() {
           <div className="flex flex-wrap gap-3">
             <div className="relative">
               <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <select
+              <select aria-label="Filter by status"
                 value={filterStatus}
                 onChange={e => setFilterStatus(e.target.value)}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
@@ -277,7 +277,7 @@ export default function LeavePage() {
             </div>
             <div className="relative">
               <Filter size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} />
-              <select
+              <select aria-label="Filter by type"
                 value={filterType}
                 onChange={e => setFilterType(e.target.value)}
                 className="text-sm pl-8 pr-8 py-2 rounded-xl outline-none appearance-none"
@@ -444,14 +444,14 @@ export default function LeavePage() {
           >
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Request Leave</h3>
-              <button onClick={() => setShowRequestModal(false)} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={() => setShowRequestModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Leave Type *</label>
-                <select
+                <select aria-label="Leave Type"
                   value={requestForm.leave_type}
                   onChange={e => setRequestForm(f => ({ ...f, leave_type: e.target.value }))}
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none"
@@ -466,7 +466,7 @@ export default function LeavePage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Start Date *</label>
-                  <input
+                  <input aria-label="Start Date"
                     type="date"
                     value={requestForm.start_date}
                     onChange={e => setRequestForm(f => ({ ...f, start_date: e.target.value }))}
@@ -476,7 +476,7 @@ export default function LeavePage() {
                 </div>
                 <div>
                   <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>End Date *</label>
-                  <input
+                  <input aria-label="End Date"
                     type="date"
                     value={requestForm.end_date}
                     onChange={e => setRequestForm(f => ({ ...f, end_date: e.target.value }))}
@@ -487,7 +487,7 @@ export default function LeavePage() {
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Days Requested *</label>
-                <input
+                <input aria-label="Days Requested"
                   type="number"
                   min="1"
                   placeholder="e.g. 5"
@@ -499,7 +499,7 @@ export default function LeavePage() {
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Reason (optional)</label>
-                <textarea
+                <textarea aria-label="Reason (optional)"
                   rows={3}
                   placeholder="Briefly describe the reason for your leave…"
                   value={requestForm.reason}
@@ -542,14 +542,14 @@ export default function LeavePage() {
           >
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Leave Type</h3>
-              <button onClick={() => setShowTypeModal(false)} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={() => setShowTypeModal(false)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-3">
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Name *</label>
-                <input
+                <input aria-label="Name"
                   type="text"
                   placeholder="e.g. Annual Leave"
                   value={typeForm.name}
@@ -560,7 +560,7 @@ export default function LeavePage() {
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Days Entitlement per Year</label>
-                <input
+                <input aria-label="Days Entitlement per Year"
                   type="number"
                   min="1"
                   value={typeForm.days_entitlement}
@@ -572,7 +572,7 @@ export default function LeavePage() {
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Colour</label>
                 <div className="flex items-center gap-3">
-                  <input
+                  <input aria-label="Colour"
                     type="color"
                     value={typeForm.color}
                     onChange={e => setTypeForm(f => ({ ...f, color: e.target.value }))}
@@ -618,13 +618,13 @@ export default function LeavePage() {
               <h3 className="text-base font-bold text-white capitalize">
                 {reviewTarget.action === "approved" ? "Approve" : "Decline"} Leave Request
               </h3>
-              <button onClick={() => setReviewTarget(null)} style={{ color: "var(--text-muted)" }}>
+              <button aria-label="Close" onClick={() => setReviewTarget(null)} style={{ color: "var(--text-muted)" }}>
                 <X size={18} />
               </button>
             </div>
             <div>
               <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Review Notes (optional)</label>
-              <textarea
+              <textarea aria-label="Review Notes (optional)"
                 rows={4}
                 placeholder="Add any notes for the staff member…"
                 value={reviewNotes}

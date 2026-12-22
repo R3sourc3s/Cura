@@ -148,7 +148,7 @@ export default function PRNPage() {
       <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
         <label className="text-xs mb-2 block" style={{ color: "var(--text-muted)" }}>Select Resident</label>
         <div className="relative">
-          <select value={residentId ?? ""} onChange={e => setResidentId(e.target.value ? parseInt(e.target.value) : null)}
+          <select aria-label="Select Resident" value={residentId ?? ""} onChange={e => setResidentId(e.target.value ? parseInt(e.target.value) : null)}
             className="w-full text-sm px-3 py-2.5 rounded-xl appearance-none outline-none pr-8"
             style={{ background: "var(--input-bg)", border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>
             <option value="">Choose a resident…</option>
@@ -261,13 +261,13 @@ export default function PRNPage() {
           <div className="w-full max-w-md rounded-2xl p-5 space-y-4" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(var(--fg-rgb),0.1)" }} onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold text-white">Log PRN Administration</span>
-              <button onClick={() => setShowForm(false)}><X size={14} style={{ color: "var(--text-muted)" }} /></button>
+              <button aria-label="Close" onClick={() => setShowForm(false)}><X size={14} style={{ color: "var(--text-muted)" }} /></button>
             </div>
 
             <div>
               <label className="text-xs mb-1.5 block" style={{ color: "var(--text-muted)" }}>Medication *</label>
               <div className="relative">
-                <select value={form.medication} onChange={e => setForm(f => ({ ...f, medication: e.target.value }))}
+                <select aria-label="Medication" value={form.medication} onChange={e => setForm(f => ({ ...f, medication: e.target.value }))}
                   className="w-full text-sm px-3 py-2.5 rounded-xl appearance-none outline-none pr-8"
                   style={{ background: "rgba(var(--fg-rgb),0.06)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "var(--text-primary)" }}>
                   <option value="">Select PRN medication…</option>
@@ -287,7 +287,7 @@ export default function PRNPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-xs mb-1.5 block" style={{ color: "var(--text-muted)" }}>Dose given *</label>
-                <input value={form.dose_given} onChange={e => setForm(f => ({ ...f, dose_given: e.target.value }))}
+                <input aria-label="Dose given" value={form.dose_given} onChange={e => setForm(f => ({ ...f, dose_given: e.target.value }))}
                   placeholder="e.g. 500mg"
                   className="w-full text-sm px-3 py-2 rounded-xl outline-none"
                   style={{ background: "rgba(var(--fg-rgb),0.06)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "var(--text-primary)" }} />
@@ -295,7 +295,7 @@ export default function PRNPage() {
               <div>
                 <label className="text-xs mb-1.5 block" style={{ color: "var(--text-muted)" }}>Effectiveness</label>
                 <div className="relative">
-                  <select value={form.effectiveness} onChange={e => setForm(f => ({ ...f, effectiveness: e.target.value as PRNAdmin["effectiveness"] }))}
+                  <select aria-label="Effectiveness" value={form.effectiveness} onChange={e => setForm(f => ({ ...f, effectiveness: e.target.value as PRNAdmin["effectiveness"] }))}
                     className="w-full text-sm px-3 py-2 rounded-xl appearance-none outline-none pr-8"
                     style={{ background: "rgba(var(--fg-rgb),0.06)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "var(--text-primary)" }}>
                     {Object.entries(EFFECT_CFG).map(([v, c]) => <option key={v} value={v} style={{ background: "var(--bg-elevated)" }}>{c.label}</option>)}
@@ -310,7 +310,7 @@ export default function PRNPage() {
                 <label className="text-xs block" style={{ color: "var(--text-muted)" }}>Reason *</label>
                 <VoiceInputButton onTranscript={t => setForm(f => ({ ...f, reason: (f.reason ? f.reason + " " : "") + t }))} title="Dictate reason" />
               </div>
-              <textarea value={form.reason} onChange={e => setForm(f => ({ ...f, reason: e.target.value }))}
+              <textarea aria-label="Reason" value={form.reason} onChange={e => setForm(f => ({ ...f, reason: e.target.value }))}
                 placeholder="Why was the PRN given? (or use the mic to dictate)"
                 rows={2}
                 className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none"
@@ -322,7 +322,7 @@ export default function PRNPage() {
                 <label className="text-xs block" style={{ color: "var(--text-muted)" }}>Effectiveness notes</label>
                 <VoiceInputButton onTranscript={t => setForm(f => ({ ...f, effectiveness_notes: (f.effectiveness_notes ? f.effectiveness_notes + " " : "") + t }))} title="Dictate notes" />
               </div>
-              <input value={form.effectiveness_notes} onChange={e => setForm(f => ({ ...f, effectiveness_notes: e.target.value }))}
+              <input aria-label="Effectiveness notes" value={form.effectiveness_notes} onChange={e => setForm(f => ({ ...f, effectiveness_notes: e.target.value }))}
                 placeholder="How did the resident respond?"
                 className="w-full text-sm px-3 py-2 rounded-xl outline-none"
                 style={{ background: "rgba(var(--fg-rgb),0.06)", border: "1px solid rgba(var(--fg-rgb),0.1)", color: "var(--text-primary)" }} />

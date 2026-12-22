@@ -109,7 +109,7 @@ export default function FallsRiskPage() {
           <div><h1 className="text-lg font-bold text-white">Falls Risk Assessment</h1><p className="text-xs" style={{ color:"var(--text-muted)" }}>Morse Fall Scale scoring & history</p></div>
         </div>
         <div className="flex items-center gap-3">
-          <select value={selectedResident} onChange={e => setSelectedResident(e.target.value ? Number(e.target.value) : "")} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+          <select aria-label="Select resident" value={selectedResident} onChange={e => setSelectedResident(e.target.value ? Number(e.target.value) : "")} className="text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
             <option value="">Select resident…</option>
             {residents.map(r => <option key={r.id} value={r.id}>{r.full_name}</option>)}
           </select>
@@ -209,13 +209,13 @@ export default function FallsRiskPage() {
       {showCreate && (
         <Modal onClose={()=>setShowCreate(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(0,0,0,0.7)", backdropFilter:"blur(8px)" }}>
           <div className="rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto" style={{ background:"var(--bg-elevated)", border:"1px solid rgba(13, 148, 136,0.25)" }}>
-            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">New Falls Risk Assessment</h3><button onClick={()=>setShowCreate(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
+            <div className="flex items-center justify-between mb-5"><h3 className="text-base font-bold text-white">New Falls Risk Assessment</h3><button aria-label="Close" onClick={()=>setShowCreate(false)} style={{color:"var(--text-muted)"}}><X size={18}/></button></div>
 
             <ScorePreview form={form as Record<string, string | boolean>} />
 
             <div className="space-y-3 mt-4">
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Assessment Date</label>
-              <input type="date" value={form.assessment_date} onChange={e=>setForm(f=>({...f,assessment_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+              <input aria-label="Assessment Date" type="date" value={form.assessment_date} onChange={e=>setForm(f=>({...f,assessment_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
 
               {/* Boolean items */}
               <div className="space-y-2">
@@ -235,30 +235,30 @@ export default function FallsRiskPage() {
               </div>
 
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Ambulatory Aid (0/15/30 pts)</label>
-              <select value={form.ambulatory_aid} onChange={e=>setForm(f=>({...f,ambulatory_aid:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Ambulatory Aid (0/15/30 pts)" value={form.ambulatory_aid} onChange={e=>setForm(f=>({...f,ambulatory_aid:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 <option value="none">None / Bedrest / Nurse assist (0)</option>
                 <option value="crutches">Crutches / Cane / Walker (15)</option>
                 <option value="furniture">Furniture (30)</option>
               </select></div>
 
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Gait (0/10/20 pts)</label>
-              <select value={form.gait} onChange={e=>setForm(f=>({...f,gait:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Gait (0/10/20 pts)" value={form.gait} onChange={e=>setForm(f=>({...f,gait:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 <option value="normal">Normal / Bedrest / Immobile (0)</option>
                 <option value="weak">Weak (10)</option>
                 <option value="impaired">Impaired (20)</option>
               </select></div>
 
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Mental Status (0/15 pts)</label>
-              <select value={form.mental_status} onChange={e=>setForm(f=>({...f,mental_status:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+              <select aria-label="Mental Status (0/15 pts)" value={form.mental_status} onChange={e=>setForm(f=>({...f,mental_status:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                 <option value="oriented">Oriented to own ability (0)</option>
                 <option value="overestimates">Overestimates / forgets limitations (15)</option>
               </select></div>
 
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Action Plan</label>
-              <textarea rows={2} value={form.action_plan} onChange={e=>setForm(f=>({...f,action_plan:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} placeholder="Interventions to reduce fall risk…"/></div>
+              <textarea aria-label="Action Plan" rows={2} value={form.action_plan} onChange={e=>setForm(f=>({...f,action_plan:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none resize-none" style={inputStyle} placeholder="Interventions to reduce fall risk…"/></div>
 
               <div><label className="block text-xs mb-1" style={{color:"var(--text-secondary)"}}>Next Review Date</label>
-              <input type="date" value={form.next_review_date} onChange={e=>setForm(f=>({...f,next_review_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
+              <input aria-label="Next Review Date" type="date" value={form.next_review_date} onChange={e=>setForm(f=>({...f,next_review_date:e.target.value}))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}/></div>
             </div>
 
             <div className="flex gap-3 mt-5">

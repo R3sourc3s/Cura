@@ -195,24 +195,24 @@ export default function WingsPage() {
           <div className="rounded-2xl p-6 w-full max-w-sm" style={{ background: "var(--bg-elevated)", border: "1px solid rgba(139, 123, 224,0.25)" }}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-white">Add Wing</h3>
-              <button onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
+              <button aria-label="Close" onClick={() => setShowModal(false)} style={{ color: "var(--text-muted)" }}><X size={18} /></button>
             </div>
             <div className="space-y-3">
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Name *</label>
-                <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="e.g. Rose Wing" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Name" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="e.g. Rose Wing" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Floor</label>
-                <input value={form.floor} onChange={e => setForm(f => ({ ...f, floor: e.target.value }))} placeholder="e.g. Ground Floor" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Floor" value={form.floor} onChange={e => setForm(f => ({ ...f, floor: e.target.value }))} placeholder="e.g. Ground Floor" className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Bed Count</label>
-                <input type="number" min="0" value={form.bed_count} onChange={e => setForm(f => ({ ...f, bed_count: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
+                <input aria-label="Bed Count" type="number" min="0" value={form.bed_count} onChange={e => setForm(f => ({ ...f, bed_count: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle} />
               </div>
               <div>
                 <label className="block text-xs mb-1" style={{ color: "var(--text-secondary)" }}>Lead Staff</label>
-                <select value={form.lead_staff} onChange={e => setForm(f => ({ ...f, lead_staff: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
+                <select aria-label="Lead Staff" value={form.lead_staff} onChange={e => setForm(f => ({ ...f, lead_staff: e.target.value }))} className="w-full text-sm px-3 py-2 rounded-xl outline-none" style={inputStyle}>
                   <option value="">None</option>
                   {staff.map(s => <option key={s.id} value={s.id}>{s.full_name}</option>)}
                 </select>
